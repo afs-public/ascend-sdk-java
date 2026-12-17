@@ -10,6 +10,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Optional;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * DistributionConstraintsDistributionTypeInfo
@@ -21,6 +22,17 @@ public class DistributionConstraintsDistributionTypeInfo {
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("federal_withholding_enabled")
   private Optional<Boolean> federalWithholdingEnabled;
+
+  /**
+   * The deadline for a previous year distribution of this type, when one applies. When set, a
+   * previous year distribution of this type is only allowed on or before this deadline. Unset when
+   * this type has no previous year deadline restriction; an unset value does not imply a previous
+   * year distribution is disallowed.
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("previous_year_deadline")
+  private JsonNullable<? extends DistributionConstraintsDistributionTypeInfoPreviousYearDeadline>
+      previousYearDeadline;
 
   /** Whether state withholding is enabled */
   @JsonInclude(Include.NON_ABSENT)
@@ -35,25 +47,44 @@ public class DistributionConstraintsDistributionTypeInfo {
   @JsonCreator
   public DistributionConstraintsDistributionTypeInfo(
       @JsonProperty("federal_withholding_enabled") Optional<Boolean> federalWithholdingEnabled,
+      @JsonProperty("previous_year_deadline")
+          JsonNullable<? extends DistributionConstraintsDistributionTypeInfoPreviousYearDeadline>
+              previousYearDeadline,
       @JsonProperty("state_withholding_enabled") Optional<Boolean> stateWithholdingEnabled,
       @JsonProperty("type")
           Optional<? extends DistributionConstraintsDistributionTypeInfoType> type) {
     Utils.checkNotNull(federalWithholdingEnabled, "federalWithholdingEnabled");
+    Utils.checkNotNull(previousYearDeadline, "previousYearDeadline");
     Utils.checkNotNull(stateWithholdingEnabled, "stateWithholdingEnabled");
     Utils.checkNotNull(type, "type");
     this.federalWithholdingEnabled = federalWithholdingEnabled;
+    this.previousYearDeadline = previousYearDeadline;
     this.stateWithholdingEnabled = stateWithholdingEnabled;
     this.type = type;
   }
 
   public DistributionConstraintsDistributionTypeInfo() {
-    this(Optional.empty(), Optional.empty(), Optional.empty());
+    this(Optional.empty(), JsonNullable.undefined(), Optional.empty(), Optional.empty());
   }
 
   /** Whether federal withholding is enabled */
   @JsonIgnore
   public Optional<Boolean> federalWithholdingEnabled() {
     return federalWithholdingEnabled;
+  }
+
+  /**
+   * The deadline for a previous year distribution of this type, when one applies. When set, a
+   * previous year distribution of this type is only allowed on or before this deadline. Unset when
+   * this type has no previous year deadline restriction; an unset value does not imply a previous
+   * year distribution is disallowed.
+   */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public JsonNullable<DistributionConstraintsDistributionTypeInfoPreviousYearDeadline>
+      previousYearDeadline() {
+    return (JsonNullable<DistributionConstraintsDistributionTypeInfoPreviousYearDeadline>)
+        previousYearDeadline;
   }
 
   /** Whether state withholding is enabled */
@@ -86,6 +117,33 @@ public class DistributionConstraintsDistributionTypeInfo {
       Optional<Boolean> federalWithholdingEnabled) {
     Utils.checkNotNull(federalWithholdingEnabled, "federalWithholdingEnabled");
     this.federalWithholdingEnabled = federalWithholdingEnabled;
+    return this;
+  }
+
+  /**
+   * The deadline for a previous year distribution of this type, when one applies. When set, a
+   * previous year distribution of this type is only allowed on or before this deadline. Unset when
+   * this type has no previous year deadline restriction; an unset value does not imply a previous
+   * year distribution is disallowed.
+   */
+  public DistributionConstraintsDistributionTypeInfo withPreviousYearDeadline(
+      DistributionConstraintsDistributionTypeInfoPreviousYearDeadline previousYearDeadline) {
+    Utils.checkNotNull(previousYearDeadline, "previousYearDeadline");
+    this.previousYearDeadline = JsonNullable.of(previousYearDeadline);
+    return this;
+  }
+
+  /**
+   * The deadline for a previous year distribution of this type, when one applies. When set, a
+   * previous year distribution of this type is only allowed on or before this deadline. Unset when
+   * this type has no previous year deadline restriction; an unset value does not imply a previous
+   * year distribution is disallowed.
+   */
+  public DistributionConstraintsDistributionTypeInfo withPreviousYearDeadline(
+      JsonNullable<? extends DistributionConstraintsDistributionTypeInfoPreviousYearDeadline>
+          previousYearDeadline) {
+    Utils.checkNotNull(previousYearDeadline, "previousYearDeadline");
+    this.previousYearDeadline = previousYearDeadline;
     return this;
   }
 
@@ -132,13 +190,15 @@ public class DistributionConstraintsDistributionTypeInfo {
     DistributionConstraintsDistributionTypeInfo other =
         (DistributionConstraintsDistributionTypeInfo) o;
     return Utils.enhancedDeepEquals(this.federalWithholdingEnabled, other.federalWithholdingEnabled)
+        && Utils.enhancedDeepEquals(this.previousYearDeadline, other.previousYearDeadline)
         && Utils.enhancedDeepEquals(this.stateWithholdingEnabled, other.stateWithholdingEnabled)
         && Utils.enhancedDeepEquals(this.type, other.type);
   }
 
   @Override
   public int hashCode() {
-    return Utils.enhancedHash(federalWithholdingEnabled, stateWithholdingEnabled, type);
+    return Utils.enhancedHash(
+        federalWithholdingEnabled, previousYearDeadline, stateWithholdingEnabled, type);
   }
 
   @Override
@@ -147,6 +207,8 @@ public class DistributionConstraintsDistributionTypeInfo {
         DistributionConstraintsDistributionTypeInfo.class,
         "federalWithholdingEnabled",
         federalWithholdingEnabled,
+        "previousYearDeadline",
+        previousYearDeadline,
         "stateWithholdingEnabled",
         stateWithholdingEnabled,
         "type",
@@ -157,6 +219,9 @@ public class DistributionConstraintsDistributionTypeInfo {
   public static final class Builder {
 
     private Optional<Boolean> federalWithholdingEnabled = Optional.empty();
+
+    private JsonNullable<? extends DistributionConstraintsDistributionTypeInfoPreviousYearDeadline>
+        previousYearDeadline = JsonNullable.undefined();
 
     private Optional<Boolean> stateWithholdingEnabled = Optional.empty();
 
@@ -178,6 +243,33 @@ public class DistributionConstraintsDistributionTypeInfo {
     public Builder federalWithholdingEnabled(Optional<Boolean> federalWithholdingEnabled) {
       Utils.checkNotNull(federalWithholdingEnabled, "federalWithholdingEnabled");
       this.federalWithholdingEnabled = federalWithholdingEnabled;
+      return this;
+    }
+
+    /**
+     * The deadline for a previous year distribution of this type, when one applies. When set, a
+     * previous year distribution of this type is only allowed on or before this deadline. Unset
+     * when this type has no previous year deadline restriction; an unset value does not imply a
+     * previous year distribution is disallowed.
+     */
+    public Builder previousYearDeadline(
+        DistributionConstraintsDistributionTypeInfoPreviousYearDeadline previousYearDeadline) {
+      Utils.checkNotNull(previousYearDeadline, "previousYearDeadline");
+      this.previousYearDeadline = JsonNullable.of(previousYearDeadline);
+      return this;
+    }
+
+    /**
+     * The deadline for a previous year distribution of this type, when one applies. When set, a
+     * previous year distribution of this type is only allowed on or before this deadline. Unset
+     * when this type has no previous year deadline restriction; an unset value does not imply a
+     * previous year distribution is disallowed.
+     */
+    public Builder previousYearDeadline(
+        JsonNullable<? extends DistributionConstraintsDistributionTypeInfoPreviousYearDeadline>
+            previousYearDeadline) {
+      Utils.checkNotNull(previousYearDeadline, "previousYearDeadline");
+      this.previousYearDeadline = previousYearDeadline;
       return this;
     }
 
@@ -212,7 +304,7 @@ public class DistributionConstraintsDistributionTypeInfo {
     public DistributionConstraintsDistributionTypeInfo build() {
 
       return new DistributionConstraintsDistributionTypeInfo(
-          federalWithholdingEnabled, stateWithholdingEnabled, type);
+          federalWithholdingEnabled, previousYearDeadline, stateWithholdingEnabled, type);
     }
   }
 }

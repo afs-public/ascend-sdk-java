@@ -62,6 +62,7 @@ public class Strategy {
   public static final Strategy COMMODITY_TRADING = new Strategy("COMMODITY_TRADING");
   public static final Strategy CTA_MANAGED_FUTURES = new Strategy("CTA_MANAGED_FUTURES");
   public static final Strategy OTHER = new Strategy("OTHER");
+  public static final Strategy DISTRESSED_SECURITIES = new Strategy("DISTRESSED_SECURITIES");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -145,6 +146,7 @@ public class Strategy {
     map.put("COMMODITY_TRADING", COMMODITY_TRADING);
     map.put("CTA_MANAGED_FUTURES", CTA_MANAGED_FUTURES);
     map.put("OTHER", OTHER);
+    map.put("DISTRESSED_SECURITIES", DISTRESSED_SECURITIES);
     return map;
   }
 
@@ -166,6 +168,7 @@ public class Strategy {
     map.put("COMMODITY_TRADING", StrategyEnum.COMMODITY_TRADING);
     map.put("CTA_MANAGED_FUTURES", StrategyEnum.CTA_MANAGED_FUTURES);
     map.put("OTHER", StrategyEnum.OTHER);
+    map.put("DISTRESSED_SECURITIES", StrategyEnum.DISTRESSED_SECURITIES);
     return map;
   }
 
@@ -216,6 +219,7 @@ public class Strategy {
     COMMODITY_TRADING("COMMODITY_TRADING"),
     CTA_MANAGED_FUTURES("CTA_MANAGED_FUTURES"),
     OTHER("OTHER"),
+    DISTRESSED_SECURITIES("DISTRESSED_SECURITIES"),
     ;
 
     private final String value;

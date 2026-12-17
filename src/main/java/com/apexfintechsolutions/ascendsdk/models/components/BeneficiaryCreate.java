@@ -63,6 +63,11 @@ public class BeneficiaryCreate {
   @JsonProperty("family_name")
   private Optional<String> familyName;
 
+  /** Foreign identification */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("foreign_identification")
+  private Optional<? extends ForeignIdentificationCreate> foreignIdentification;
+
   /**
    * The given name of a natural person; Conventionally known as 'first name' in most
    * English-speaking countries.Required if the beneficiary is a natural person.
@@ -152,6 +157,8 @@ public class BeneficiaryCreate {
       @JsonProperty("entity_name") Optional<String> entityName,
       @JsonProperty("entity_type") Optional<? extends BeneficiaryCreateEntityType> entityType,
       @JsonProperty("family_name") Optional<String> familyName,
+      @JsonProperty("foreign_identification")
+          Optional<? extends ForeignIdentificationCreate> foreignIdentification,
       @JsonProperty("given_name") Optional<String> givenName,
       @JsonProperty("mailing_address") Optional<? extends PostalAddressCreate> mailingAddress,
       @JsonProperty("middle_names") Optional<String> middleNames,
@@ -165,6 +172,7 @@ public class BeneficiaryCreate {
     Utils.checkNotNull(entityName, "entityName");
     Utils.checkNotNull(entityType, "entityType");
     Utils.checkNotNull(familyName, "familyName");
+    Utils.checkNotNull(foreignIdentification, "foreignIdentification");
     Utils.checkNotNull(givenName, "givenName");
     Utils.checkNotNull(mailingAddress, "mailingAddress");
     Utils.checkNotNull(middleNames, "middleNames");
@@ -178,6 +186,7 @@ public class BeneficiaryCreate {
     this.entityName = entityName;
     this.entityType = entityType;
     this.familyName = familyName;
+    this.foreignIdentification = foreignIdentification;
     this.givenName = givenName;
     this.mailingAddress = mailingAddress;
     this.middleNames = middleNames;
@@ -190,6 +199,7 @@ public class BeneficiaryCreate {
   public BeneficiaryCreate(int beneficiaryPercentage, BeneficiaryCreateRelationType relationType) {
     this(
         beneficiaryPercentage,
+        Optional.empty(),
         Optional.empty(),
         Optional.empty(),
         Optional.empty(),
@@ -257,6 +267,13 @@ public class BeneficiaryCreate {
   @JsonIgnore
   public Optional<String> familyName() {
     return familyName;
+  }
+
+  /** Foreign identification */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public Optional<ForeignIdentificationCreate> foreignIdentification() {
+    return (Optional<ForeignIdentificationCreate>) foreignIdentification;
   }
 
   /**
@@ -464,6 +481,22 @@ public class BeneficiaryCreate {
     return this;
   }
 
+  /** Foreign identification */
+  public BeneficiaryCreate withForeignIdentification(
+      ForeignIdentificationCreate foreignIdentification) {
+    Utils.checkNotNull(foreignIdentification, "foreignIdentification");
+    this.foreignIdentification = Optional.ofNullable(foreignIdentification);
+    return this;
+  }
+
+  /** Foreign identification */
+  public BeneficiaryCreate withForeignIdentification(
+      Optional<? extends ForeignIdentificationCreate> foreignIdentification) {
+    Utils.checkNotNull(foreignIdentification, "foreignIdentification");
+    this.foreignIdentification = foreignIdentification;
+    return this;
+  }
+
   /**
    * The given name of a natural person; Conventionally known as 'first name' in most
    * English-speaking countries.Required if the beneficiary is a natural person.
@@ -665,6 +698,7 @@ public class BeneficiaryCreate {
         && Utils.enhancedDeepEquals(this.entityName, other.entityName)
         && Utils.enhancedDeepEquals(this.entityType, other.entityType)
         && Utils.enhancedDeepEquals(this.familyName, other.familyName)
+        && Utils.enhancedDeepEquals(this.foreignIdentification, other.foreignIdentification)
         && Utils.enhancedDeepEquals(this.givenName, other.givenName)
         && Utils.enhancedDeepEquals(this.mailingAddress, other.mailingAddress)
         && Utils.enhancedDeepEquals(this.middleNames, other.middleNames)
@@ -683,6 +717,7 @@ public class BeneficiaryCreate {
         entityName,
         entityType,
         familyName,
+        foreignIdentification,
         givenName,
         mailingAddress,
         middleNames,
@@ -708,6 +743,8 @@ public class BeneficiaryCreate {
         entityType,
         "familyName",
         familyName,
+        "foreignIdentification",
+        foreignIdentification,
         "givenName",
         givenName,
         "mailingAddress",
@@ -738,6 +775,9 @@ public class BeneficiaryCreate {
     private Optional<? extends BeneficiaryCreateEntityType> entityType = Optional.empty();
 
     private Optional<String> familyName = Optional.empty();
+
+    private Optional<? extends ForeignIdentificationCreate> foreignIdentification =
+        Optional.empty();
 
     private Optional<String> givenName = Optional.empty();
 
@@ -862,6 +902,21 @@ public class BeneficiaryCreate {
     public Builder familyName(Optional<String> familyName) {
       Utils.checkNotNull(familyName, "familyName");
       this.familyName = familyName;
+      return this;
+    }
+
+    /** Foreign identification */
+    public Builder foreignIdentification(ForeignIdentificationCreate foreignIdentification) {
+      Utils.checkNotNull(foreignIdentification, "foreignIdentification");
+      this.foreignIdentification = Optional.ofNullable(foreignIdentification);
+      return this;
+    }
+
+    /** Foreign identification */
+    public Builder foreignIdentification(
+        Optional<? extends ForeignIdentificationCreate> foreignIdentification) {
+      Utils.checkNotNull(foreignIdentification, "foreignIdentification");
+      this.foreignIdentification = foreignIdentification;
       return this;
     }
 
@@ -1059,6 +1114,7 @@ public class BeneficiaryCreate {
           entityName,
           entityType,
           familyName,
+          foreignIdentification,
           givenName,
           mailingAddress,
           middleNames,

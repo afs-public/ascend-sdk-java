@@ -116,6 +116,14 @@ public class ActivityRedemptionFullSubtype {
       new ActivityRedemptionFullSubtype("INTERIM_PAYMENT");
   public static final ActivityRedemptionFullSubtype FINAL_PAYMENT =
       new ActivityRedemptionFullSubtype("FINAL_PAYMENT");
+  public static final ActivityRedemptionFullSubtype FULL_PREREFUNDING =
+      new ActivityRedemptionFullSubtype("FULL_PREREFUNDING");
+  public static final ActivityRedemptionFullSubtype PARTIAL_PREREFUNDING =
+      new ActivityRedemptionFullSubtype("PARTIAL_PREREFUNDING");
+  public static final ActivityRedemptionFullSubtype PARTIAL_DEFEASANCE =
+      new ActivityRedemptionFullSubtype("PARTIAL_DEFEASANCE");
+  public static final ActivityRedemptionFullSubtype SELF_TENDER =
+      new ActivityRedemptionFullSubtype("SELF_TENDER");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -219,6 +227,10 @@ public class ActivityRedemptionFullSubtype {
     map.put("REDEMPTION_OF_WARRANTS", REDEMPTION_OF_WARRANTS);
     map.put("INTERIM_PAYMENT", INTERIM_PAYMENT);
     map.put("FINAL_PAYMENT", FINAL_PAYMENT);
+    map.put("FULL_PREREFUNDING", FULL_PREREFUNDING);
+    map.put("PARTIAL_PREREFUNDING", PARTIAL_PREREFUNDING);
+    map.put("PARTIAL_DEFEASANCE", PARTIAL_DEFEASANCE);
+    map.put("SELF_TENDER", SELF_TENDER);
     return map;
   }
 
@@ -284,6 +296,10 @@ public class ActivityRedemptionFullSubtype {
     map.put("REDEMPTION_OF_WARRANTS", ActivityRedemptionFullSubtypeEnum.REDEMPTION_OF_WARRANTS);
     map.put("INTERIM_PAYMENT", ActivityRedemptionFullSubtypeEnum.INTERIM_PAYMENT);
     map.put("FINAL_PAYMENT", ActivityRedemptionFullSubtypeEnum.FINAL_PAYMENT);
+    map.put("FULL_PREREFUNDING", ActivityRedemptionFullSubtypeEnum.FULL_PREREFUNDING);
+    map.put("PARTIAL_PREREFUNDING", ActivityRedemptionFullSubtypeEnum.PARTIAL_PREREFUNDING);
+    map.put("PARTIAL_DEFEASANCE", ActivityRedemptionFullSubtypeEnum.PARTIAL_DEFEASANCE);
+    map.put("SELF_TENDER", ActivityRedemptionFullSubtypeEnum.SELF_TENDER);
     return map;
   }
 
@@ -354,6 +370,10 @@ public class ActivityRedemptionFullSubtype {
     REDEMPTION_OF_WARRANTS("REDEMPTION_OF_WARRANTS"),
     INTERIM_PAYMENT("INTERIM_PAYMENT"),
     FINAL_PAYMENT("FINAL_PAYMENT"),
+    FULL_PREREFUNDING("FULL_PREREFUNDING"),
+    PARTIAL_PREREFUNDING("PARTIAL_PREREFUNDING"),
+    PARTIAL_DEFEASANCE("PARTIAL_DEFEASANCE"),
+    SELF_TENDER("SELF_TENDER"),
     ;
 
     private final String value;

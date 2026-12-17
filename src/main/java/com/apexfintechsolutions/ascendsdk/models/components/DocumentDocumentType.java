@@ -254,6 +254,8 @@ public class DocumentDocumentType {
       new DocumentDocumentType("STATE_WAIVER_FORM");
   public static final DocumentDocumentType ALTS_SUBSCRIPTION_AGREEMENT =
       new DocumentDocumentType("ALTS_SUBSCRIPTION_AGREEMENT");
+  public static final DocumentDocumentType CHANGE_OF_BENEFICIARY_DESIGNATION_FORM =
+      new DocumentDocumentType("CHANGE_OF_BENEFICIARY_DESIGNATION_FORM");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -438,6 +440,7 @@ public class DocumentDocumentType {
     map.put("OPTIONS_AGREEMENT", OPTIONS_AGREEMENT);
     map.put("STATE_WAIVER_FORM", STATE_WAIVER_FORM);
     map.put("ALTS_SUBSCRIPTION_AGREEMENT", ALTS_SUBSCRIPTION_AGREEMENT);
+    map.put("CHANGE_OF_BENEFICIARY_DESIGNATION_FORM", CHANGE_OF_BENEFICIARY_DESIGNATION_FORM);
     return map;
   }
 
@@ -599,6 +602,9 @@ public class DocumentDocumentType {
     map.put("OPTIONS_AGREEMENT", DocumentDocumentTypeEnum.OPTIONS_AGREEMENT);
     map.put("STATE_WAIVER_FORM", DocumentDocumentTypeEnum.STATE_WAIVER_FORM);
     map.put("ALTS_SUBSCRIPTION_AGREEMENT", DocumentDocumentTypeEnum.ALTS_SUBSCRIPTION_AGREEMENT);
+    map.put(
+        "CHANGE_OF_BENEFICIARY_DESIGNATION_FORM",
+        DocumentDocumentTypeEnum.CHANGE_OF_BENEFICIARY_DESIGNATION_FORM);
     return map;
   }
 
@@ -746,6 +752,7 @@ public class DocumentDocumentType {
     OPTIONS_AGREEMENT("OPTIONS_AGREEMENT"),
     STATE_WAIVER_FORM("STATE_WAIVER_FORM"),
     ALTS_SUBSCRIPTION_AGREEMENT("ALTS_SUBSCRIPTION_AGREEMENT"),
+    CHANGE_OF_BENEFICIARY_DESIGNATION_FORM("CHANGE_OF_BENEFICIARY_DESIGNATION_FORM"),
     ;
 
     private final String value;

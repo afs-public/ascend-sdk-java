@@ -19,6 +19,17 @@ import org.openapitools.jackson.nullable.JsonNullable;
  * address, and duration of employment.
  */
 public class PartyEmployment {
+  /**
+   * The Standard Industrial Classification (SIC) division of the industry the person works or
+   * worked in; May accompany any `employment_status`; Distinct from
+   * `LegalEntity.business_industrial_classification`, which classifies a legal entity on the same
+   * account
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("business_industrial_classification")
+  private Optional<? extends AccountsEmploymentBusinessIndustrialClassification>
+      businessIndustrialClassification;
+
   /** The business name of an investor's employer. */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("employer")
@@ -64,6 +75,9 @@ public class PartyEmployment {
 
   @JsonCreator
   public PartyEmployment(
+      @JsonProperty("business_industrial_classification")
+          Optional<? extends AccountsEmploymentBusinessIndustrialClassification>
+              businessIndustrialClassification,
       @JsonProperty("employer") Optional<String> employer,
       @JsonProperty("employer_address")
           JsonNullable<? extends PartyEmployerAddress> employerAddress,
@@ -71,12 +85,14 @@ public class PartyEmployment {
       @JsonProperty("employment_status") Optional<? extends PartyEmploymentStatus> employmentStatus,
       @JsonProperty("occupation") Optional<String> occupation,
       @JsonProperty("start_year") Optional<Integer> startYear) {
+    Utils.checkNotNull(businessIndustrialClassification, "businessIndustrialClassification");
     Utils.checkNotNull(employer, "employer");
     Utils.checkNotNull(employerAddress, "employerAddress");
     Utils.checkNotNull(employmentId, "employmentId");
     Utils.checkNotNull(employmentStatus, "employmentStatus");
     Utils.checkNotNull(occupation, "occupation");
     Utils.checkNotNull(startYear, "startYear");
+    this.businessIndustrialClassification = businessIndustrialClassification;
     this.employer = employer;
     this.employerAddress = employerAddress;
     this.employmentId = employmentId;
@@ -88,11 +104,26 @@ public class PartyEmployment {
   public PartyEmployment() {
     this(
         Optional.empty(),
+        Optional.empty(),
         JsonNullable.undefined(),
         Optional.empty(),
         Optional.empty(),
         Optional.empty(),
         Optional.empty());
+  }
+
+  /**
+   * The Standard Industrial Classification (SIC) division of the industry the person works or
+   * worked in; May accompany any `employment_status`; Distinct from
+   * `LegalEntity.business_industrial_classification`, which classifies a legal entity on the same
+   * account
+   */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public Optional<AccountsEmploymentBusinessIndustrialClassification>
+      businessIndustrialClassification() {
+    return (Optional<AccountsEmploymentBusinessIndustrialClassification>)
+        businessIndustrialClassification;
   }
 
   /** The business name of an investor's employer. */
@@ -148,6 +179,33 @@ public class PartyEmployment {
 
   public static Builder builder() {
     return new Builder();
+  }
+
+  /**
+   * The Standard Industrial Classification (SIC) division of the industry the person works or
+   * worked in; May accompany any `employment_status`; Distinct from
+   * `LegalEntity.business_industrial_classification`, which classifies a legal entity on the same
+   * account
+   */
+  public PartyEmployment withBusinessIndustrialClassification(
+      AccountsEmploymentBusinessIndustrialClassification businessIndustrialClassification) {
+    Utils.checkNotNull(businessIndustrialClassification, "businessIndustrialClassification");
+    this.businessIndustrialClassification = Optional.ofNullable(businessIndustrialClassification);
+    return this;
+  }
+
+  /**
+   * The Standard Industrial Classification (SIC) division of the industry the person works or
+   * worked in; May accompany any `employment_status`; Distinct from
+   * `LegalEntity.business_industrial_classification`, which classifies a legal entity on the same
+   * account
+   */
+  public PartyEmployment withBusinessIndustrialClassification(
+      Optional<? extends AccountsEmploymentBusinessIndustrialClassification>
+          businessIndustrialClassification) {
+    Utils.checkNotNull(businessIndustrialClassification, "businessIndustrialClassification");
+    this.businessIndustrialClassification = businessIndustrialClassification;
+    return this;
   }
 
   /** The business name of an investor's employer. */
@@ -271,7 +329,9 @@ public class PartyEmployment {
       return false;
     }
     PartyEmployment other = (PartyEmployment) o;
-    return Utils.enhancedDeepEquals(this.employer, other.employer)
+    return Utils.enhancedDeepEquals(
+            this.businessIndustrialClassification, other.businessIndustrialClassification)
+        && Utils.enhancedDeepEquals(this.employer, other.employer)
         && Utils.enhancedDeepEquals(this.employerAddress, other.employerAddress)
         && Utils.enhancedDeepEquals(this.employmentId, other.employmentId)
         && Utils.enhancedDeepEquals(this.employmentStatus, other.employmentStatus)
@@ -282,13 +342,21 @@ public class PartyEmployment {
   @Override
   public int hashCode() {
     return Utils.enhancedHash(
-        employer, employerAddress, employmentId, employmentStatus, occupation, startYear);
+        businessIndustrialClassification,
+        employer,
+        employerAddress,
+        employmentId,
+        employmentStatus,
+        occupation,
+        startYear);
   }
 
   @Override
   public String toString() {
     return Utils.toString(
         PartyEmployment.class,
+        "businessIndustrialClassification",
+        businessIndustrialClassification,
         "employer",
         employer,
         "employerAddress",
@@ -306,6 +374,9 @@ public class PartyEmployment {
   @SuppressWarnings("UnusedReturnValue")
   public static final class Builder {
 
+    private Optional<? extends AccountsEmploymentBusinessIndustrialClassification>
+        businessIndustrialClassification = Optional.empty();
+
     private Optional<String> employer = Optional.empty();
 
     private JsonNullable<? extends PartyEmployerAddress> employerAddress = JsonNullable.undefined();
@@ -320,6 +391,33 @@ public class PartyEmployment {
 
     private Builder() {
       // force use of static builder() method
+    }
+
+    /**
+     * The Standard Industrial Classification (SIC) division of the industry the person works or
+     * worked in; May accompany any `employment_status`; Distinct from
+     * `LegalEntity.business_industrial_classification`, which classifies a legal entity on the same
+     * account
+     */
+    public Builder businessIndustrialClassification(
+        AccountsEmploymentBusinessIndustrialClassification businessIndustrialClassification) {
+      Utils.checkNotNull(businessIndustrialClassification, "businessIndustrialClassification");
+      this.businessIndustrialClassification = Optional.ofNullable(businessIndustrialClassification);
+      return this;
+    }
+
+    /**
+     * The Standard Industrial Classification (SIC) division of the industry the person works or
+     * worked in; May accompany any `employment_status`; Distinct from
+     * `LegalEntity.business_industrial_classification`, which classifies a legal entity on the same
+     * account
+     */
+    public Builder businessIndustrialClassification(
+        Optional<? extends AccountsEmploymentBusinessIndustrialClassification>
+            businessIndustrialClassification) {
+      Utils.checkNotNull(businessIndustrialClassification, "businessIndustrialClassification");
+      this.businessIndustrialClassification = businessIndustrialClassification;
+      return this;
     }
 
     /** The business name of an investor's employer. */
@@ -435,7 +533,13 @@ public class PartyEmployment {
     public PartyEmployment build() {
 
       return new PartyEmployment(
-          employer, employerAddress, employmentId, employmentStatus, occupation, startYear);
+          businessIndustrialClassification,
+          employer,
+          employerAddress,
+          employmentId,
+          employmentStatus,
+          occupation,
+          startYear);
     }
   }
 }

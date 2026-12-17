@@ -99,6 +99,7 @@ public class FeeType {
   public static final FeeType CLEARING = new FeeType("CLEARING");
   public static final FeeType PROMOTIONAL_CREDIT_CLAWBACK =
       new FeeType("PROMOTIONAL_CREDIT_CLAWBACK");
+  public static final FeeType SETTLEMENT = new FeeType("SETTLEMENT");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -212,6 +213,7 @@ public class FeeType {
     map.put("CONFIRM", CONFIRM);
     map.put("CLEARING", CLEARING);
     map.put("PROMOTIONAL_CREDIT_CLAWBACK", PROMOTIONAL_CREDIT_CLAWBACK);
+    map.put("SETTLEMENT", SETTLEMENT);
     return map;
   }
 
@@ -266,6 +268,7 @@ public class FeeType {
     map.put("CONFIRM", FeeTypeEnum.CONFIRM);
     map.put("CLEARING", FeeTypeEnum.CLEARING);
     map.put("PROMOTIONAL_CREDIT_CLAWBACK", FeeTypeEnum.PROMOTIONAL_CREDIT_CLAWBACK);
+    map.put("SETTLEMENT", FeeTypeEnum.SETTLEMENT);
     return map;
   }
 
@@ -346,6 +349,7 @@ public class FeeType {
     CONFIRM("CONFIRM"),
     CLEARING("CLEARING"),
     PROMOTIONAL_CREDIT_CLAWBACK("PROMOTIONAL_CREDIT_CLAWBACK"),
+    SETTLEMENT("SETTLEMENT"),
     ;
 
     private final String value;

@@ -5,6 +5,10 @@
 
 ### Available Operations
 
+* [forceApproveHoldingsGroupDeposit](#forceapproveholdingsgroupdeposit) - Force Approve Holdings Group Deposit
+* [forceRejectHoldingsGroupDeposit](#forcerejectholdingsgroupdeposit) - Force Reject Holdings Group Deposit
+* [forceApproveHoldingsGroupWithdrawal](#forceapproveholdingsgroupwithdrawal) - Force Approve Holdings Group Withdrawal
+* [forceRejectHoldingsGroupWithdrawal](#forcerejectholdingsgroupwithdrawal) - Force Reject Holdings Group Withdrawal
 * [simulateCreateCheckDeposit](#simulatecreatecheckdeposit) - Simulate Check Deposit Creation
 * [forceApproveCheckDeposit](#forceapprovecheckdeposit) - Check Deposit Approval
 * [forceApproveAchDeposit](#forceapproveachdeposit) - ACH Deposit Approval
@@ -29,6 +33,270 @@
 * [forceRejectCashJournal](#forcerejectcashjournal) - Force Reject Cash Journal
 * [forceApprovePositionJournal](#forceapprovepositionjournal) - Force Approve Position Journal
 * [forceRejectPositionJournal](#forcerejectpositionjournal) - Force Reject Position Journal
+
+## forceApproveHoldingsGroupDeposit
+
+Forces an approval on an existing Holdings Group deposit pending review - FOR TESTING
+
+### Example Usage
+
+<!-- UsageSnippet language="java" operationID="HoldingsGroupDeposits_ForceApproveHoldingsGroupDeposit" method="post" path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/deposits/{deposit_id}:forceApprove" -->
+```java
+package hello.world;
+
+import com.apexfintechsolutions.ascendsdk.SDK;
+import com.apexfintechsolutions.ascendsdk.models.components.*;
+import com.apexfintechsolutions.ascendsdk.models.errors.Status;
+import com.apexfintechsolutions.ascendsdk.models.operations.HoldingsGroupDepositsForceApproveHoldingsGroupDepositResponse;
+import java.lang.Exception;
+
+public class Application {
+
+    public static void main(String[] args) throws Status, Exception {
+
+        SDK sdk = SDK.builder()
+                .security(Security.builder()
+                    .apiKey("ABCDEFGHIJ0123456789abcdefghij0123456789")
+                    .serviceAccountCreds(ServiceAccountCreds.builder()
+                        .privateKey("-----BEGIN PRIVATE KEY--{OMITTED FOR BREVITY}")
+                        .name("FinFirm")
+                        .organization("correspondents/00000000-0000-0000-0000-000000000000")
+                        .type("serviceAccount")
+                        .build())
+                    .build())
+            .build();
+
+        HoldingsGroupDepositsForceApproveHoldingsGroupDepositResponse res = sdk.testSimulation().forceApproveHoldingsGroupDeposit()
+                .holdingsGroupId("01H8FB90ZRRFWXB4XC2JPJ1D4Y")
+                .depositId("20260430000001")
+                .forceApproveHoldingsGroupDepositRequestCreate(ForceApproveHoldingsGroupDepositRequestCreate.builder()
+                    .name("holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/deposits/20260430000001")
+                    .build())
+                .call();
+
+        if (res.holdingsGroupDeposit().isPresent()) {
+            // handle response
+        }
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                 | Type                                                                                                                      | Required                                                                                                                  | Description                                                                                                               | Example                                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `holdingsGroupId`                                                                                                         | *String*                                                                                                                  | :heavy_check_mark:                                                                                                        | The holdingsGroup id.                                                                                                     | 01H8FB90ZRRFWXB4XC2JPJ1D4Y                                                                                                |
+| `depositId`                                                                                                               | *String*                                                                                                                  | :heavy_check_mark:                                                                                                        | The deposit id.                                                                                                           | 20260430000001                                                                                                            |
+| `forceApproveHoldingsGroupDepositRequestCreate`                                                                           | [ForceApproveHoldingsGroupDepositRequestCreate](../../models/components/ForceApproveHoldingsGroupDepositRequestCreate.md) | :heavy_check_mark:                                                                                                        | N/A                                                                                                                       |                                                                                                                           |
+
+### Response
+
+**[HoldingsGroupDepositsForceApproveHoldingsGroupDepositResponse](../../models/operations/HoldingsGroupDepositsForceApproveHoldingsGroupDepositResponse.md)**
+
+### Errors
+
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| models/errors/Status   | 400, 403, 404          | application/json       |
+| models/errors/SDKError | 4XX, 5XX               | \*/\*                  |
+
+## forceRejectHoldingsGroupDeposit
+
+Forces a rejection on an existing Holdings Group deposit pending review - FOR TESTING
+
+### Example Usage
+
+<!-- UsageSnippet language="java" operationID="HoldingsGroupDeposits_ForceRejectHoldingsGroupDeposit" method="post" path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/deposits/{deposit_id}:forceReject" -->
+```java
+package hello.world;
+
+import com.apexfintechsolutions.ascendsdk.SDK;
+import com.apexfintechsolutions.ascendsdk.models.components.*;
+import com.apexfintechsolutions.ascendsdk.models.errors.Status;
+import com.apexfintechsolutions.ascendsdk.models.operations.HoldingsGroupDepositsForceRejectHoldingsGroupDepositResponse;
+import java.lang.Exception;
+
+public class Application {
+
+    public static void main(String[] args) throws Status, Exception {
+
+        SDK sdk = SDK.builder()
+                .security(Security.builder()
+                    .apiKey("ABCDEFGHIJ0123456789abcdefghij0123456789")
+                    .serviceAccountCreds(ServiceAccountCreds.builder()
+                        .privateKey("-----BEGIN PRIVATE KEY--{OMITTED FOR BREVITY}")
+                        .name("FinFirm")
+                        .organization("correspondents/00000000-0000-0000-0000-000000000000")
+                        .type("serviceAccount")
+                        .build())
+                    .build())
+            .build();
+
+        HoldingsGroupDepositsForceRejectHoldingsGroupDepositResponse res = sdk.testSimulation().forceRejectHoldingsGroupDeposit()
+                .holdingsGroupId("01H8FB90ZRRFWXB4XC2JPJ1D4Y")
+                .depositId("20260430000001")
+                .forceRejectHoldingsGroupDepositRequestCreate(ForceRejectHoldingsGroupDepositRequestCreate.builder()
+                    .name("holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/deposits/20260430000001")
+                    .build())
+                .call();
+
+        if (res.holdingsGroupDeposit().isPresent()) {
+            // handle response
+        }
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                               | Type                                                                                                                    | Required                                                                                                                | Description                                                                                                             | Example                                                                                                                 |
+| ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `holdingsGroupId`                                                                                                       | *String*                                                                                                                | :heavy_check_mark:                                                                                                      | The holdingsGroup id.                                                                                                   | 01H8FB90ZRRFWXB4XC2JPJ1D4Y                                                                                              |
+| `depositId`                                                                                                             | *String*                                                                                                                | :heavy_check_mark:                                                                                                      | The deposit id.                                                                                                         | 20260430000001                                                                                                          |
+| `forceRejectHoldingsGroupDepositRequestCreate`                                                                          | [ForceRejectHoldingsGroupDepositRequestCreate](../../models/components/ForceRejectHoldingsGroupDepositRequestCreate.md) | :heavy_check_mark:                                                                                                      | N/A                                                                                                                     |                                                                                                                         |
+
+### Response
+
+**[HoldingsGroupDepositsForceRejectHoldingsGroupDepositResponse](../../models/operations/HoldingsGroupDepositsForceRejectHoldingsGroupDepositResponse.md)**
+
+### Errors
+
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| models/errors/Status   | 400, 403, 404          | application/json       |
+| models/errors/SDKError | 4XX, 5XX               | \*/\*                  |
+
+## forceApproveHoldingsGroupWithdrawal
+
+Forces an approval on an existing Holdings Group withdrawal pending review - FOR TESTING
+
+### Example Usage
+
+<!-- UsageSnippet language="java" operationID="HoldingsGroupWithdrawals_ForceApproveHoldingsGroupWithdrawal" method="post" path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/withdrawals/{withdrawal_id}:forceApprove" -->
+```java
+package hello.world;
+
+import com.apexfintechsolutions.ascendsdk.SDK;
+import com.apexfintechsolutions.ascendsdk.models.components.*;
+import com.apexfintechsolutions.ascendsdk.models.errors.Status;
+import com.apexfintechsolutions.ascendsdk.models.operations.HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalResponse;
+import java.lang.Exception;
+
+public class Application {
+
+    public static void main(String[] args) throws Status, Exception {
+
+        SDK sdk = SDK.builder()
+                .security(Security.builder()
+                    .apiKey("ABCDEFGHIJ0123456789abcdefghij0123456789")
+                    .serviceAccountCreds(ServiceAccountCreds.builder()
+                        .privateKey("-----BEGIN PRIVATE KEY--{OMITTED FOR BREVITY}")
+                        .name("FinFirm")
+                        .organization("correspondents/00000000-0000-0000-0000-000000000000")
+                        .type("serviceAccount")
+                        .build())
+                    .build())
+            .build();
+
+        HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalResponse res = sdk.testSimulation().forceApproveHoldingsGroupWithdrawal()
+                .holdingsGroupId("01H8FB90ZRRFWXB4XC2JPJ1D4Y")
+                .withdrawalId("20260430000001")
+                .forceApproveHoldingsGroupWithdrawalRequestCreate(ForceApproveHoldingsGroupWithdrawalRequestCreate.builder()
+                    .name("holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/withdrawals/20260430000001")
+                    .build())
+                .call();
+
+        if (res.holdingsGroupWithdrawal().isPresent()) {
+            // handle response
+        }
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                       | Type                                                                                                                            | Required                                                                                                                        | Description                                                                                                                     | Example                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `holdingsGroupId`                                                                                                               | *String*                                                                                                                        | :heavy_check_mark:                                                                                                              | The holdingsGroup id.                                                                                                           | 01H8FB90ZRRFWXB4XC2JPJ1D4Y                                                                                                      |
+| `withdrawalId`                                                                                                                  | *String*                                                                                                                        | :heavy_check_mark:                                                                                                              | The withdrawal id.                                                                                                              | 20260430000001                                                                                                                  |
+| `forceApproveHoldingsGroupWithdrawalRequestCreate`                                                                              | [ForceApproveHoldingsGroupWithdrawalRequestCreate](../../models/components/ForceApproveHoldingsGroupWithdrawalRequestCreate.md) | :heavy_check_mark:                                                                                                              | N/A                                                                                                                             |                                                                                                                                 |
+
+### Response
+
+**[HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalResponse](../../models/operations/HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalResponse.md)**
+
+### Errors
+
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| models/errors/Status   | 400, 403, 404          | application/json       |
+| models/errors/SDKError | 4XX, 5XX               | \*/\*                  |
+
+## forceRejectHoldingsGroupWithdrawal
+
+Forces a rejection on an existing Holdings Group withdrawal pending review - FOR TESTING
+
+### Example Usage
+
+<!-- UsageSnippet language="java" operationID="HoldingsGroupWithdrawals_ForceRejectHoldingsGroupWithdrawal" method="post" path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/withdrawals/{withdrawal_id}:forceReject" -->
+```java
+package hello.world;
+
+import com.apexfintechsolutions.ascendsdk.SDK;
+import com.apexfintechsolutions.ascendsdk.models.components.*;
+import com.apexfintechsolutions.ascendsdk.models.errors.Status;
+import com.apexfintechsolutions.ascendsdk.models.operations.HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalResponse;
+import java.lang.Exception;
+
+public class Application {
+
+    public static void main(String[] args) throws Status, Exception {
+
+        SDK sdk = SDK.builder()
+                .security(Security.builder()
+                    .apiKey("ABCDEFGHIJ0123456789abcdefghij0123456789")
+                    .serviceAccountCreds(ServiceAccountCreds.builder()
+                        .privateKey("-----BEGIN PRIVATE KEY--{OMITTED FOR BREVITY}")
+                        .name("FinFirm")
+                        .organization("correspondents/00000000-0000-0000-0000-000000000000")
+                        .type("serviceAccount")
+                        .build())
+                    .build())
+            .build();
+
+        HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalResponse res = sdk.testSimulation().forceRejectHoldingsGroupWithdrawal()
+                .holdingsGroupId("01H8FB90ZRRFWXB4XC2JPJ1D4Y")
+                .withdrawalId("20260430000001")
+                .forceRejectHoldingsGroupWithdrawalRequestCreate(ForceRejectHoldingsGroupWithdrawalRequestCreate.builder()
+                    .name("holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/withdrawals/20260430000001")
+                    .build())
+                .call();
+
+        if (res.holdingsGroupWithdrawal().isPresent()) {
+            // handle response
+        }
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                     | Type                                                                                                                          | Required                                                                                                                      | Description                                                                                                                   | Example                                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `holdingsGroupId`                                                                                                             | *String*                                                                                                                      | :heavy_check_mark:                                                                                                            | The holdingsGroup id.                                                                                                         | 01H8FB90ZRRFWXB4XC2JPJ1D4Y                                                                                                    |
+| `withdrawalId`                                                                                                                | *String*                                                                                                                      | :heavy_check_mark:                                                                                                            | The withdrawal id.                                                                                                            | 20260430000001                                                                                                                |
+| `forceRejectHoldingsGroupWithdrawalRequestCreate`                                                                             | [ForceRejectHoldingsGroupWithdrawalRequestCreate](../../models/components/ForceRejectHoldingsGroupWithdrawalRequestCreate.md) | :heavy_check_mark:                                                                                                            | N/A                                                                                                                           |                                                                                                                               |
+
+### Response
+
+**[HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalResponse](../../models/operations/HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalResponse.md)**
+
+### Errors
+
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| models/errors/Status   | 400, 403, 404          | application/json       |
+| models/errors/SDKError | 4XX, 5XX               | \*/\*                  |
 
 ## simulateCreateCheckDeposit
 

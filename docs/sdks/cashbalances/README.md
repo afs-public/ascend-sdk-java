@@ -27,7 +27,7 @@ import java.lang.Exception;
 
 public class Application {
 
-    public static void main(String[] args) throws Status, Exception {
+    public static void main(String[] args) throws Status, Status, Exception {
 
         SDK sdk = SDK.builder()
                 .security(Security.builder()
@@ -69,4 +69,5 @@ public class Application {
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
 | models/errors/Status   | 400, 403               | application/json       |
+| models/errors/Status   | 503, 504               | application/json       |
 | models/errors/SDKError | 4XX, 5XX               | \*/\*                  |

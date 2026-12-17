@@ -89,7 +89,8 @@ public class SetExtraReportingDataResponseBasketOrder {
 
   /**
    * Time the order request was received by the client. Must be in the past. Timezone will default
-   * to UTC if not provided.
+   * to UTC if not provided. This time is used for CAT reporting and should be provided with at
+   * least millisecond precision.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("client_order_received_time")
@@ -470,7 +471,8 @@ public class SetExtraReportingDataResponseBasketOrder {
 
   /**
    * Time the order request was received by the client. Must be in the past. Timezone will default
-   * to UTC if not provided.
+   * to UTC if not provided. This time is used for CAT reporting and should be provided with at
+   * least millisecond precision.
    */
   @JsonIgnore
   public JsonNullable<OffsetDateTime> clientOrderReceivedTime() {
@@ -846,7 +848,8 @@ public class SetExtraReportingDataResponseBasketOrder {
 
   /**
    * Time the order request was received by the client. Must be in the past. Timezone will default
-   * to UTC if not provided.
+   * to UTC if not provided. This time is used for CAT reporting and should be provided with at
+   * least millisecond precision.
    */
   public SetExtraReportingDataResponseBasketOrder withClientOrderReceivedTime(
       OffsetDateTime clientOrderReceivedTime) {
@@ -857,7 +860,8 @@ public class SetExtraReportingDataResponseBasketOrder {
 
   /**
    * Time the order request was received by the client. Must be in the past. Timezone will default
-   * to UTC if not provided.
+   * to UTC if not provided. This time is used for CAT reporting and should be provided with at
+   * least millisecond precision.
    */
   public SetExtraReportingDataResponseBasketOrder withClientOrderReceivedTime(
       JsonNullable<OffsetDateTime> clientOrderReceivedTime) {
@@ -1661,7 +1665,8 @@ public class SetExtraReportingDataResponseBasketOrder {
 
     /**
      * Time the order request was received by the client. Must be in the past. Timezone will default
-     * to UTC if not provided.
+     * to UTC if not provided. This time is used for CAT reporting and should be provided with at
+     * least millisecond precision.
      */
     public Builder clientOrderReceivedTime(OffsetDateTime clientOrderReceivedTime) {
       Utils.checkNotNull(clientOrderReceivedTime, "clientOrderReceivedTime");
@@ -1671,7 +1676,8 @@ public class SetExtraReportingDataResponseBasketOrder {
 
     /**
      * Time the order request was received by the client. Must be in the past. Timezone will default
-     * to UTC if not provided.
+     * to UTC if not provided. This time is used for CAT reporting and should be provided with at
+     * least millisecond precision.
      */
     public Builder clientOrderReceivedTime(JsonNullable<OffsetDateTime> clientOrderReceivedTime) {
       Utils.checkNotNull(clientOrderReceivedTime, "clientOrderReceivedTime");

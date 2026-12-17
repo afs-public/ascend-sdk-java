@@ -15,7 +15,8 @@ import java.util.Optional;
 /**
  * AlternativeInvestmentMailingAddress
  *
- * <p>The issuer’s mailing address.
+ * <p>The issuer’s mailing address. Only address_lines, locality (city), administrative_area
+ * (state), and postal_code are populated; other PostalAddress fields are not set.
  */
 public class AlternativeInvestmentMailingAddress {
   /**

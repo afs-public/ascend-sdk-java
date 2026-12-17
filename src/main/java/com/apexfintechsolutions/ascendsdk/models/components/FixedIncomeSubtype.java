@@ -53,6 +53,9 @@ public class FixedIncomeSubtype {
   public static final FixedIncomeSubtype BILL = new FixedIncomeSubtype("BILL");
   public static final FixedIncomeSubtype NOTE = new FixedIncomeSubtype("NOTE");
   public static final FixedIncomeSubtype TIPS = new FixedIncomeSubtype("TIPS");
+  public static final FixedIncomeSubtype GENERAL_OBLIGATION =
+      new FixedIncomeSubtype("GENERAL_OBLIGATION");
+  public static final FixedIncomeSubtype REVENUE = new FixedIncomeSubtype("REVENUE");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -126,6 +129,8 @@ public class FixedIncomeSubtype {
     map.put("BILL", BILL);
     map.put("NOTE", NOTE);
     map.put("TIPS", TIPS);
+    map.put("GENERAL_OBLIGATION", GENERAL_OBLIGATION);
+    map.put("REVENUE", REVENUE);
     return map;
   }
 
@@ -139,6 +144,8 @@ public class FixedIncomeSubtype {
     map.put("BILL", FixedIncomeSubtypeEnum.BILL);
     map.put("NOTE", FixedIncomeSubtypeEnum.NOTE);
     map.put("TIPS", FixedIncomeSubtypeEnum.TIPS);
+    map.put("GENERAL_OBLIGATION", FixedIncomeSubtypeEnum.GENERAL_OBLIGATION);
+    map.put("REVENUE", FixedIncomeSubtypeEnum.REVENUE);
     return map;
   }
 
@@ -179,6 +186,8 @@ public class FixedIncomeSubtype {
     BILL("BILL"),
     NOTE("NOTE"),
     TIPS("TIPS"),
+    GENERAL_OBLIGATION("GENERAL_OBLIGATION"),
+    REVENUE("REVENUE"),
     ;
 
     private final String value;

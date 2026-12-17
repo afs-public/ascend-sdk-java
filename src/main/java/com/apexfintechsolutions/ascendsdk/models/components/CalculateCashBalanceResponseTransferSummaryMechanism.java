@@ -72,6 +72,8 @@ public class CalculateCashBalanceResponseTransferSummaryMechanism {
       new CalculateCashBalanceResponseTransferSummaryMechanism("WIRE");
   public static final CalculateCashBalanceResponseTransferSummaryMechanism EXTERNAL_ACH =
       new CalculateCashBalanceResponseTransferSummaryMechanism("EXTERNAL_ACH");
+  public static final CalculateCashBalanceResponseTransferSummaryMechanism HOLDINGS_GROUP =
+      new CalculateCashBalanceResponseTransferSummaryMechanism("HOLDINGS_GROUP");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -158,6 +160,7 @@ public class CalculateCashBalanceResponseTransferSummaryMechanism {
     map.put("TPJ", TPJ);
     map.put("WIRE", WIRE);
     map.put("EXTERNAL_ACH", EXTERNAL_ACH);
+    map.put("HOLDINGS_GROUP", HOLDINGS_GROUP);
     return map;
   }
 
@@ -179,6 +182,8 @@ public class CalculateCashBalanceResponseTransferSummaryMechanism {
     map.put("TPJ", CalculateCashBalanceResponseTransferSummaryMechanismEnum.TPJ);
     map.put("WIRE", CalculateCashBalanceResponseTransferSummaryMechanismEnum.WIRE);
     map.put("EXTERNAL_ACH", CalculateCashBalanceResponseTransferSummaryMechanismEnum.EXTERNAL_ACH);
+    map.put(
+        "HOLDINGS_GROUP", CalculateCashBalanceResponseTransferSummaryMechanismEnum.HOLDINGS_GROUP);
     return map;
   }
 
@@ -231,6 +236,7 @@ public class CalculateCashBalanceResponseTransferSummaryMechanism {
     TPJ("TPJ"),
     WIRE("WIRE"),
     EXTERNAL_ACH("EXTERNAL_ACH"),
+    HOLDINGS_GROUP("HOLDINGS_GROUP"),
     ;
 
     private final String value;

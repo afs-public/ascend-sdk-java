@@ -16,7 +16,11 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * OrderCostPreviewResponse
  *
- * <p>Preview of estimated costs for a chosen quantity, asset, capacity, and limit price
+ * <p>Preview of estimated costs for a chosen quantity, asset, capacity, and limit price. The dollar
+ * estimates already reflect the applicable principal-factor adjustment. For TIPS, the adjustment
+ * uses the index ratio for the trade's settlement date; for pay-down bonds, it uses the current
+ * principal factor. Use the returned amounts without applying another principal-factor multiplier.
+ * Quantity remains original face value and limit price remains percent of par.
  */
 public class OrderCostPreviewResponse {
   /** The account id used in calculating order costs */
@@ -43,36 +47,37 @@ public class OrderCostPreviewResponse {
   private Optional<? extends OrderCostPreviewResponseBrokerCapacity> brokerCapacity;
 
   /**
-   * The estimated total of accrued interest that would be exchanged in an order of the given
-   * quantity
+   * The estimated accrued-interest dollar amount exchanged for the given quantity. This amount
+   * already reflects the applicable principal-factor adjustment; do not apply the factor again.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("estimated_accrued_interest")
   private JsonNullable<? extends EstimatedAccruedInterest> estimatedAccruedInterest;
 
   /**
-   * The principal amount involved, which is the notional value of the underlying assets that would
-   * be exchanged for the given quantity
+   * The estimated principal amount exchanged for the given quantity and limit price, excluding
+   * accrued interest. This dollar amount already reflects the applicable principal factor; do not
+   * apply the factor again.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("estimated_gross_amount")
   private JsonNullable<? extends EstimatedGrossAmount> estimatedGrossAmount;
 
   /**
-   * Customer disclosure of the estimated gross credit (fee / markup) amount retained by broker
-   * based given the price adjustment schedule configured for orders executed in a principal
-   * capacity for a given quantity, and limit price. This amount is priced into the
-   * estimated_gross_credit_amount and is not separately charged explicitly.
+   * Customer disclosure of the estimated gross credit (fee / markup) retained by the broker under
+   * the price adjustment schedule for a principal-capacity order of the given quantity and limit
+   * price. This dollar amount already reflects the applicable principal factor. Do not apply the
+   * factor again or add this disclosure amount to estimated_net_amount as an additional charge.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("estimated_gross_credit_amount")
   private JsonNullable<? extends EstimatedGrossCreditAmount> estimatedGrossCreditAmount;
 
   /**
-   * The estimated net notional amount involved in an order of the given quantity, capacity, and
-   * limit price. This will be the sum of the estimated gross amount and accrued interest, rounded
-   * to two decimal places. (For orders in the principal capacity, this total will include
-   * mark-up/mark-down price adjustments.)
+   * The estimated net transaction amount for the given quantity, capacity, and limit price,
+   * including accrued interest and, for principal-capacity orders, mark-up/mark-down price
+   * adjustments. This total is rounded to two decimal places and already reflects the applicable
+   * principal-factor adjustment; do not apply the factor again.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("estimated_net_amount")
@@ -101,7 +106,8 @@ public class OrderCostPreviewResponse {
 
   /**
    * The quantity of the designated asset that would be ordered. For Fixed Income: Expressed in the
-   * par (face-value) amount and may not exceed two decimal places for USD-based currencies.
+   * original par (face-value) amount, before principal-factor adjustment, and may not exceed two
+   * decimal places for USD-based currencies.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("quantity")
@@ -210,8 +216,8 @@ public class OrderCostPreviewResponse {
   }
 
   /**
-   * The estimated total of accrued interest that would be exchanged in an order of the given
-   * quantity
+   * The estimated accrued-interest dollar amount exchanged for the given quantity. This amount
+   * already reflects the applicable principal-factor adjustment; do not apply the factor again.
    */
   @SuppressWarnings("unchecked")
   @JsonIgnore
@@ -220,8 +226,9 @@ public class OrderCostPreviewResponse {
   }
 
   /**
-   * The principal amount involved, which is the notional value of the underlying assets that would
-   * be exchanged for the given quantity
+   * The estimated principal amount exchanged for the given quantity and limit price, excluding
+   * accrued interest. This dollar amount already reflects the applicable principal factor; do not
+   * apply the factor again.
    */
   @SuppressWarnings("unchecked")
   @JsonIgnore
@@ -230,10 +237,10 @@ public class OrderCostPreviewResponse {
   }
 
   /**
-   * Customer disclosure of the estimated gross credit (fee / markup) amount retained by broker
-   * based given the price adjustment schedule configured for orders executed in a principal
-   * capacity for a given quantity, and limit price. This amount is priced into the
-   * estimated_gross_credit_amount and is not separately charged explicitly.
+   * Customer disclosure of the estimated gross credit (fee / markup) retained by the broker under
+   * the price adjustment schedule for a principal-capacity order of the given quantity and limit
+   * price. This dollar amount already reflects the applicable principal factor. Do not apply the
+   * factor again or add this disclosure amount to estimated_net_amount as an additional charge.
    */
   @SuppressWarnings("unchecked")
   @JsonIgnore
@@ -242,10 +249,10 @@ public class OrderCostPreviewResponse {
   }
 
   /**
-   * The estimated net notional amount involved in an order of the given quantity, capacity, and
-   * limit price. This will be the sum of the estimated gross amount and accrued interest, rounded
-   * to two decimal places. (For orders in the principal capacity, this total will include
-   * mark-up/mark-down price adjustments.)
+   * The estimated net transaction amount for the given quantity, capacity, and limit price,
+   * including accrued interest and, for principal-capacity orders, mark-up/mark-down price
+   * adjustments. This total is rounded to two decimal places and already reflects the applicable
+   * principal-factor adjustment; do not apply the factor again.
    */
   @SuppressWarnings("unchecked")
   @JsonIgnore
@@ -281,7 +288,8 @@ public class OrderCostPreviewResponse {
 
   /**
    * The quantity of the designated asset that would be ordered. For Fixed Income: Expressed in the
-   * par (face-value) amount and may not exceed two decimal places for USD-based currencies.
+   * original par (face-value) amount, before principal-factor adjustment, and may not exceed two
+   * decimal places for USD-based currencies.
    */
   @SuppressWarnings("unchecked")
   @JsonIgnore
@@ -365,8 +373,8 @@ public class OrderCostPreviewResponse {
   }
 
   /**
-   * The estimated total of accrued interest that would be exchanged in an order of the given
-   * quantity
+   * The estimated accrued-interest dollar amount exchanged for the given quantity. This amount
+   * already reflects the applicable principal-factor adjustment; do not apply the factor again.
    */
   public OrderCostPreviewResponse withEstimatedAccruedInterest(
       EstimatedAccruedInterest estimatedAccruedInterest) {
@@ -376,8 +384,8 @@ public class OrderCostPreviewResponse {
   }
 
   /**
-   * The estimated total of accrued interest that would be exchanged in an order of the given
-   * quantity
+   * The estimated accrued-interest dollar amount exchanged for the given quantity. This amount
+   * already reflects the applicable principal-factor adjustment; do not apply the factor again.
    */
   public OrderCostPreviewResponse withEstimatedAccruedInterest(
       JsonNullable<? extends EstimatedAccruedInterest> estimatedAccruedInterest) {
@@ -387,8 +395,9 @@ public class OrderCostPreviewResponse {
   }
 
   /**
-   * The principal amount involved, which is the notional value of the underlying assets that would
-   * be exchanged for the given quantity
+   * The estimated principal amount exchanged for the given quantity and limit price, excluding
+   * accrued interest. This dollar amount already reflects the applicable principal factor; do not
+   * apply the factor again.
    */
   public OrderCostPreviewResponse withEstimatedGrossAmount(
       EstimatedGrossAmount estimatedGrossAmount) {
@@ -398,8 +407,9 @@ public class OrderCostPreviewResponse {
   }
 
   /**
-   * The principal amount involved, which is the notional value of the underlying assets that would
-   * be exchanged for the given quantity
+   * The estimated principal amount exchanged for the given quantity and limit price, excluding
+   * accrued interest. This dollar amount already reflects the applicable principal factor; do not
+   * apply the factor again.
    */
   public OrderCostPreviewResponse withEstimatedGrossAmount(
       JsonNullable<? extends EstimatedGrossAmount> estimatedGrossAmount) {
@@ -409,10 +419,10 @@ public class OrderCostPreviewResponse {
   }
 
   /**
-   * Customer disclosure of the estimated gross credit (fee / markup) amount retained by broker
-   * based given the price adjustment schedule configured for orders executed in a principal
-   * capacity for a given quantity, and limit price. This amount is priced into the
-   * estimated_gross_credit_amount and is not separately charged explicitly.
+   * Customer disclosure of the estimated gross credit (fee / markup) retained by the broker under
+   * the price adjustment schedule for a principal-capacity order of the given quantity and limit
+   * price. This dollar amount already reflects the applicable principal factor. Do not apply the
+   * factor again or add this disclosure amount to estimated_net_amount as an additional charge.
    */
   public OrderCostPreviewResponse withEstimatedGrossCreditAmount(
       EstimatedGrossCreditAmount estimatedGrossCreditAmount) {
@@ -422,10 +432,10 @@ public class OrderCostPreviewResponse {
   }
 
   /**
-   * Customer disclosure of the estimated gross credit (fee / markup) amount retained by broker
-   * based given the price adjustment schedule configured for orders executed in a principal
-   * capacity for a given quantity, and limit price. This amount is priced into the
-   * estimated_gross_credit_amount and is not separately charged explicitly.
+   * Customer disclosure of the estimated gross credit (fee / markup) retained by the broker under
+   * the price adjustment schedule for a principal-capacity order of the given quantity and limit
+   * price. This dollar amount already reflects the applicable principal factor. Do not apply the
+   * factor again or add this disclosure amount to estimated_net_amount as an additional charge.
    */
   public OrderCostPreviewResponse withEstimatedGrossCreditAmount(
       JsonNullable<? extends EstimatedGrossCreditAmount> estimatedGrossCreditAmount) {
@@ -435,10 +445,10 @@ public class OrderCostPreviewResponse {
   }
 
   /**
-   * The estimated net notional amount involved in an order of the given quantity, capacity, and
-   * limit price. This will be the sum of the estimated gross amount and accrued interest, rounded
-   * to two decimal places. (For orders in the principal capacity, this total will include
-   * mark-up/mark-down price adjustments.)
+   * The estimated net transaction amount for the given quantity, capacity, and limit price,
+   * including accrued interest and, for principal-capacity orders, mark-up/mark-down price
+   * adjustments. This total is rounded to two decimal places and already reflects the applicable
+   * principal-factor adjustment; do not apply the factor again.
    */
   public OrderCostPreviewResponse withEstimatedNetAmount(EstimatedNetAmount estimatedNetAmount) {
     Utils.checkNotNull(estimatedNetAmount, "estimatedNetAmount");
@@ -447,10 +457,10 @@ public class OrderCostPreviewResponse {
   }
 
   /**
-   * The estimated net notional amount involved in an order of the given quantity, capacity, and
-   * limit price. This will be the sum of the estimated gross amount and accrued interest, rounded
-   * to two decimal places. (For orders in the principal capacity, this total will include
-   * mark-up/mark-down price adjustments.)
+   * The estimated net transaction amount for the given quantity, capacity, and limit price,
+   * including accrued interest and, for principal-capacity orders, mark-up/mark-down price
+   * adjustments. This total is rounded to two decimal places and already reflects the applicable
+   * principal-factor adjustment; do not apply the factor again.
    */
   public OrderCostPreviewResponse withEstimatedNetAmount(
       JsonNullable<? extends EstimatedNetAmount> estimatedNetAmount) {
@@ -518,7 +528,8 @@ public class OrderCostPreviewResponse {
 
   /**
    * The quantity of the designated asset that would be ordered. For Fixed Income: Expressed in the
-   * par (face-value) amount and may not exceed two decimal places for USD-based currencies.
+   * original par (face-value) amount, before principal-factor adjustment, and may not exceed two
+   * decimal places for USD-based currencies.
    */
   public OrderCostPreviewResponse withQuantity(OrderCostPreviewResponseQuantity quantity) {
     Utils.checkNotNull(quantity, "quantity");
@@ -528,7 +539,8 @@ public class OrderCostPreviewResponse {
 
   /**
    * The quantity of the designated asset that would be ordered. For Fixed Income: Expressed in the
-   * par (face-value) amount and may not exceed two decimal places for USD-based currencies.
+   * original par (face-value) amount, before principal-factor adjustment, and may not exceed two
+   * decimal places for USD-based currencies.
    */
   public OrderCostPreviewResponse withQuantity(
       JsonNullable<? extends OrderCostPreviewResponseQuantity> quantity) {
@@ -733,8 +745,8 @@ public class OrderCostPreviewResponse {
     }
 
     /**
-     * The estimated total of accrued interest that would be exchanged in an order of the given
-     * quantity
+     * The estimated accrued-interest dollar amount exchanged for the given quantity. This amount
+     * already reflects the applicable principal-factor adjustment; do not apply the factor again.
      */
     public Builder estimatedAccruedInterest(EstimatedAccruedInterest estimatedAccruedInterest) {
       Utils.checkNotNull(estimatedAccruedInterest, "estimatedAccruedInterest");
@@ -743,8 +755,8 @@ public class OrderCostPreviewResponse {
     }
 
     /**
-     * The estimated total of accrued interest that would be exchanged in an order of the given
-     * quantity
+     * The estimated accrued-interest dollar amount exchanged for the given quantity. This amount
+     * already reflects the applicable principal-factor adjustment; do not apply the factor again.
      */
     public Builder estimatedAccruedInterest(
         JsonNullable<? extends EstimatedAccruedInterest> estimatedAccruedInterest) {
@@ -754,8 +766,9 @@ public class OrderCostPreviewResponse {
     }
 
     /**
-     * The principal amount involved, which is the notional value of the underlying assets that
-     * would be exchanged for the given quantity
+     * The estimated principal amount exchanged for the given quantity and limit price, excluding
+     * accrued interest. This dollar amount already reflects the applicable principal factor; do not
+     * apply the factor again.
      */
     public Builder estimatedGrossAmount(EstimatedGrossAmount estimatedGrossAmount) {
       Utils.checkNotNull(estimatedGrossAmount, "estimatedGrossAmount");
@@ -764,8 +777,9 @@ public class OrderCostPreviewResponse {
     }
 
     /**
-     * The principal amount involved, which is the notional value of the underlying assets that
-     * would be exchanged for the given quantity
+     * The estimated principal amount exchanged for the given quantity and limit price, excluding
+     * accrued interest. This dollar amount already reflects the applicable principal factor; do not
+     * apply the factor again.
      */
     public Builder estimatedGrossAmount(
         JsonNullable<? extends EstimatedGrossAmount> estimatedGrossAmount) {
@@ -775,10 +789,10 @@ public class OrderCostPreviewResponse {
     }
 
     /**
-     * Customer disclosure of the estimated gross credit (fee / markup) amount retained by broker
-     * based given the price adjustment schedule configured for orders executed in a principal
-     * capacity for a given quantity, and limit price. This amount is priced into the
-     * estimated_gross_credit_amount and is not separately charged explicitly.
+     * Customer disclosure of the estimated gross credit (fee / markup) retained by the broker under
+     * the price adjustment schedule for a principal-capacity order of the given quantity and limit
+     * price. This dollar amount already reflects the applicable principal factor. Do not apply the
+     * factor again or add this disclosure amount to estimated_net_amount as an additional charge.
      */
     public Builder estimatedGrossCreditAmount(
         EstimatedGrossCreditAmount estimatedGrossCreditAmount) {
@@ -788,10 +802,10 @@ public class OrderCostPreviewResponse {
     }
 
     /**
-     * Customer disclosure of the estimated gross credit (fee / markup) amount retained by broker
-     * based given the price adjustment schedule configured for orders executed in a principal
-     * capacity for a given quantity, and limit price. This amount is priced into the
-     * estimated_gross_credit_amount and is not separately charged explicitly.
+     * Customer disclosure of the estimated gross credit (fee / markup) retained by the broker under
+     * the price adjustment schedule for a principal-capacity order of the given quantity and limit
+     * price. This dollar amount already reflects the applicable principal factor. Do not apply the
+     * factor again or add this disclosure amount to estimated_net_amount as an additional charge.
      */
     public Builder estimatedGrossCreditAmount(
         JsonNullable<? extends EstimatedGrossCreditAmount> estimatedGrossCreditAmount) {
@@ -801,10 +815,10 @@ public class OrderCostPreviewResponse {
     }
 
     /**
-     * The estimated net notional amount involved in an order of the given quantity, capacity, and
-     * limit price. This will be the sum of the estimated gross amount and accrued interest, rounded
-     * to two decimal places. (For orders in the principal capacity, this total will include
-     * mark-up/mark-down price adjustments.)
+     * The estimated net transaction amount for the given quantity, capacity, and limit price,
+     * including accrued interest and, for principal-capacity orders, mark-up/mark-down price
+     * adjustments. This total is rounded to two decimal places and already reflects the applicable
+     * principal-factor adjustment; do not apply the factor again.
      */
     public Builder estimatedNetAmount(EstimatedNetAmount estimatedNetAmount) {
       Utils.checkNotNull(estimatedNetAmount, "estimatedNetAmount");
@@ -813,10 +827,10 @@ public class OrderCostPreviewResponse {
     }
 
     /**
-     * The estimated net notional amount involved in an order of the given quantity, capacity, and
-     * limit price. This will be the sum of the estimated gross amount and accrued interest, rounded
-     * to two decimal places. (For orders in the principal capacity, this total will include
-     * mark-up/mark-down price adjustments.)
+     * The estimated net transaction amount for the given quantity, capacity, and limit price,
+     * including accrued interest and, for principal-capacity orders, mark-up/mark-down price
+     * adjustments. This total is rounded to two decimal places and already reflects the applicable
+     * principal-factor adjustment; do not apply the factor again.
      */
     public Builder estimatedNetAmount(
         JsonNullable<? extends EstimatedNetAmount> estimatedNetAmount) {
@@ -883,7 +897,8 @@ public class OrderCostPreviewResponse {
 
     /**
      * The quantity of the designated asset that would be ordered. For Fixed Income: Expressed in
-     * the par (face-value) amount and may not exceed two decimal places for USD-based currencies.
+     * the original par (face-value) amount, before principal-factor adjustment, and may not exceed
+     * two decimal places for USD-based currencies.
      */
     public Builder quantity(OrderCostPreviewResponseQuantity quantity) {
       Utils.checkNotNull(quantity, "quantity");
@@ -893,7 +908,8 @@ public class OrderCostPreviewResponse {
 
     /**
      * The quantity of the designated asset that would be ordered. For Fixed Income: Expressed in
-     * the par (face-value) amount and may not exceed two decimal places for USD-based currencies.
+     * the original par (face-value) amount, before principal-factor adjustment, and may not exceed
+     * two decimal places for USD-based currencies.
      */
     public Builder quantity(JsonNullable<? extends OrderCostPreviewResponseQuantity> quantity) {
       Utils.checkNotNull(quantity, "quantity");

@@ -1,12 +1,12 @@
 lockVersion: 2.0.0
 id: 04604b59-b953-4711-ac65-9ad5897162b4
 management:
-  docChecksum: 70882cf5942133b64adb100535aa74e7
-  docVersion: v1:20261012:uat:fb5b9d92ca9a
+  docChecksum: 57821b6d38096a2228737d16e06311ee
+  docVersion: v1:20261212:uat:3cc8dcf487ed
   speakeasyVersion: 1.608.0
   generationVersion: 2.691.6
-  releaseVersion: 1.7.0
-  configChecksum: 3c094daa9308849465098d70082e8531
+  releaseVersion: 1.8.0
+  configChecksum: 345a0d02e8c72bae218101b47f8451ac
 features:
   java:
     additionalDependencies: 0.1.0
@@ -94,6 +94,8 @@ generatedFiles:
   - docs/models/components/AccountTotalNetWorthRangeUsd.md
   - docs/models/components/AccountTransfer.md
   - docs/models/components/AccountTransferType.md
+  - docs/models/components/AccountsEmploymentBusinessIndustrialClassification.md
+  - docs/models/components/AccountsEmploymentCreateBusinessIndustrialClassification.md
   - docs/models/components/AccreditationType.md
   - docs/models/components/AccruedInterest.md
   - docs/models/components/AccruedInterestAmount.md
@@ -184,6 +186,7 @@ generatedFiles:
   - docs/models/components/ActivityCashInLieuCorporateActionGeneralInformation.md
   - docs/models/components/ActivityCashRate.md
   - docs/models/components/ActivityCommission.md
+  - docs/models/components/ActivityContribution.md
   - docs/models/components/ActivityContributionType.md
   - docs/models/components/ActivityConversion.md
   - docs/models/components/ActivityConversionCashRate.md
@@ -196,11 +199,13 @@ generatedFiles:
   - docs/models/components/ActivityDate.md
   - docs/models/components/ActivityDeposit.md
   - docs/models/components/ActivityDepositType.md
+  - docs/models/components/ActivityDistribution.md
   - docs/models/components/ActivityDistributionType.md
   - docs/models/components/ActivityDrip.md
   - docs/models/components/ActivityDripAction.md
   - docs/models/components/ActivityEffectiveDate.md
   - docs/models/components/ActivityEventContractSettlement.md
+  - docs/models/components/ActivityExcessRemoval.md
   - docs/models/components/ActivityExchange.md
   - docs/models/components/ActivityExchangeCashRate.md
   - docs/models/components/ActivityExchangeCorporateActionGeneralInformation.md
@@ -239,6 +244,7 @@ generatedFiles:
   - docs/models/components/ActivityLiquidationRecordDate.md
   - docs/models/components/ActivityLiquidationSettled.md
   - docs/models/components/ActivityLiquidationSubtype.md
+  - docs/models/components/ActivityMarkToMarket.md
   - docs/models/components/ActivityMaturity.md
   - docs/models/components/ActivityMaturityCashRate.md
   - docs/models/components/ActivityMaturityCorporateActionGeneralInformation.md
@@ -277,6 +283,12 @@ generatedFiles:
   - docs/models/components/ActivityPriceAdjustmentPercent.md
   - docs/models/components/ActivityPriceAdjustmentRecord.md
   - docs/models/components/ActivityPriceAdjustmentType.md
+  - docs/models/components/ActivityPrincipalPaydown.md
+  - docs/models/components/ActivityPrincipalPaydownCashRate.md
+  - docs/models/components/ActivityPrincipalPaydownCorporateActionGeneralInformation.md
+  - docs/models/components/ActivityPrincipalPaydownPaymentDate.md
+  - docs/models/components/ActivityPrincipalPaydownRecordDate.md
+  - docs/models/components/ActivityPrincipalPaydownSettled.md
   - docs/models/components/ActivityProcessDate.md
   - docs/models/components/ActivityQuantity.md
   - docs/models/components/ActivityRate.md
@@ -318,6 +330,7 @@ generatedFiles:
   - docs/models/components/ActivitySaleOfRightsSettled.md
   - docs/models/components/ActivitySettleDate.md
   - docs/models/components/ActivitySettled.md
+  - docs/models/components/ActivityShortPositionAdjustment.md
   - docs/models/components/ActivitySide.md
   - docs/models/components/ActivitySideModifier.md
   - docs/models/components/ActivitySpinoff.md
@@ -354,6 +367,9 @@ generatedFiles:
   - docs/models/components/ActivityTradePriceAdjustmentRecord.md
   - docs/models/components/ActivityTradePriceAdjustmentType.md
   - docs/models/components/ActivityTransfer.md
+  - docs/models/components/ActivityTransferContributionType.md
+  - docs/models/components/ActivityTransferDistributionType.md
+  - docs/models/components/ActivityTransferExcessRemoval.md
   - docs/models/components/ActivityTransferFairMarketValue.md
   - docs/models/components/ActivityTransferFairMarketValueDate.md
   - docs/models/components/ActivityTransferType.md
@@ -406,6 +422,8 @@ generatedFiles:
   - docs/models/components/AlternativeOrderOrderStatus.md
   - docs/models/components/AlternativeOrderQuantity.md
   - docs/models/components/AlternativeOrderSide.md
+  - docs/models/components/AlternativeProspectiveOffering.md
+  - docs/models/components/AltsPreIpoCompanyPriceDate.md
   - docs/models/components/Amount.md
   - docs/models/components/Amount1.md
   - docs/models/components/Amount2.md
@@ -449,6 +467,7 @@ generatedFiles:
   - docs/models/components/AvailableEnrollment.md
   - docs/models/components/AvailableLiquidityAmount.md
   - docs/models/components/AvailableRestriction.md
+  - docs/models/components/AvailableVolume.md
   - docs/models/components/AverageBasisIndicator.md
   - docs/models/components/AveragePrice.md
   - docs/models/components/BankAccount.md
@@ -507,10 +526,14 @@ generatedFiles:
   - docs/models/components/BeneficiaryEnrollmentMetadata.md
   - docs/models/components/BeneficiaryEnrollmentMetadataCreate.md
   - docs/models/components/BeneficiaryEntityType.md
+  - docs/models/components/BeneficiaryExpirationDate.md
+  - docs/models/components/BeneficiaryForeignIdentification.md
+  - docs/models/components/BeneficiaryIssueDate.md
   - docs/models/components/BeneficiaryPhoneNumber.md
   - docs/models/components/BeneficiaryRelationType.md
   - docs/models/components/BeneficiaryShortCode.md
   - docs/models/components/BeneficiaryTaxIdType.md
+  - docs/models/components/BeneficiaryType.md
   - docs/models/components/BidAskPrice.md
   - docs/models/components/BidAskPricePrice.md
   - docs/models/components/BidAskPriceType.md
@@ -579,6 +602,8 @@ generatedFiles:
   - docs/models/components/CancelExecutionResponseQuantity.md
   - docs/models/components/CancelExecutionResponseState.md
   - docs/models/components/CancelFeeRequestCreate.md
+  - docs/models/components/CancelHoldingsGroupDepositRequestCreate.md
+  - docs/models/components/CancelHoldingsGroupWithdrawalRequestCreate.md
   - docs/models/components/CancelIctDepositRequestCreate.md
   - docs/models/components/CancelIctWithdrawalRequestCreate.md
   - docs/models/components/CancelInitiator.md
@@ -686,6 +711,7 @@ generatedFiles:
   - docs/models/components/CheckPartyTypeRequestCreate.md
   - docs/models/components/CheckPartyTypeResponse.md
   - docs/models/components/CheckPartyTypeResponsePartyType.md
+  - docs/models/components/CheckType.md
   - docs/models/components/CheckTypes.md
   - docs/models/components/CheckWithdrawalSchedule.md
   - docs/models/components/CheckWithdrawalScheduleAmount.md
@@ -709,6 +735,7 @@ generatedFiles:
   - docs/models/components/CheckWithdrawalScheduleUpdate.md
   - docs/models/components/Classification.md
   - docs/models/components/CloseAccountRequestCreate.md
+  - docs/models/components/CloseHoldingsGroupRequestCreate.md
   - docs/models/components/ClosedLot.md
   - docs/models/components/ClosedLotQuantity.md
   - docs/models/components/Code.md
@@ -744,6 +771,7 @@ generatedFiles:
   - docs/models/components/CompressedOrderSpecialReportingInstructions.md
   - docs/models/components/CompressedOrderTimeInForce.md
   - docs/models/components/ConsentMethod.md
+  - docs/models/components/Contribution.md
   - docs/models/components/ContributionConstraints.md
   - docs/models/components/ContributionConstraintsContributionTypeInfo.md
   - docs/models/components/ContributionConstraintsContributionTypeInfoType.md
@@ -762,6 +790,7 @@ generatedFiles:
   - docs/models/components/CouponRate.md
   - docs/models/components/CouponType.md
   - docs/models/components/CoveredLotIndicator.md
+  - docs/models/components/CreateHoldingsGroupRequestCreate.md
   - docs/models/components/CreateUploadLinkRequestCreate.md
   - docs/models/components/CreatedDate.md
   - docs/models/components/Credit.md
@@ -831,8 +860,10 @@ generatedFiles:
   - docs/models/components/DisposalOriginalNetAmount.md
   - docs/models/components/DisposalSettleDate.md
   - docs/models/components/DisposalTradeDate.md
+  - docs/models/components/Distribution.md
   - docs/models/components/DistributionConstraints.md
   - docs/models/components/DistributionConstraintsDistributionTypeInfo.md
+  - docs/models/components/DistributionConstraintsDistributionTypeInfoPreviousYearDeadline.md
   - docs/models/components/DistributionConstraintsDistributionTypeInfoType.md
   - docs/models/components/DistributionSummary.md
   - docs/models/components/DistributionSummaryAmount.md
@@ -867,6 +898,7 @@ generatedFiles:
   - docs/models/components/EmploymentCreate.md
   - docs/models/components/EmploymentStatus.md
   - docs/models/components/EmploymentUpdate.md
+  - docs/models/components/EmploymentUpdateBusinessIndustrialClassification.md
   - docs/models/components/EmploymentUpdateEmploymentStatus.md
   - docs/models/components/EndDate.md
   - docs/models/components/EndLargeTraderRequestCreate.md
@@ -874,6 +906,8 @@ generatedFiles:
   - docs/models/components/EndRestrictionRequestCreate.md
   - docs/models/components/EnrollAccountRequestCreate.md
   - docs/models/components/EnrollAccountResponse.md
+  - docs/models/components/EnrollHoldingsGroupRequestCreate.md
+  - docs/models/components/EnrollHoldingsGroupResponse.md
   - docs/models/components/Enrollment.md
   - docs/models/components/EnrollmentCorporationEnrollmentMetadataDeterminedAccountRiskRating.md
   - docs/models/components/EnrollmentCorporationEnrollmentMetadataDividendReinvestmentPlan.md
@@ -1014,6 +1048,7 @@ generatedFiles:
   - docs/models/components/EntryCashInLieuCorporateActionGeneralInformation.md
   - docs/models/components/EntryCashRate.md
   - docs/models/components/EntryCommission.md
+  - docs/models/components/EntryContributionType.md
   - docs/models/components/EntryConversionCashRate.md
   - docs/models/components/EntryConversionCorporateActionGeneralInformation.md
   - docs/models/components/EntryConversionType.md
@@ -1022,6 +1057,7 @@ generatedFiles:
   - docs/models/components/EntryDepositType.md
   - docs/models/components/EntryDistributionType.md
   - docs/models/components/EntryEffectiveDate.md
+  - docs/models/components/EntryExcessRemoval.md
   - docs/models/components/EntryExchangeCashRate.md
   - docs/models/components/EntryExchangeCorporateActionGeneralInformation.md
   - docs/models/components/EntryExchangeType.md
@@ -1081,6 +1117,11 @@ generatedFiles:
   - docs/models/components/EntryPriceAdjustmentPercent.md
   - docs/models/components/EntryPriceAdjustmentRecord.md
   - docs/models/components/EntryPriceAdjustmentType.md
+  - docs/models/components/EntryPrincipalPaydownCashRate.md
+  - docs/models/components/EntryPrincipalPaydownCorporateActionGeneralInformation.md
+  - docs/models/components/EntryPrincipalPaydownPaymentDate.md
+  - docs/models/components/EntryPrincipalPaydownRecordDate.md
+  - docs/models/components/EntryPrincipalPaydownSettled.md
   - docs/models/components/EntryProcessDate.md
   - docs/models/components/EntryQuantity.md
   - docs/models/components/EntryRate.md
@@ -1096,6 +1137,7 @@ generatedFiles:
   - docs/models/components/EntryRedemptionPartialCorporateActionGeneralInformation.md
   - docs/models/components/EntryRedemptionPartialPaymentDate.md
   - docs/models/components/EntryRedemptionPartialQuantity.md
+  - docs/models/components/EntryRedemptionPartialSubtype.md
   - docs/models/components/EntryReverseStockSplitAction.md
   - docs/models/components/EntryReverseStockSplitCorporateActionGeneralInformation.md
   - docs/models/components/EntryReverseStockSplitEffectiveDate.md
@@ -1138,6 +1180,7 @@ generatedFiles:
   - docs/models/components/EntryTradePriceAdjustmentAmount.md
   - docs/models/components/EntryTradePriceAdjustmentType.md
   - docs/models/components/EntryTransfer.md
+  - docs/models/components/EntryTransferDistributionType.md
   - docs/models/components/EntryTransferFairMarketValue.md
   - docs/models/components/EntryTransferType.md
   - docs/models/components/EntryType.md
@@ -1163,6 +1206,7 @@ generatedFiles:
   - docs/models/components/EstimatedValueDescriptor.md
   - docs/models/components/EventContractSettlement.md
   - docs/models/components/EventMessage.md
+  - docs/models/components/ExcessRemoval.md
   - docs/models/components/Exchange.md
   - docs/models/components/Execution.md
   - docs/models/components/ExecutionAccruedInterestAmount.md
@@ -1201,6 +1245,11 @@ generatedFiles:
   - docs/models/components/FilledQuantity.md
   - docs/models/components/FinancialProfile.md
   - docs/models/components/FinancialProfileCreate.md
+  - docs/models/components/FinancialSource.md
+  - docs/models/components/FinancialSourceCreate.md
+  - docs/models/components/FinancialSourceSource.md
+  - docs/models/components/FinancialSourceUpdate.md
+  - docs/models/components/FinancialSourceUpdateSource.md
   - docs/models/components/FinraCoaCode.md
   - docs/models/components/FirstBNoticeDate.md
   - docs/models/components/FirstCouponDate.md
@@ -1213,6 +1262,8 @@ generatedFiles:
   - docs/models/components/ForceApproveAchWithdrawalRequestCreate.md
   - docs/models/components/ForceApproveCashJournalRequestCreate.md
   - docs/models/components/ForceApproveCheckDepositRequestCreate.md
+  - docs/models/components/ForceApproveHoldingsGroupDepositRequestCreate.md
+  - docs/models/components/ForceApproveHoldingsGroupWithdrawalRequestCreate.md
   - docs/models/components/ForceApproveIctDepositRequestCreate.md
   - docs/models/components/ForceApproveIctWithdrawalRequestCreate.md
   - docs/models/components/ForceApprovePositionJournalRequestCreate.md
@@ -1223,6 +1274,8 @@ generatedFiles:
   - docs/models/components/ForceRejectAchDepositRequestCreate.md
   - docs/models/components/ForceRejectAchWithdrawalRequestCreate.md
   - docs/models/components/ForceRejectCashJournalRequestCreate.md
+  - docs/models/components/ForceRejectHoldingsGroupDepositRequestCreate.md
+  - docs/models/components/ForceRejectHoldingsGroupWithdrawalRequestCreate.md
   - docs/models/components/ForceRejectIctDepositRequestCreate.md
   - docs/models/components/ForceRejectIctWithdrawalRequestCreate.md
   - docs/models/components/ForceRejectPositionJournalRequestCreate.md
@@ -1267,6 +1320,91 @@ generatedFiles:
   - docs/models/components/Holding.md
   - docs/models/components/HoldingQuantity.md
   - docs/models/components/HoldingStartDate.md
+  - docs/models/components/HoldingsGroup.md
+  - docs/models/components/HoldingsGroupBirthDate.md
+  - docs/models/components/HoldingsGroupBusinessIndustrialClassification.md
+  - docs/models/components/HoldingsGroupCNoticeDate.md
+  - docs/models/components/HoldingsGroupCftcDocumentDeliveryPreference.md
+  - docs/models/components/HoldingsGroupCorporateStructure.md
+  - docs/models/components/HoldingsGroupCreate.md
+  - docs/models/components/HoldingsGroupCustomerReferralSource.md
+  - docs/models/components/HoldingsGroupDeathDate.md
+  - docs/models/components/HoldingsGroupDeposit.md
+  - docs/models/components/HoldingsGroupDepositAmount.md
+  - docs/models/components/HoldingsGroupDepositCreate.md
+  - docs/models/components/HoldingsGroupDepositState.md
+  - docs/models/components/HoldingsGroupDepositStateState.md
+  - docs/models/components/HoldingsGroupDomicile.md
+  - docs/models/components/HoldingsGroupEffectiveDate.md
+  - docs/models/components/HoldingsGroupEmployerAddress.md
+  - docs/models/components/HoldingsGroupEmployment.md
+  - docs/models/components/HoldingsGroupEmploymentStatus.md
+  - docs/models/components/HoldingsGroupEnrollmentMetadata.md
+  - docs/models/components/HoldingsGroupEnrollmentMetadataCreate.md
+  - docs/models/components/HoldingsGroupEntityDueDiligence.md
+  - docs/models/components/HoldingsGroupEntityType.md
+  - docs/models/components/HoldingsGroupExecutionDate.md
+  - docs/models/components/HoldingsGroupExemptCustomerReason.md
+  - docs/models/components/HoldingsGroupExpirationDate.md
+  - docs/models/components/HoldingsGroupFederalTaxClassification.md
+  - docs/models/components/HoldingsGroupFirstBNoticeDate.md
+  - docs/models/components/HoldingsGroupForeignIdentification.md
+  - docs/models/components/HoldingsGroupFormationDate.md
+  - docs/models/components/HoldingsGroupFundingType.md
+  - docs/models/components/HoldingsGroupIdentityVerificationResult.md
+  - docs/models/components/HoldingsGroupIrsFormType.md
+  - docs/models/components/HoldingsGroupIssueDate.md
+  - docs/models/components/HoldingsGroupLargeTrader.md
+  - docs/models/components/HoldingsGroupLegalAddress.md
+  - docs/models/components/HoldingsGroupLegalEntity.md
+  - docs/models/components/HoldingsGroupLegalNaturalPerson.md
+  - docs/models/components/HoldingsGroupMailingAddress.md
+  - docs/models/components/HoldingsGroupMaritalStatus.md
+  - docs/models/components/HoldingsGroupNameSuffix.md
+  - docs/models/components/HoldingsGroupNaturalPersonFdd.md
+  - docs/models/components/HoldingsGroupNegativeNews.md
+  - docs/models/components/HoldingsGroupNonCitizenResidency.md
+  - docs/models/components/HoldingsGroupOtherSourcesOfWealth.md
+  - docs/models/components/HoldingsGroupParty.md
+  - docs/models/components/HoldingsGroupPartyCNoticeDate.md
+  - docs/models/components/HoldingsGroupPartyEffectiveDate.md
+  - docs/models/components/HoldingsGroupPartyFederalTaxClassification.md
+  - docs/models/components/HoldingsGroupPartyFirstBNoticeDate.md
+  - docs/models/components/HoldingsGroupPartyIrsFormType.md
+  - docs/models/components/HoldingsGroupPartyLargeTrader.md
+  - docs/models/components/HoldingsGroupPartyNegativeNews.md
+  - docs/models/components/HoldingsGroupPartyReportingEligibility.md
+  - docs/models/components/HoldingsGroupPartyTaxCertificationDate.md
+  - docs/models/components/HoldingsGroupPartyTaxIdType.md
+  - docs/models/components/HoldingsGroupPartyTaxProfile.md
+  - docs/models/components/HoldingsGroupPartyTaxpayerCertificationState.md
+  - docs/models/components/HoldingsGroupPartyUsTinStatus.md
+  - docs/models/components/HoldingsGroupPartyWithholdingState.md
+  - docs/models/components/HoldingsGroupPersonalAddress.md
+  - docs/models/components/HoldingsGroupPhoneNumber.md
+  - docs/models/components/HoldingsGroupProspectusDeliveryPreference.md
+  - docs/models/components/HoldingsGroupProxyDeliveryPreference.md
+  - docs/models/components/HoldingsGroupRelationType.md
+  - docs/models/components/HoldingsGroupReportingEligibility.md
+  - docs/models/components/HoldingsGroupReserveClass.md
+  - docs/models/components/HoldingsGroupResidencyStatus.md
+  - docs/models/components/HoldingsGroupShortCode.md
+  - docs/models/components/HoldingsGroupState.md
+  - docs/models/components/HoldingsGroupStatementDeliveryPreference.md
+  - docs/models/components/HoldingsGroupTaxCertificationDate.md
+  - docs/models/components/HoldingsGroupTaxDocumentDeliveryPreference.md
+  - docs/models/components/HoldingsGroupTaxIdType.md
+  - docs/models/components/HoldingsGroupTaxProfile.md
+  - docs/models/components/HoldingsGroupTaxpayerCertificationState.md
+  - docs/models/components/HoldingsGroupTradeConfirmationDeliveryPreference.md
+  - docs/models/components/HoldingsGroupType.md
+  - docs/models/components/HoldingsGroupUsTinStatus.md
+  - docs/models/components/HoldingsGroupWithdrawal.md
+  - docs/models/components/HoldingsGroupWithdrawalAmount.md
+  - docs/models/components/HoldingsGroupWithdrawalCreate.md
+  - docs/models/components/HoldingsGroupWithdrawalState.md
+  - docs/models/components/HoldingsGroupWithdrawalStateState.md
+  - docs/models/components/HoldingsGroupWithholdingState.md
   - docs/models/components/HttpCallback.md
   - docs/models/components/HttpPushCallbackCreate.md
   - docs/models/components/HttpPushCallbackUpdate.md
@@ -1374,6 +1512,11 @@ generatedFiles:
   - docs/models/components/ImmediateFamilyMember.md
   - docs/models/components/ImmediateFamilyMemberCreate.md
   - docs/models/components/Index.md
+  - docs/models/components/IndicationOfInterest.md
+  - docs/models/components/IndicationOfInterestAmount.md
+  - docs/models/components/IndicationOfInterestCreate.md
+  - docs/models/components/IndicationOfInterestOfferingType.md
+  - docs/models/components/IndicationOfInterestUpdate.md
   - docs/models/components/IndividualEnrollmentMetadata.md
   - docs/models/components/IndividualEnrollmentMetadataCreate.md
   - docs/models/components/IndividualEnrollmentMetadataCreateDividendReinvestmentPlan.md
@@ -1534,6 +1677,7 @@ generatedFiles:
   - docs/models/components/ListAlternativeInvestmentDocumentsResponse.md
   - docs/models/components/ListAlternativeInvestmentsResponse.md
   - docs/models/components/ListAlternativeOrdersResponse.md
+  - docs/models/components/ListAlternativeProspectiveOfferingsResponse.md
   - docs/models/components/ListAssetTradingConfigsResponse.md
   - docs/models/components/ListAssetsResponse.md
   - docs/models/components/ListAvailableEnrollmentsResponse.md
@@ -1550,6 +1694,8 @@ generatedFiles:
   - docs/models/components/ListEntitlementsResponse.md
   - docs/models/components/ListEntriesResponse.md
   - docs/models/components/ListEventMessagesResponse.md
+  - docs/models/components/ListHoldingsGroupsResponse.md
+  - docs/models/components/ListIndicationOfInterestsResponse.md
   - docs/models/components/ListInvestigationsResponse.md
   - docs/models/components/ListLegalEntitiesResponse.md
   - docs/models/components/ListLegalNaturalPersonsResponse.md
@@ -1559,9 +1705,11 @@ generatedFiles:
   - docs/models/components/ListPreIpoCompaniesResponse.md
   - docs/models/components/ListPreIpoCompanyFundingRoundsResponse.md
   - docs/models/components/ListPreIpoCompanyNewsEventsResponse.md
+  - docs/models/components/ListPreIpoCompanyPricesResponse.md
   - docs/models/components/ListPreIpoCompanyResearchDocumentsResponse.md
   - docs/models/components/ListPushSubscriptionDeliveriesResponse.md
   - docs/models/components/ListPushSubscriptionsResponse.md
+  - docs/models/components/ListRestrictionsResponse.md
   - docs/models/components/ListScheduleSummariesResponse.md
   - docs/models/components/ListSigningKeysResponse.md
   - docs/models/components/ListSnapshotsResponse.md
@@ -1569,6 +1717,8 @@ generatedFiles:
   - docs/models/components/ListWireWithdrawalSchedulesResponse.md
   - docs/models/components/LlcEnrollmentMetadata.md
   - docs/models/components/LocalMarketTradeDate.md
+  - docs/models/components/LocateHoldingsGroupReportResponse.md
+  - docs/models/components/LocateHoldingsGroupReportResponseProcessDate.md
   - docs/models/components/LocateIctReportResponse.md
   - docs/models/components/LocateIctReportResponseProgram.md
   - docs/models/components/LongShortIndicator.md
@@ -1592,6 +1742,7 @@ generatedFiles:
   - docs/models/components/MarkPrice.md
   - docs/models/components/MarkPricePrice.md
   - docs/models/components/MarkPriceType.md
+  - docs/models/components/MarkToMarket.md
   - docs/models/components/MatchAttributes.md
   - docs/models/components/MatchState.md
   - docs/models/components/MatchTypes.md
@@ -1631,7 +1782,9 @@ generatedFiles:
   - docs/models/components/NewTradeAllocation.md
   - docs/models/components/NextActivityProcessDate.md
   - docs/models/components/NextCallDate.md
+  - docs/models/components/NextCallPrice.md
   - docs/models/components/NextCouponDate.md
+  - docs/models/components/NoLeverageAvailableCashToWithdrawAmount.md
   - docs/models/components/NonCitizenResidency.md
   - docs/models/components/NonCitizenResidencyCreate.md
   - docs/models/components/NonCitizenResidencyUpdate.md
@@ -1642,6 +1795,7 @@ generatedFiles:
   - docs/models/components/NoteCreate.md
   - docs/models/components/NotionalValue.md
   - docs/models/components/NsccStatus.md
+  - docs/models/components/OfferingType.md
   - docs/models/components/OpenBalanceAmount.md
   - docs/models/components/OpenLiquidityAmount.md
   - docs/models/components/OpenLot.md
@@ -1759,6 +1913,7 @@ generatedFiles:
   - docs/models/components/OrderType.md
   - docs/models/components/OrdersOptionsTradingEnrollmentMetadata.md
   - docs/models/components/OrdersOptionsTradingEnrollmentMetadataCreate.md
+  - docs/models/components/OriginalMaturityDate.md
   - docs/models/components/OriginalProcessDate.md
   - docs/models/components/OriginalTrade.md
   - docs/models/components/OriginalTradeAllocation.md
@@ -1904,6 +2059,8 @@ generatedFiles:
   - docs/models/components/PreIpoCompanyFundingRoundClosing.md
   - docs/models/components/PreIpoCompanyNewsEvent.md
   - docs/models/components/PreIpoCompanyNewsEventArticle.md
+  - docs/models/components/PreIpoCompanyPrice.md
+  - docs/models/components/PreIpoCompanyPricePrice.md
   - docs/models/components/PreIpoCompanyResearchDocument.md
   - docs/models/components/PreIpoCompanyResearchDocumentType.md
   - docs/models/components/PreIpoCompanyType.md
@@ -1923,6 +2080,7 @@ generatedFiles:
   - docs/models/components/PriceAtIssuance.md
   - docs/models/components/PriceDirection.md
   - docs/models/components/PrimaryAccountActivityType.md
+  - docs/models/components/PrincipalPaydown.md
   - docs/models/components/PriorYearEndAccountBalance.md
   - docs/models/components/ProcessDate.md
   - docs/models/components/Program.md
@@ -2027,6 +2185,7 @@ generatedFiles:
   - docs/models/components/RegularAmount.md
   - docs/models/components/ReissueMicroDepositsRequestCreate.md
   - docs/models/components/RejectCode.md
+  - docs/models/components/RejectInitiator.md
   - docs/models/components/RejectTransferRequestCreate.md
   - docs/models/components/RejectTransferResponse.md
   - docs/models/components/RejectTransferResponseDeliverer.md
@@ -2055,6 +2214,11 @@ generatedFiles:
   - docs/models/components/RemovePartyRequestCreate.md
   - docs/models/components/ReplacePartyRequestCreate.md
   - docs/models/components/ReplacementShareIndicator.md
+  - docs/models/components/ReportRejectedOptionOrderRequestCreate.md
+  - docs/models/components/ReportRejectedOptionOrderRequestCreateRejectInitiator.md
+  - docs/models/components/ReportRejectedOptionOrderResponse.md
+  - docs/models/components/ReportRejectedOrderRequestCreate.md
+  - docs/models/components/ReportRejectedOrderResponse.md
   - docs/models/components/ReportingEligibility.md
   - docs/models/components/RequiredMinimumDistribution.md
   - docs/models/components/Requirements.md
@@ -2091,6 +2255,9 @@ generatedFiles:
   - docs/models/components/RetrieveQuoteResponseAssetType.md
   - docs/models/components/RetrieveQuoteResponseBrokerCapacity.md
   - docs/models/components/RetrieveQuoteResponseIdentifierType.md
+  - docs/models/components/ReturnedMail.md
+  - docs/models/components/ReturnedMailFirstDate.md
+  - docs/models/components/ReturnedMailLastDate.md
   - docs/models/components/ReuseBankRelationshipRequestCreate.md
   - docs/models/components/ReverseStockSplit.md
   - docs/models/components/Review.md
@@ -2154,6 +2321,7 @@ generatedFiles:
   - docs/models/components/SettlementType.md
   - docs/models/components/Short.md
   - docs/models/components/ShortCode.md
+  - docs/models/components/ShortPositionAdjustment.md
   - docs/models/components/Side.md
   - docs/models/components/SideModifier.md
   - docs/models/components/SimulateCreateCheckDepositRequestCreate.md
@@ -2166,6 +2334,7 @@ generatedFiles:
   - docs/models/components/SoleProprietorshipEnrollmentMetadataCreateDividendReinvestmentPlan.md
   - docs/models/components/SoleProprietorshipEnrollmentMetadataCreateFdicCashSweep.md
   - docs/models/components/SoleProprietorshipEnrollmentMetadataCreateMoneyMarketFundSweep.md
+  - docs/models/components/Source.md
   - docs/models/components/SpRating.md
   - docs/models/components/SpRatingDate.md
   - docs/models/components/SpecialInstructions.md
@@ -2452,17 +2621,24 @@ generatedFiles:
   - docs/models/operations/AccountsAssignLargeTraderResponse.md
   - docs/models/operations/AccountsCloseAccountRequest.md
   - docs/models/operations/AccountsCloseAccountResponse.md
+  - docs/models/operations/AccountsCloseHoldingsGroupRequest.md
+  - docs/models/operations/AccountsCloseHoldingsGroupResponse.md
   - docs/models/operations/AccountsCreateAccountResponse.md
+  - docs/models/operations/AccountsCreateHoldingsGroupResponse.md
   - docs/models/operations/AccountsCreateInterestedPartyRequest.md
   - docs/models/operations/AccountsCreateInterestedPartyResponse.md
   - docs/models/operations/AccountsCreateLegalEntityResponse.md
   - docs/models/operations/AccountsCreateLegalNaturalPersonResponse.md
   - docs/models/operations/AccountsCreateNoteRequest.md
   - docs/models/operations/AccountsCreateNoteResponse.md
+  - docs/models/operations/AccountsCreateRestriction1Request.md
+  - docs/models/operations/AccountsCreateRestriction1Response.md
   - docs/models/operations/AccountsCreateRestrictionRequest.md
   - docs/models/operations/AccountsCreateRestrictionResponse.md
   - docs/models/operations/AccountsCreateTrustedContactRequest.md
   - docs/models/operations/AccountsCreateTrustedContactResponse.md
+  - docs/models/operations/AccountsDeactivateEnrollment1Request.md
+  - docs/models/operations/AccountsDeactivateEnrollment1Response.md
   - docs/models/operations/AccountsDeactivateEnrollmentRequest.md
   - docs/models/operations/AccountsDeactivateEnrollmentResponse.md
   - docs/models/operations/AccountsDeleteInterestedPartyRequest.md
@@ -2473,12 +2649,18 @@ generatedFiles:
   - docs/models/operations/AccountsEndLargeTrader1Response.md
   - docs/models/operations/AccountsEndLargeTraderLegalNaturalPersonRequest.md
   - docs/models/operations/AccountsEndLargeTraderLegalNaturalPersonResponse.md
+  - docs/models/operations/AccountsEndRestriction1Request.md
+  - docs/models/operations/AccountsEndRestriction1Response.md
   - docs/models/operations/AccountsEndRestrictionRequest.md
   - docs/models/operations/AccountsEndRestrictionResponse.md
   - docs/models/operations/AccountsEnrollAccountRequest.md
   - docs/models/operations/AccountsEnrollAccountResponse.md
+  - docs/models/operations/AccountsEnrollHoldingsGroupRequest.md
+  - docs/models/operations/AccountsEnrollHoldingsGroupResponse.md
   - docs/models/operations/AccountsGetAccountRequest.md
   - docs/models/operations/AccountsGetAccountResponse.md
+  - docs/models/operations/AccountsGetHoldingsGroupRequest.md
+  - docs/models/operations/AccountsGetHoldingsGroupResponse.md
   - docs/models/operations/AccountsGetLegalEntityRequest.md
   - docs/models/operations/AccountsGetLegalEntityResponse.md
   - docs/models/operations/AccountsGetLegalNaturalPersonRequest.md
@@ -2491,20 +2673,32 @@ generatedFiles:
   - docs/models/operations/AccountsListAgreementsResponse.md
   - docs/models/operations/AccountsListAvailableEnrollments1Request.md
   - docs/models/operations/AccountsListAvailableEnrollments1Response.md
+  - docs/models/operations/AccountsListAvailableEnrollments2Request.md
+  - docs/models/operations/AccountsListAvailableEnrollments2Response.md
   - docs/models/operations/AccountsListAvailableEnrollmentsRequest.md
   - docs/models/operations/AccountsListAvailableEnrollmentsResponse.md
   - docs/models/operations/AccountsListAvailableRestrictionsRequest.md
   - docs/models/operations/AccountsListAvailableRestrictionsResponse.md
+  - docs/models/operations/AccountsListEnrollments1Request.md
+  - docs/models/operations/AccountsListEnrollments1Response.md
   - docs/models/operations/AccountsListEnrollmentsRequest.md
   - docs/models/operations/AccountsListEnrollmentsResponse.md
+  - docs/models/operations/AccountsListEntitlements1Request.md
+  - docs/models/operations/AccountsListEntitlements1Response.md
   - docs/models/operations/AccountsListEntitlementsRequest.md
   - docs/models/operations/AccountsListEntitlementsResponse.md
+  - docs/models/operations/AccountsListHoldingsGroupsRequest.md
+  - docs/models/operations/AccountsListHoldingsGroupsResponse.md
   - docs/models/operations/AccountsListLegalEntitiesRequest.md
   - docs/models/operations/AccountsListLegalEntitiesResponse.md
   - docs/models/operations/AccountsListLegalNaturalPersonsRequest.md
   - docs/models/operations/AccountsListLegalNaturalPersonsResponse.md
   - docs/models/operations/AccountsListNotesRequest.md
   - docs/models/operations/AccountsListNotesResponse.md
+  - docs/models/operations/AccountsListRestrictions1Request.md
+  - docs/models/operations/AccountsListRestrictions1Response.md
+  - docs/models/operations/AccountsListRestrictionsRequest.md
+  - docs/models/operations/AccountsListRestrictionsResponse.md
   - docs/models/operations/AccountsRemovePartyRequest.md
   - docs/models/operations/AccountsRemovePartyResponse.md
   - docs/models/operations/AccountsReplacePartyRequest.md
@@ -2591,6 +2785,10 @@ generatedFiles:
   - docs/models/operations/AlternativeOrdersRetrievePendingInvestorActionsResponse.md
   - docs/models/operations/AlternativeOrdersSettleAlternativeOrderRequest.md
   - docs/models/operations/AlternativeOrdersSettleAlternativeOrderResponse.md
+  - docs/models/operations/AlternativeProspectiveOfferingsGetAlternativeProspectiveOfferingRequest.md
+  - docs/models/operations/AlternativeProspectiveOfferingsGetAlternativeProspectiveOfferingResponse.md
+  - docs/models/operations/AlternativeProspectiveOfferingsListAlternativeProspectiveOfferingsRequest.md
+  - docs/models/operations/AlternativeProspectiveOfferingsListAlternativeProspectiveOfferingsResponse.md
   - docs/models/operations/AssetTradingConfigServiceGetAssetTradingConfigRequest.md
   - docs/models/operations/AssetTradingConfigServiceGetAssetTradingConfigResponse.md
   - docs/models/operations/AssetTradingConfigServiceListAssetTradingConfigsRequest.md
@@ -2734,6 +2932,28 @@ generatedFiles:
   - docs/models/operations/FeesCreateFeeResponse.md
   - docs/models/operations/FeesGetFeeRequest.md
   - docs/models/operations/FeesGetFeeResponse.md
+  - docs/models/operations/HoldingsGroupDepositsCancelHoldingsGroupDepositRequest.md
+  - docs/models/operations/HoldingsGroupDepositsCancelHoldingsGroupDepositResponse.md
+  - docs/models/operations/HoldingsGroupDepositsCreateHoldingsGroupDepositRequest.md
+  - docs/models/operations/HoldingsGroupDepositsCreateHoldingsGroupDepositResponse.md
+  - docs/models/operations/HoldingsGroupDepositsForceApproveHoldingsGroupDepositRequest.md
+  - docs/models/operations/HoldingsGroupDepositsForceApproveHoldingsGroupDepositResponse.md
+  - docs/models/operations/HoldingsGroupDepositsForceRejectHoldingsGroupDepositRequest.md
+  - docs/models/operations/HoldingsGroupDepositsForceRejectHoldingsGroupDepositResponse.md
+  - docs/models/operations/HoldingsGroupDepositsGetHoldingsGroupDepositRequest.md
+  - docs/models/operations/HoldingsGroupDepositsGetHoldingsGroupDepositResponse.md
+  - docs/models/operations/HoldingsGroupReconReportsLocateHoldingsGroupReportRequest.md
+  - docs/models/operations/HoldingsGroupReconReportsLocateHoldingsGroupReportResponse.md
+  - docs/models/operations/HoldingsGroupWithdrawalsCancelHoldingsGroupWithdrawalRequest.md
+  - docs/models/operations/HoldingsGroupWithdrawalsCancelHoldingsGroupWithdrawalResponse.md
+  - docs/models/operations/HoldingsGroupWithdrawalsCreateHoldingsGroupWithdrawalRequest.md
+  - docs/models/operations/HoldingsGroupWithdrawalsCreateHoldingsGroupWithdrawalResponse.md
+  - docs/models/operations/HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalRequest.md
+  - docs/models/operations/HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalResponse.md
+  - docs/models/operations/HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalRequest.md
+  - docs/models/operations/HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalResponse.md
+  - docs/models/operations/HoldingsGroupWithdrawalsGetHoldingsGroupWithdrawalRequest.md
+  - docs/models/operations/HoldingsGroupWithdrawalsGetHoldingsGroupWithdrawalResponse.md
   - docs/models/operations/IctDepositsCancelIctDepositRequest.md
   - docs/models/operations/IctDepositsCancelIctDepositResponse.md
   - docs/models/operations/IctDepositsCreateIctDepositRequest.md
@@ -2760,6 +2980,16 @@ generatedFiles:
   - docs/models/operations/IdentityLookupServiceCreateIdentityLookupResponse.md
   - docs/models/operations/IdentityLookupServiceVerifyIdentityLookupRequest.md
   - docs/models/operations/IdentityLookupServiceVerifyIdentityLookupResponse.md
+  - docs/models/operations/IndicationOfInterestsCreateIndicationOfInterestRequest.md
+  - docs/models/operations/IndicationOfInterestsCreateIndicationOfInterestResponse.md
+  - docs/models/operations/IndicationOfInterestsDeleteIndicationOfInterestRequest.md
+  - docs/models/operations/IndicationOfInterestsDeleteIndicationOfInterestResponse.md
+  - docs/models/operations/IndicationOfInterestsGetIndicationOfInterestRequest.md
+  - docs/models/operations/IndicationOfInterestsGetIndicationOfInterestResponse.md
+  - docs/models/operations/IndicationOfInterestsListIndicationOfInterestsRequest.md
+  - docs/models/operations/IndicationOfInterestsListIndicationOfInterestsResponse.md
+  - docs/models/operations/IndicationOfInterestsUpdateIndicationOfInterestRequest.md
+  - docs/models/operations/IndicationOfInterestsUpdateIndicationOfInterestResponse.md
   - docs/models/operations/InvestigationServiceGetInvestigationRequest.md
   - docs/models/operations/InvestigationServiceGetInvestigationResponse.md
   - docs/models/operations/InvestigationServiceLinkCustomerIdentificationRequest.md
@@ -2794,6 +3024,8 @@ generatedFiles:
   - docs/models/operations/OptionOrderServiceCreateOptionOrderResponse.md
   - docs/models/operations/OptionOrderServiceGetOptionOrderRequest.md
   - docs/models/operations/OptionOrderServiceGetOptionOrderResponse.md
+  - docs/models/operations/OptionOrderServiceReportRejectedOptionOrderRequest.md
+  - docs/models/operations/OptionOrderServiceReportRejectedOptionOrderResponse.md
   - docs/models/operations/OptionOrderServiceSetOptionExtraReportingDataRequest.md
   - docs/models/operations/OptionOrderServiceSetOptionExtraReportingDataResponse.md
   - docs/models/operations/OrderPriceServicePreviewOrderCostRequest.md
@@ -2812,6 +3044,8 @@ generatedFiles:
   - docs/models/operations/OrderServiceListAccountOrdersResponse.md
   - docs/models/operations/OrderServiceListCorrespondentOrdersRequest.md
   - docs/models/operations/OrderServiceListCorrespondentOrdersResponse.md
+  - docs/models/operations/OrderServiceReportRejectedOrderRequest.md
+  - docs/models/operations/OrderServiceReportRejectedOrderResponse.md
   - docs/models/operations/OrderServiceSetExtraReportingDataRequest.md
   - docs/models/operations/OrderServiceSetExtraReportingDataResponse.md
   - docs/models/operations/PositionJournalsCancelPositionJournalRequest.md
@@ -2833,6 +3067,10 @@ generatedFiles:
   - docs/models/operations/PreIpoCompanyFundingRoundsListPreIpoCompanyFundingRoundsResponse.md
   - docs/models/operations/PreIpoCompanyNewsEventsListPreIpoCompanyNewsEventsRequest.md
   - docs/models/operations/PreIpoCompanyNewsEventsListPreIpoCompanyNewsEventsResponse.md
+  - docs/models/operations/PreIpoCompanyPricesGetPreIpoCompanyPriceRequest.md
+  - docs/models/operations/PreIpoCompanyPricesGetPreIpoCompanyPriceResponse.md
+  - docs/models/operations/PreIpoCompanyPricesListPreIpoCompanyPricesRequest.md
+  - docs/models/operations/PreIpoCompanyPricesListPreIpoCompanyPricesResponse.md
   - docs/models/operations/PreIpoCompanyResearchDocumentsListPreIpoCompanyResearchDocumentsRequest.md
   - docs/models/operations/PreIpoCompanyResearchDocumentsListPreIpoCompanyResearchDocumentsResponse.md
   - docs/models/operations/ProgramDateFilterProgram.md
@@ -2907,6 +3145,7 @@ generatedFiles:
   - docs/sdks/alternativeinvestmentdocuments/README.md
   - docs/sdks/alternativeinvestments/README.md
   - docs/sdks/alternativeorders/README.md
+  - docs/sdks/alternativeprospectiveofferings/README.md
   - docs/sdks/assets/README.md
   - docs/sdks/assettradingconfig/README.md
   - docs/sdks/authentication/README.md
@@ -2920,6 +3159,9 @@ generatedFiles:
   - docs/sdks/enrollmentsandagreements/README.md
   - docs/sdks/feesandcredits/README.md
   - docs/sdks/fixedincomepricing/README.md
+  - docs/sdks/holdingsgroupmanagement/README.md
+  - docs/sdks/holdingsgrouptransfers/README.md
+  - docs/sdks/indicationofinterests/README.md
   - docs/sdks/instantcashtransferict/README.md
   - docs/sdks/investigations/README.md
   - docs/sdks/investordocs/README.md
@@ -2933,6 +3175,7 @@ generatedFiles:
   - docs/sdks/preipocompanies/README.md
   - docs/sdks/preipofundingrounds/README.md
   - docs/sdks/preiponewsevents/README.md
+  - docs/sdks/preipoprices/README.md
   - docs/sdks/preiporesearchdocuments/README.md
   - docs/sdks/reader/README.md
   - docs/sdks/retirements/README.md
@@ -2956,6 +3199,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/AlternativeInvestmentDocuments.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/AlternativeInvestments.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/AlternativeOrders.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/AlternativeProspectiveOfferings.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/AssetTradingConfig.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/Assets.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/Authentication.java
@@ -2969,6 +3213,9 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/EnrollmentsAndAgreements.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/FeesAndCredits.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/FixedIncomePricing.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/HoldingsGroupManagement.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/HoldingsGroupTransfers.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/IndicationOfInterests.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/InstantCashTransferICT.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/Investigations.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/InvestorDocs.java
@@ -2982,6 +3229,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/PreIPOCompanies.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/PreIPOFundingRounds.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/PreIPONewsEvents.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/PreIPOPrices.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/PreIPOResearchDocuments.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/Reader.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/Retirements.java
@@ -3057,6 +3305,8 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AccountTotalNetWorthRangeUsd.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AccountTransfer.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AccountTransferType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AccountsEmploymentBusinessIndustrialClassification.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AccountsEmploymentCreateBusinessIndustrialClassification.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AccreditationType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AccruedInterest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AccruedInterestAmount.java
@@ -3147,6 +3397,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityCashInLieuCorporateActionGeneralInformation.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityCashRate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityCommission.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityContribution.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityContributionType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityConversion.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityConversionCashRate.java
@@ -3159,11 +3410,13 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityDeposit.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityDepositType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityDistribution.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityDistributionType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityDrip.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityDripAction.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityEffectiveDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityEventContractSettlement.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityExcessRemoval.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityExchange.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityExchangeCashRate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityExchangeCorporateActionGeneralInformation.java
@@ -3202,6 +3455,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityLiquidationRecordDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityLiquidationSettled.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityLiquidationSubtype.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityMarkToMarket.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityMaturity.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityMaturityCashRate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityMaturityCorporateActionGeneralInformation.java
@@ -3240,6 +3494,12 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityPriceAdjustmentPercent.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityPriceAdjustmentRecord.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityPriceAdjustmentType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityPrincipalPaydown.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityPrincipalPaydownCashRate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityPrincipalPaydownCorporateActionGeneralInformation.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityPrincipalPaydownPaymentDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityPrincipalPaydownRecordDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityPrincipalPaydownSettled.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityProcessDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityQuantity.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityRate.java
@@ -3281,6 +3541,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivitySaleOfRightsSettled.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivitySettleDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivitySettled.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityShortPositionAdjustment.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivitySide.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivitySideModifier.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivitySpinoff.java
@@ -3317,6 +3578,9 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityTradePriceAdjustmentRecord.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityTradePriceAdjustmentType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityTransfer.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityTransferContributionType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityTransferDistributionType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityTransferExcessRemoval.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityTransferFairMarketValue.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityTransferFairMarketValueDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ActivityTransferType.java
@@ -3369,6 +3633,8 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AlternativeOrderOrderStatus.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AlternativeOrderQuantity.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AlternativeOrderSide.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AlternativeProspectiveOffering.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AltsPreIpoCompanyPriceDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Amount.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Amount1.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Amount2.java
@@ -3412,6 +3678,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AvailableEnrollment.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AvailableLiquidityAmount.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AvailableRestriction.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AvailableVolume.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AverageBasisIndicator.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/AveragePrice.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/BankAccount.java
@@ -3470,10 +3737,14 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/BeneficiaryEnrollmentMetadata.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/BeneficiaryEnrollmentMetadataCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/BeneficiaryEntityType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/BeneficiaryExpirationDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/BeneficiaryForeignIdentification.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/BeneficiaryIssueDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/BeneficiaryPhoneNumber.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/BeneficiaryRelationType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/BeneficiaryShortCode.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/BeneficiaryTaxIdType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/BeneficiaryType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/BidAskPrice.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/BidAskPricePrice.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/BidAskPriceType.java
@@ -3542,6 +3813,8 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CancelExecutionResponseQuantity.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CancelExecutionResponseState.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CancelFeeRequestCreate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CancelHoldingsGroupDepositRequestCreate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CancelHoldingsGroupWithdrawalRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CancelIctDepositRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CancelIctWithdrawalRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CancelInitiator.java
@@ -3649,6 +3922,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CheckPartyTypeRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CheckPartyTypeResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CheckPartyTypeResponsePartyType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CheckType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CheckTypes.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CheckWithdrawalSchedule.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CheckWithdrawalScheduleAmount.java
@@ -3672,6 +3946,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CheckWithdrawalScheduleUpdate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Classification.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CloseAccountRequestCreate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CloseHoldingsGroupRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ClosedLot.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ClosedLotQuantity.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Code.java
@@ -3707,6 +3982,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CompressedOrderSpecialReportingInstructions.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CompressedOrderTimeInForce.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ConsentMethod.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Contribution.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ContributionConstraints.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ContributionConstraintsContributionTypeInfo.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ContributionConstraintsContributionTypeInfoType.java
@@ -3725,6 +4001,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CouponRate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CouponType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CoveredLotIndicator.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CreateHoldingsGroupRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CreateUploadLinkRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/CreatedDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Credit.java
@@ -3794,8 +4071,10 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/DisposalOriginalNetAmount.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/DisposalSettleDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/DisposalTradeDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Distribution.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/DistributionConstraints.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/DistributionConstraintsDistributionTypeInfo.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/DistributionConstraintsDistributionTypeInfoPreviousYearDeadline.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/DistributionConstraintsDistributionTypeInfoType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/DistributionSummary.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/DistributionSummaryAmount.java
@@ -3830,6 +4109,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EmploymentCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EmploymentStatus.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EmploymentUpdate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EmploymentUpdateBusinessIndustrialClassification.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EmploymentUpdateEmploymentStatus.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EndDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EndLargeTraderRequestCreate.java
@@ -3837,6 +4117,8 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EndRestrictionRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EnrollAccountRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EnrollAccountResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EnrollHoldingsGroupRequestCreate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EnrollHoldingsGroupResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Enrollment.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EnrollmentCorporationEnrollmentMetadataDeterminedAccountRiskRating.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EnrollmentCorporationEnrollmentMetadataDividendReinvestmentPlan.java
@@ -3977,6 +4259,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryCashInLieuCorporateActionGeneralInformation.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryCashRate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryCommission.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryContributionType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryConversionCashRate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryConversionCorporateActionGeneralInformation.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryConversionType.java
@@ -3985,6 +4268,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryDepositType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryDistributionType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryEffectiveDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryExcessRemoval.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryExchangeCashRate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryExchangeCorporateActionGeneralInformation.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryExchangeType.java
@@ -4044,6 +4328,11 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryPriceAdjustmentPercent.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryPriceAdjustmentRecord.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryPriceAdjustmentType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryPrincipalPaydownCashRate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryPrincipalPaydownCorporateActionGeneralInformation.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryPrincipalPaydownPaymentDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryPrincipalPaydownRecordDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryPrincipalPaydownSettled.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryProcessDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryQuantity.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryRate.java
@@ -4059,6 +4348,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryRedemptionPartialCorporateActionGeneralInformation.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryRedemptionPartialPaymentDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryRedemptionPartialQuantity.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryRedemptionPartialSubtype.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryReverseStockSplitAction.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryReverseStockSplitCorporateActionGeneralInformation.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryReverseStockSplitEffectiveDate.java
@@ -4101,6 +4391,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryTradePriceAdjustmentAmount.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryTradePriceAdjustmentType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryTransfer.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryTransferDistributionType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryTransferFairMarketValue.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryTransferType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EntryType.java
@@ -4126,6 +4417,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EstimatedValueDescriptor.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EventContractSettlement.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/EventMessage.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ExcessRemoval.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Exchange.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Execution.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ExecutionAccruedInterestAmount.java
@@ -4164,6 +4456,11 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/FilledQuantity.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/FinancialProfile.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/FinancialProfileCreate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/FinancialSource.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/FinancialSourceCreate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/FinancialSourceSource.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/FinancialSourceUpdate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/FinancialSourceUpdateSource.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/FinraCoaCode.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/FirstBNoticeDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/FirstCouponDate.java
@@ -4176,6 +4473,8 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ForceApproveAchWithdrawalRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ForceApproveCashJournalRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ForceApproveCheckDepositRequestCreate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ForceApproveHoldingsGroupDepositRequestCreate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ForceApproveHoldingsGroupWithdrawalRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ForceApproveIctDepositRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ForceApproveIctWithdrawalRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ForceApprovePositionJournalRequestCreate.java
@@ -4186,6 +4485,8 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ForceRejectAchDepositRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ForceRejectAchWithdrawalRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ForceRejectCashJournalRequestCreate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ForceRejectHoldingsGroupDepositRequestCreate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ForceRejectHoldingsGroupWithdrawalRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ForceRejectIctDepositRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ForceRejectIctWithdrawalRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ForceRejectPositionJournalRequestCreate.java
@@ -4230,6 +4531,91 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Holding.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingQuantity.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingStartDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroup.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupBirthDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupBusinessIndustrialClassification.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupCNoticeDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupCftcDocumentDeliveryPreference.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupCorporateStructure.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupCreate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupCustomerReferralSource.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupDeathDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupDeposit.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupDepositAmount.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupDepositCreate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupDepositState.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupDepositStateState.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupDomicile.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupEffectiveDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupEmployerAddress.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupEmployment.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupEmploymentStatus.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupEnrollmentMetadata.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupEnrollmentMetadataCreate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupEntityDueDiligence.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupEntityType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupExecutionDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupExemptCustomerReason.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupExpirationDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupFederalTaxClassification.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupFirstBNoticeDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupForeignIdentification.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupFormationDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupFundingType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupIdentityVerificationResult.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupIrsFormType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupIssueDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupLargeTrader.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupLegalAddress.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupLegalEntity.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupLegalNaturalPerson.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupMailingAddress.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupMaritalStatus.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupNameSuffix.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupNaturalPersonFdd.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupNegativeNews.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupNonCitizenResidency.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupOtherSourcesOfWealth.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupParty.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupPartyCNoticeDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupPartyEffectiveDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupPartyFederalTaxClassification.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupPartyFirstBNoticeDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupPartyIrsFormType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupPartyLargeTrader.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupPartyNegativeNews.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupPartyReportingEligibility.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupPartyTaxCertificationDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupPartyTaxIdType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupPartyTaxProfile.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupPartyTaxpayerCertificationState.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupPartyUsTinStatus.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupPartyWithholdingState.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupPersonalAddress.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupPhoneNumber.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupProspectusDeliveryPreference.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupProxyDeliveryPreference.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupRelationType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupReportingEligibility.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupReserveClass.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupResidencyStatus.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupShortCode.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupState.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupStatementDeliveryPreference.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupTaxCertificationDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupTaxDocumentDeliveryPreference.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupTaxIdType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupTaxProfile.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupTaxpayerCertificationState.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupTradeConfirmationDeliveryPreference.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupUsTinStatus.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupWithdrawal.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupWithdrawalAmount.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupWithdrawalCreate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupWithdrawalState.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupWithdrawalStateState.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HoldingsGroupWithholdingState.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HttpCallback.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HttpPushCallbackCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/HttpPushCallbackUpdate.java
@@ -4337,6 +4723,11 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ImmediateFamilyMember.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ImmediateFamilyMemberCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Index.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/IndicationOfInterest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/IndicationOfInterestAmount.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/IndicationOfInterestCreate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/IndicationOfInterestOfferingType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/IndicationOfInterestUpdate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/IndividualEnrollmentMetadata.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/IndividualEnrollmentMetadataCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/IndividualEnrollmentMetadataCreateDividendReinvestmentPlan.java
@@ -4497,6 +4888,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListAlternativeInvestmentDocumentsResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListAlternativeInvestmentsResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListAlternativeOrdersResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListAlternativeProspectiveOfferingsResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListAssetTradingConfigsResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListAssetsResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListAvailableEnrollmentsResponse.java
@@ -4513,6 +4905,8 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListEntitlementsResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListEntriesResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListEventMessagesResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListHoldingsGroupsResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListIndicationOfInterestsResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListInvestigationsResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListLegalEntitiesResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListLegalNaturalPersonsResponse.java
@@ -4522,9 +4916,11 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListPreIpoCompaniesResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListPreIpoCompanyFundingRoundsResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListPreIpoCompanyNewsEventsResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListPreIpoCompanyPricesResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListPreIpoCompanyResearchDocumentsResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListPushSubscriptionDeliveriesResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListPushSubscriptionsResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListRestrictionsResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListScheduleSummariesResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListSigningKeysResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListSnapshotsResponse.java
@@ -4532,6 +4928,8 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ListWireWithdrawalSchedulesResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/LlcEnrollmentMetadata.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/LocalMarketTradeDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/LocateHoldingsGroupReportResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/LocateHoldingsGroupReportResponseProcessDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/LocateIctReportResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/LocateIctReportResponseProgram.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/LongShortIndicator.java
@@ -4555,6 +4953,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/MarkPrice.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/MarkPricePrice.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/MarkPriceType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/MarkToMarket.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/MatchAttributes.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/MatchState.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/MatchTypes.java
@@ -4594,7 +4993,9 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/NewTradeAllocation.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/NextActivityProcessDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/NextCallDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/NextCallPrice.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/NextCouponDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/NoLeverageAvailableCashToWithdrawAmount.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/NonCitizenResidency.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/NonCitizenResidencyCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/NonCitizenResidencyUpdate.java
@@ -4605,6 +5006,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/NoteCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/NotionalValue.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/NsccStatus.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/OfferingType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/OpenBalanceAmount.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/OpenLiquidityAmount.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/OpenLot.java
@@ -4722,6 +5124,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/OrderType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/OrdersOptionsTradingEnrollmentMetadata.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/OrdersOptionsTradingEnrollmentMetadataCreate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/OriginalMaturityDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/OriginalProcessDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/OriginalTrade.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/OriginalTradeAllocation.java
@@ -4867,6 +5270,8 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/PreIpoCompanyFundingRoundClosing.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/PreIpoCompanyNewsEvent.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/PreIpoCompanyNewsEventArticle.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/PreIpoCompanyPrice.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/PreIpoCompanyPricePrice.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/PreIpoCompanyResearchDocument.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/PreIpoCompanyResearchDocumentType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/PreIpoCompanyType.java
@@ -4886,6 +5291,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/PriceAtIssuance.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/PriceDirection.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/PrimaryAccountActivityType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/PrincipalPaydown.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/PriorYearEndAccountBalance.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ProcessDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Program.java
@@ -4990,6 +5396,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/RegularAmount.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ReissueMicroDepositsRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/RejectCode.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/RejectInitiator.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/RejectTransferRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/RejectTransferResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/RejectTransferResponseDeliverer.java
@@ -5018,6 +5425,11 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/RemovePartyRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ReplacePartyRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ReplacementShareIndicator.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ReportRejectedOptionOrderRequestCreate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ReportRejectedOptionOrderRequestCreateRejectInitiator.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ReportRejectedOptionOrderResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ReportRejectedOrderRequestCreate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ReportRejectedOrderResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ReportingEligibility.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/RequiredMinimumDistribution.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Requirements.java
@@ -5054,6 +5466,9 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/RetrieveQuoteResponseAssetType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/RetrieveQuoteResponseBrokerCapacity.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/RetrieveQuoteResponseIdentifierType.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ReturnedMail.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ReturnedMailFirstDate.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ReturnedMailLastDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ReuseBankRelationshipRequestCreate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ReverseStockSplit.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Review.java
@@ -5117,6 +5532,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/SettlementType.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Short.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ShortCode.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/ShortPositionAdjustment.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Side.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/SideModifier.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/SimulateCreateCheckDepositRequestCreate.java
@@ -5129,6 +5545,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/SoleProprietorshipEnrollmentMetadataCreateDividendReinvestmentPlan.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/SoleProprietorshipEnrollmentMetadataCreateFdicCashSweep.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/SoleProprietorshipEnrollmentMetadataCreateMoneyMarketFundSweep.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/Source.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/SpRating.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/SpRatingDate.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/components/SpecialInstructions.java
@@ -5430,8 +5847,13 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCloseAccountRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCloseAccountRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCloseAccountResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCloseHoldingsGroupRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCloseHoldingsGroupRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCloseHoldingsGroupResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateAccountRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateAccountResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateHoldingsGroupRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateHoldingsGroupResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateInterestedPartyRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateInterestedPartyRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateInterestedPartyResponse.java
@@ -5442,12 +5864,18 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateNoteRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateNoteRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateNoteResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateRestriction1Request.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateRestriction1RequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateRestriction1Response.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateRestrictionRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateRestrictionRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateRestrictionResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateTrustedContactRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateTrustedContactRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsCreateTrustedContactResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsDeactivateEnrollment1Request.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsDeactivateEnrollment1RequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsDeactivateEnrollment1Response.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsDeactivateEnrollmentRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsDeactivateEnrollmentRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsDeactivateEnrollmentResponse.java
@@ -5463,15 +5891,24 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsEndLargeTraderLegalNaturalPersonRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsEndLargeTraderLegalNaturalPersonRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsEndLargeTraderLegalNaturalPersonResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsEndRestriction1Request.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsEndRestriction1RequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsEndRestriction1Response.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsEndRestrictionRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsEndRestrictionRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsEndRestrictionResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsEnrollAccountRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsEnrollAccountRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsEnrollAccountResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsEnrollHoldingsGroupRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsEnrollHoldingsGroupRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsEnrollHoldingsGroupResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsGetAccountRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsGetAccountRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsGetAccountResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsGetHoldingsGroupRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsGetHoldingsGroupRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsGetHoldingsGroupResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsGetLegalEntityRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsGetLegalEntityRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsGetLegalEntityResponse.java
@@ -5490,18 +5927,30 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListAvailableEnrollments1Request.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListAvailableEnrollments1RequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListAvailableEnrollments1Response.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListAvailableEnrollments2Request.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListAvailableEnrollments2RequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListAvailableEnrollments2Response.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListAvailableEnrollmentsRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListAvailableEnrollmentsRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListAvailableEnrollmentsResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListAvailableRestrictionsRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListAvailableRestrictionsRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListAvailableRestrictionsResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListEnrollments1Request.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListEnrollments1RequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListEnrollments1Response.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListEnrollmentsRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListEnrollmentsRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListEnrollmentsResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListEntitlements1Request.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListEntitlements1RequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListEntitlements1Response.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListEntitlementsRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListEntitlementsRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListEntitlementsResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListHoldingsGroupsRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListHoldingsGroupsRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListHoldingsGroupsResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListLegalEntitiesRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListLegalEntitiesRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListLegalEntitiesResponse.java
@@ -5511,6 +5960,12 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListNotesRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListNotesRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListNotesResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListRestrictions1Request.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListRestrictions1RequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListRestrictions1Response.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListRestrictionsRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListRestrictionsRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsListRestrictionsResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsRemovePartyRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsRemovePartyRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AccountsRemovePartyResponse.java
@@ -5640,6 +6095,12 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AlternativeOrdersSettleAlternativeOrderRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AlternativeOrdersSettleAlternativeOrderRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AlternativeOrdersSettleAlternativeOrderResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AlternativeProspectiveOfferingsGetAlternativeProspectiveOfferingRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AlternativeProspectiveOfferingsGetAlternativeProspectiveOfferingRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AlternativeProspectiveOfferingsGetAlternativeProspectiveOfferingResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AlternativeProspectiveOfferingsListAlternativeProspectiveOfferingsRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AlternativeProspectiveOfferingsListAlternativeProspectiveOfferingsRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AlternativeProspectiveOfferingsListAlternativeProspectiveOfferingsResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AssetTradingConfigServiceGetAssetTradingConfigRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AssetTradingConfigServiceGetAssetTradingConfigRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/AssetTradingConfigServiceGetAssetTradingConfigResponse.java
@@ -5855,6 +6316,39 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/FeesGetFeeRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/FeesGetFeeRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/FeesGetFeeResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupDepositsCancelHoldingsGroupDepositRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupDepositsCancelHoldingsGroupDepositRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupDepositsCancelHoldingsGroupDepositResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupDepositsCreateHoldingsGroupDepositRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupDepositsCreateHoldingsGroupDepositRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupDepositsCreateHoldingsGroupDepositResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupDepositsForceApproveHoldingsGroupDepositRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupDepositsForceApproveHoldingsGroupDepositRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupDepositsForceApproveHoldingsGroupDepositResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupDepositsForceRejectHoldingsGroupDepositRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupDepositsForceRejectHoldingsGroupDepositRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupDepositsForceRejectHoldingsGroupDepositResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupDepositsGetHoldingsGroupDepositRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupDepositsGetHoldingsGroupDepositRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupDepositsGetHoldingsGroupDepositResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupReconReportsLocateHoldingsGroupReportRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupReconReportsLocateHoldingsGroupReportRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupReconReportsLocateHoldingsGroupReportResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupWithdrawalsCancelHoldingsGroupWithdrawalRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupWithdrawalsCancelHoldingsGroupWithdrawalRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupWithdrawalsCancelHoldingsGroupWithdrawalResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupWithdrawalsCreateHoldingsGroupWithdrawalRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupWithdrawalsCreateHoldingsGroupWithdrawalRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupWithdrawalsCreateHoldingsGroupWithdrawalResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupWithdrawalsGetHoldingsGroupWithdrawalRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupWithdrawalsGetHoldingsGroupWithdrawalRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/HoldingsGroupWithdrawalsGetHoldingsGroupWithdrawalResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IctDepositsCancelIctDepositRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IctDepositsCancelIctDepositRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IctDepositsCancelIctDepositResponse.java
@@ -5894,6 +6388,21 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IdentityLookupServiceVerifyIdentityLookupRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IdentityLookupServiceVerifyIdentityLookupRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IdentityLookupServiceVerifyIdentityLookupResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IndicationOfInterestsCreateIndicationOfInterestRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IndicationOfInterestsCreateIndicationOfInterestRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IndicationOfInterestsCreateIndicationOfInterestResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IndicationOfInterestsDeleteIndicationOfInterestRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IndicationOfInterestsDeleteIndicationOfInterestRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IndicationOfInterestsDeleteIndicationOfInterestResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IndicationOfInterestsGetIndicationOfInterestRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IndicationOfInterestsGetIndicationOfInterestRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IndicationOfInterestsGetIndicationOfInterestResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IndicationOfInterestsListIndicationOfInterestsRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IndicationOfInterestsListIndicationOfInterestsRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IndicationOfInterestsListIndicationOfInterestsResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IndicationOfInterestsUpdateIndicationOfInterestRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IndicationOfInterestsUpdateIndicationOfInterestRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/IndicationOfInterestsUpdateIndicationOfInterestResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/InvestigationServiceGetInvestigationRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/InvestigationServiceGetInvestigationRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/InvestigationServiceGetInvestigationResponse.java
@@ -5945,6 +6454,9 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/OptionOrderServiceGetOptionOrderRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/OptionOrderServiceGetOptionOrderRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/OptionOrderServiceGetOptionOrderResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/OptionOrderServiceReportRejectedOptionOrderRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/OptionOrderServiceReportRejectedOptionOrderRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/OptionOrderServiceReportRejectedOptionOrderResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/OptionOrderServiceSetOptionExtraReportingDataRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/OptionOrderServiceSetOptionExtraReportingDataRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/OptionOrderServiceSetOptionExtraReportingDataResponse.java
@@ -5972,6 +6484,9 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/OrderServiceListCorrespondentOrdersRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/OrderServiceListCorrespondentOrdersRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/OrderServiceListCorrespondentOrdersResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/OrderServiceReportRejectedOrderRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/OrderServiceReportRejectedOrderRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/OrderServiceReportRejectedOrderResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/OrderServiceSetExtraReportingDataRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/OrderServiceSetExtraReportingDataRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/OrderServiceSetExtraReportingDataResponse.java
@@ -6004,6 +6519,12 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/PreIpoCompanyNewsEventsListPreIpoCompanyNewsEventsRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/PreIpoCompanyNewsEventsListPreIpoCompanyNewsEventsRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/PreIpoCompanyNewsEventsListPreIpoCompanyNewsEventsResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/PreIpoCompanyPricesGetPreIpoCompanyPriceRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/PreIpoCompanyPricesGetPreIpoCompanyPriceRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/PreIpoCompanyPricesGetPreIpoCompanyPriceResponse.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/PreIpoCompanyPricesListPreIpoCompanyPricesRequest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/PreIpoCompanyPricesListPreIpoCompanyPricesRequestBuilder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/PreIpoCompanyPricesListPreIpoCompanyPricesResponse.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/PreIpoCompanyResearchDocumentsListPreIpoCompanyResearchDocumentsRequest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/PreIpoCompanyResearchDocumentsListPreIpoCompanyResearchDocumentsRequestBuilder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/models/operations/PreIpoCompanyResearchDocumentsListPreIpoCompanyResearchDocumentsResponse.java
@@ -6115,21 +6636,28 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsAssignLargeTrader.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsAssignLargeTraderLegalEntity.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsCloseAccount.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsCloseHoldingsGroup.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsCreateAccount.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsCreateHoldingsGroup.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsCreateInterestedParty.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsCreateLegalEntity.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsCreateLegalNaturalPerson.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsCreateNote.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsCreateRestriction.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsCreateRestriction1.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsCreateTrustedContact.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsDeactivateEnrollment.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsDeactivateEnrollment1.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsDeleteInterestedParty.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsDeleteTrustedContact.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsEndLargeTrader1.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsEndLargeTraderLegalNaturalPerson.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsEndRestriction.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsEndRestriction1.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsEnrollAccount.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsEnrollHoldingsGroup.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsGetAccount.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsGetHoldingsGroup.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsGetLegalEntity.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsGetLegalNaturalPerson.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsGetNote.java
@@ -6137,12 +6665,18 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsListAgreements.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsListAvailableEnrollments.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsListAvailableEnrollments1.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsListAvailableEnrollments2.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsListAvailableRestrictions.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsListEnrollments.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsListEnrollments1.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsListEntitlements.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsListEntitlements1.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsListHoldingsGroups.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsListLegalEntities.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsListLegalNaturalPersons.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsListNotes.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsListRestrictions.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsListRestrictions1.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsRemoveParty.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsReplaceParty.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AccountsUpdateAccount.java
@@ -6186,6 +6720,8 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AlternativeOrdersListAlternativeOrders.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AlternativeOrdersRetrievePendingInvestorActions.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AlternativeOrdersSettleAlternativeOrder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AlternativeProspectiveOfferingsGetAlternativeProspectiveOffering.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AlternativeProspectiveOfferingsListAlternativeProspectiveOfferings.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AssetTradingConfigServiceGetAssetTradingConfig.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AssetTradingConfigServiceListAssetTradingConfigs.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/AssetsGetAsset.java
@@ -6258,6 +6794,17 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/FeesCancelFee.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/FeesCreateFee.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/FeesGetFee.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/HoldingsGroupDepositsCancelHoldingsGroupDeposit.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/HoldingsGroupDepositsCreateHoldingsGroupDeposit.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/HoldingsGroupDepositsForceApproveHoldingsGroupDeposit.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/HoldingsGroupDepositsForceRejectHoldingsGroupDeposit.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/HoldingsGroupDepositsGetHoldingsGroupDeposit.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/HoldingsGroupReconReportsLocateHoldingsGroupReport.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/HoldingsGroupWithdrawalsCancelHoldingsGroupWithdrawal.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/HoldingsGroupWithdrawalsCreateHoldingsGroupWithdrawal.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawal.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawal.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/HoldingsGroupWithdrawalsGetHoldingsGroupWithdrawal.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/IctDepositsCancelIctDeposit.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/IctDepositsCreateIctDeposit.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/IctDepositsForceApproveIctDeposit.java
@@ -6271,6 +6818,11 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/IctWithdrawalsGetIctWithdrawal.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/IdentityLookupServiceCreateIdentityLookup.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/IdentityLookupServiceVerifyIdentityLookup.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/IndicationOfInterestsCreateIndicationOfInterest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/IndicationOfInterestsDeleteIndicationOfInterest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/IndicationOfInterestsGetIndicationOfInterest.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/IndicationOfInterestsListIndicationOfInterests.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/IndicationOfInterestsUpdateIndicationOfInterest.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/InvestigationServiceGetInvestigation.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/InvestigationServiceLinkCustomerIdentification.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/InvestigationServiceLinkDocuments.java
@@ -6289,6 +6841,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/OptionOrderServiceCancelOptionOrder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/OptionOrderServiceCreateOptionOrder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/OptionOrderServiceGetOptionOrder.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/OptionOrderServiceReportRejectedOptionOrder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/OptionOrderServiceSetOptionExtraReportingData.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/OrderPriceServicePreviewOrderCost.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/OrderPriceServiceRetrieveFixedIncomeMarks.java
@@ -6298,6 +6851,7 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/OrderServiceGetOrder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/OrderServiceListAccountOrders.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/OrderServiceListCorrespondentOrders.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/OrderServiceReportRejectedOrder.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/OrderServiceSetExtraReportingData.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/PositionJournalsCancelPositionJournal.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/PositionJournalsCreatePositionJournal.java
@@ -6309,6 +6863,8 @@ generatedFiles:
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/PreIpoCompanyFundingRoundsGetPreIpoCompanyFundingRound.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/PreIpoCompanyFundingRoundsListPreIpoCompanyFundingRounds.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/PreIpoCompanyNewsEventsListPreIpoCompanyNewsEvents.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/PreIpoCompanyPricesGetPreIpoCompanyPrice.java
+  - src/main/java/com/apexfintechsolutions/ascendsdk/operations/PreIpoCompanyPricesListPreIpoCompanyPrices.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/PreIpoCompanyResearchDocumentsListPreIpoCompanyResearchDocuments.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/ReaderGetEventMessage.java
   - src/main/java/com/apexfintechsolutions/ascendsdk/operations/ReaderListEventMessages.java
@@ -6565,7 +7121,7 @@ examples:
   Accounts_CreateLegalNaturalPerson:
     speakeasy-default-accounts-create-legal-natural-person:
       requestBody:
-        application/json: {"birth_date": {}, "citizenship_countries": ["US", "CA"], "correspondent_id": "01HPMZZM6RKMVZA1JQ63RQKJRP", "employment": {"employment_status": "EMPLOYED"}, "family_name": "Doe", "given_name": "John", "personal_address": {}, "tax_profile": {"federal_tax_classification": "C_CORPORATION", "irs_form_type": "IRS_FORM_TYPE_UNSPECIFIED", "legal_tax_region_code": "US", "us_tin_status": "PASSING"}}
+        application/json: {"birth_date": {}, "citizenship_countries": ["US", "CA"], "correspondent_id": "01HPMZZM6RKMVZA1JQ63RQKJRP", "employment": {"employment_status": "EMPLOYED"}, "family_name": "Doe", "given_name": "John", "personal_address": {}, "tax_profile": {"federal_tax_classification": "C_CORPORATION", "irs_form_type": "W_8BEN", "legal_tax_region_code": "US", "us_tin_status": "PASSING"}}
       responses:
         "200":
           application/json: {}
@@ -6649,7 +7205,7 @@ examples:
   Accounts_CreateLegalEntity:
     speakeasy-default-accounts-create-legal-entity:
       requestBody:
-        application/json: {"correspondent_id": "01HPMZZM6RKMVZA1JQ63RQKJRP", "entity_name": "Acme, Inc", "entity_type": "CORPORATION", "legal_address": {}, "operating_regions": ["US", "CA"], "registration_region": "US", "tax_id": "987-65-4321", "tax_id_type": "TAX_ID_TYPE_SSN", "tax_profile": {"federal_tax_classification": "C_CORPORATION", "irs_form_type": "IRS_FORM_TYPE_UNSPECIFIED", "legal_tax_region_code": "US", "us_tin_status": "PASSING"}}
+        application/json: {"correspondent_id": "01HPMZZM6RKMVZA1JQ63RQKJRP", "entity_name": "Acme, Inc", "entity_type": "CORPORATION", "legal_address": {}, "operating_regions": ["US", "CA"], "registration_region": "US", "tax_id": "987-65-4321", "tax_id_type": "TAX_ID_TYPE_SSN", "tax_profile": {"federal_tax_classification": "C_CORPORATION", "irs_form_type": "W_8BEN", "legal_tax_region_code": "US", "us_tin_status": "PASSING"}}
       responses:
         "200":
           application/json: {}
@@ -7008,7 +7564,7 @@ examples:
         path:
           account_id: "01HC3MAQ4DR9QN1V8MJ4CN1HMK"
       requestBody:
-        application/json: {"enrollment": {"principal_approver_id": "02HB7N66WW02WL3B6B9W29K0HW", "type": "REGISTRATION_INDIVIDUAL"}}
+        application/json: {"enrollment": {"type": "REGISTRATION_INDIVIDUAL"}}
       responses:
         "200":
           application/json: {}
@@ -8171,6 +8727,8 @@ examples:
         "400":
           application/json: {}
         default:
+          application/json: {}
+        "503":
           application/json: {}
   Fees_CreateFee:
     speakeasy-default-fees-create-fee:
@@ -9833,6 +10391,510 @@ examples:
     speakeasy-default-account-transfers-preview-transfer:
       requestBody:
         application/json: {}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_ListRestrictions:
+    speakeasy-default-accounts-list-restrictions:
+      parameters:
+        path:
+          account_id: "01HC3MAQ4DR9QN1V8MJ4CN1HMK"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_CreateHoldingsGroup:
+    speakeasy-default-accounts-create-holdings-group:
+      requestBody:
+        application/json: {"holdings_group": {"account_group_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV"}, "legal_entity_id": "42567868-9373-4872-9d24-2e33f6c19b75", "parent_account_id": "01HXYZ1234567890ABCDEFGHIJ"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_ListHoldingsGroups:
+    speakeasy-default-accounts-list-holdings-groups:
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_GetHoldingsGroup:
+    speakeasy-default-accounts-get-holdings-group:
+      parameters:
+        path:
+          holdingsGroup_id: "01HXYZ1234567890ABCDEFGHIJ"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_EnrollHoldingsGroup:
+    speakeasy-default-accounts-enroll-holdings-group:
+      parameters:
+        path:
+          holdingsGroup_id: "01HXYZ1234567890ABCDEFGHIJ"
+      requestBody:
+        application/json: {"enrollment": {"type": "REGISTRATION_INDIVIDUAL"}, "name": "holdingsGroups/01HXYZ1234567890ABCDEFGHIJ"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_ListEntitlements_1:
+    speakeasy-default-accounts-list-entitlements-1:
+      parameters:
+        path:
+          holdingsGroup_id: "01HC3MAQ4DR9QN1V8MJ4CN1HMK"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_ListRestrictions_1:
+    speakeasy-default-accounts-list-restrictions-1:
+      parameters:
+        path:
+          holdingsGroup_id: "01HC3MAQ4DR9QN1V8MJ4CN1HMK"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_CreateRestriction_1:
+    speakeasy-default-accounts-create-restriction-1:
+      parameters:
+        path:
+          holdingsGroup_id: "01HC3MAQ4DR9QN1V8MJ4CN1HMK"
+      requestBody:
+        application/json: {"create_reason": "Some reason for creating", "restriction_code": "MARGIN_CALL_VIOLATION_REG_T"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_EndRestriction_1:
+    speakeasy-default-accounts-end-restriction-1:
+      parameters:
+        path:
+          holdingsGroup_id: "01HC3MAQ4DR9QN1V8MJ4CN1HMK"
+          restriction_id: "FRAUD_SUSPENDED_BY_CORRESPONDENT"
+      requestBody:
+        application/json: {"reason": "Reason for ending the restriction"}
+      responses:
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_CloseHoldingsGroup:
+    speakeasy-default-accounts-close-holdings-group:
+      parameters:
+        path:
+          holdingsGroup_id: "01HXYZ1234567890ABCDEFGHIJ"
+      requestBody:
+        application/json: {"name": "holdingsGroups/01HXYZ1234567890ABCDEFGHIJ"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_ListAvailableEnrollments_2:
+    speakeasy-default-accounts-list-available-enrollments-2:
+      parameters:
+        path:
+          holdingsGroup_id: "01HC3MAQ4DR9QN1V8MJ4CN1HMK"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_ListEnrollments_1:
+    speakeasy-default-accounts-list-enrollments-1:
+      parameters:
+        path:
+          holdingsGroup_id: "01HC3MAQ4DR9QN1V8MJ4CN1HMK"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_DeactivateEnrollment_1:
+    speakeasy-default-accounts-deactivate-enrollment-1:
+      parameters:
+        path:
+          holdingsGroup_id: "01HC3MAQ4DR9QN1V8MJ4CN1HMK"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupDeposits_CreateHoldingsGroupDeposit:
+    speakeasy-default-holdings-group-deposits-create-holdings-group-deposit:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+      requestBody:
+        application/json: {"amount": {}, "client_transfer_id": "ABC-123"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupDeposits_GetHoldingsGroupDeposit:
+    speakeasy-default-holdings-group-deposits-get-holdings-group-deposit:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+          deposit_id: "20260430000001"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupDeposits_CancelHoldingsGroupDeposit:
+    speakeasy-default-holdings-group-deposits-cancel-holdings-group-deposit:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+          deposit_id: "20260430000001"
+      requestBody:
+        application/json: {"name": "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/deposits/20260430000001"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupWithdrawals_CreateHoldingsGroupWithdrawal:
+    speakeasy-default-holdings-group-withdrawals-create-holdings-group-withdrawal:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+      requestBody:
+        application/json: {"client_transfer_id": "ABC-123"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupWithdrawals_GetHoldingsGroupWithdrawal:
+    speakeasy-default-holdings-group-withdrawals-get-holdings-group-withdrawal:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+          withdrawal_id: "20260430000001"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupWithdrawals_CancelHoldingsGroupWithdrawal:
+    speakeasy-default-holdings-group-withdrawals-cancel-holdings-group-withdrawal:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+          withdrawal_id: "20260430000001"
+      requestBody:
+        application/json: {"name": "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/withdrawals/20260430000001"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupReconReports_LocateHoldingsGroupReport:
+    speakeasy-default-holdings-group-recon-reports-locate-holdings-group-report:
+      parameters:
+        path:
+          correspondent_id: "01H8MCDXH4HYJJAV921BDKCC83"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupDeposits_ForceApproveHoldingsGroupDeposit:
+    speakeasy-default-holdings-group-deposits-force-approve-holdings-group-deposit:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+          deposit_id: "20260430000001"
+      requestBody:
+        application/json: {"name": "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/deposits/20260430000001"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupDeposits_ForceRejectHoldingsGroupDeposit:
+    speakeasy-default-holdings-group-deposits-force-reject-holdings-group-deposit:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+          deposit_id: "20260430000001"
+      requestBody:
+        application/json: {"name": "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/deposits/20260430000001"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupWithdrawals_ForceApproveHoldingsGroupWithdrawal:
+    speakeasy-default-holdings-group-withdrawals-force-approve-holdings-group-withdrawal:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+          withdrawal_id: "20260430000001"
+      requestBody:
+        application/json: {"name": "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/withdrawals/20260430000001"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupWithdrawals_ForceRejectHoldingsGroupWithdrawal:
+    speakeasy-default-holdings-group-withdrawals-force-reject-holdings-group-withdrawal:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+          withdrawal_id: "20260430000001"
+      requestBody:
+        application/json: {"name": "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/withdrawals/20260430000001"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  OrderService_ReportRejectedOrder:
+    speakeasy-default-order-service-report-rejected-order:
+      parameters:
+        path:
+          account_id: "01HBRQ5BW6ZAY4BNWP4GWRD80X"
+      requestBody:
+        application/json: {"cancel_confirmed_time": "2025-12-13T15:28:17.262732Z", "order": {"asset_type": "EQUITY", "client_order_id": "a6d5258b-6b23-478a-8145-98e79d60427a", "identifier": "SBUX", "identifier_type": "SYMBOL", "order_type": "MARKET", "side": "BUY", "time_in_force": "DAY"}, "parent": "accounts/01HBRQ5BW6ZAY4BNWP4GWRD80X", "reject_initiator": "FIRM"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  OptionOrderService_ReportRejectedOptionOrder:
+    speakeasy-default-option-order-service-report-rejected-option-order:
+      parameters:
+        path:
+          account_id: "01HBRQ5BW6ZAY4BNWP4GWRD80X"
+      requestBody:
+        application/json: {"cancel_confirmed_time": "2026-08-11T14:30:00.900Z", "option_order": {"broker_capacity": "AGENCY", "client_order_id": "a6d5258b-6b23-478a-8145-98e79d60427a", "currency_code": "USD", "legs": [{"asset_type": "OPTION", "identifier": "SBUX250221C00084000", "identifier_type": "OSI", "ratio_quantity": 1, "side": "SELL", "side_modifier": "OPEN"}], "order_date": {}, "order_type": "LIMIT", "price_direction": "CREDIT", "quantity": {}, "time_in_force": "DAY"}, "parent": "accounts/01HBRQ5BW6ZAY4BNWP4GWRD80X", "reject_initiator": "FIRM"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  IndicationOfInterests_CreateIndicationOfInterest:
+    speakeasy-default-indication-of-interests-create-indication-of-interest:
+      parameters:
+        path:
+          account_id: "01JR8YQT40WAQT8S95ZQGS1QN0"
+      requestBody:
+        application/json: {"amount": {}, "company_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6", "offering_type": "PRE_IPO_COMPANY"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  IndicationOfInterests_ListIndicationOfInterests:
+    speakeasy-default-indication-of-interests-list-indication-of-interests:
+      parameters:
+        path:
+          account_id: "01JR8YQT40WAQT8S95ZQGS1QN0"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  IndicationOfInterests_GetIndicationOfInterest:
+    speakeasy-default-indication-of-interests-get-indication-of-interest:
+      parameters:
+        path:
+          account_id: "01JR8YQT40WAQT8S95ZQGS1QN0"
+          indicationOfInterest_id: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  IndicationOfInterests_UpdateIndicationOfInterest:
+    speakeasy-default-indication-of-interests-update-indication-of-interest:
+      parameters:
+        path:
+          account_id: "01JR8YQT40WAQT8S95ZQGS1QN0"
+          indicationOfInterest_id: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  IndicationOfInterests_DeleteIndicationOfInterest:
+    speakeasy-default-indication-of-interests-delete-indication-of-interest:
+      parameters:
+        path:
+          account_id: "01JR8YQT40WAQT8S95ZQGS1QN0"
+          indicationOfInterest_id: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+      responses:
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  PreIpoCompanyPrices_ListPreIpoCompanyPrices:
+    speakeasy-default-pre-ipo-company-prices-list-pre-ipo-company-prices:
+      parameters:
+        path:
+          preIpoCompany_id: "770e8400-e29b-41d4-a716-446655440002"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  PreIpoCompanyPrices_GetPreIpoCompanyPrice:
+    speakeasy-default-pre-ipo-company-prices-get-pre-ipo-company-price:
+      parameters:
+        path:
+          preIpoCompany_id: "770e8400-e29b-41d4-a716-446655440002"
+          price_id: "550e8400-e29b-41d4-a716-446655440000"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  AlternativeProspectiveOfferings_ListAlternativeProspectiveOfferings:
+    speakeasy-default-alternative-prospective-offerings-list-alternative-prospective-offerings:
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  AlternativeProspectiveOfferings_GetAlternativeProspectiveOffering:
+    speakeasy-default-alternative-prospective-offerings-get-alternative-prospective-offering:
+      parameters:
+        path:
+          alternativeProspectiveOffering_id: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
       responses:
         "200":
           application/json: {}

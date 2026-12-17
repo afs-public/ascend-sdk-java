@@ -52,6 +52,8 @@ public class AccountsListAccountsRequest {
    * `enrollments.type` `enrollments.state` `identifiers.type` `identifiers.value` `create_time`
    * with format of timestamp("2025-08-13T18:31:40Z")
    * `parties.legal_natural_person.investigation_id` `parties.legal_entity.investigation_id`
+   * `returned_mail.returned_mail_boolean` and `returned_mail.returned_mail_restricted_boolean`,
+   * compared to `true` or `false`, e.g. `returned_mail.returned_mail_boolean == true`
    */
   @SpeakeasyMetadata("queryParam:style=form,explode=true,name=filter")
   private Optional<String> filter;
@@ -131,6 +133,8 @@ public class AccountsListAccountsRequest {
    * `enrollments.type` `enrollments.state` `identifiers.type` `identifiers.value` `create_time`
    * with format of timestamp("2025-08-13T18:31:40Z")
    * `parties.legal_natural_person.investigation_id` `parties.legal_entity.investigation_id`
+   * `returned_mail.returned_mail_boolean` and `returned_mail.returned_mail_restricted_boolean`,
+   * compared to `true` or `false`, e.g. `returned_mail.returned_mail_boolean == true`
    */
   @JsonIgnore
   public Optional<String> filter() {
@@ -233,6 +237,8 @@ public class AccountsListAccountsRequest {
    * `enrollments.type` `enrollments.state` `identifiers.type` `identifiers.value` `create_time`
    * with format of timestamp("2025-08-13T18:31:40Z")
    * `parties.legal_natural_person.investigation_id` `parties.legal_entity.investigation_id`
+   * `returned_mail.returned_mail_boolean` and `returned_mail.returned_mail_restricted_boolean`,
+   * compared to `true` or `false`, e.g. `returned_mail.returned_mail_boolean == true`
    */
   public AccountsListAccountsRequest withFilter(String filter) {
     Utils.checkNotNull(filter, "filter");
@@ -257,6 +263,8 @@ public class AccountsListAccountsRequest {
    * `enrollments.type` `enrollments.state` `identifiers.type` `identifiers.value` `create_time`
    * with format of timestamp("2025-08-13T18:31:40Z")
    * `parties.legal_natural_person.investigation_id` `parties.legal_entity.investigation_id`
+   * `returned_mail.returned_mail_boolean` and `returned_mail.returned_mail_restricted_boolean`,
+   * compared to `true` or `false`, e.g. `returned_mail.returned_mail_boolean == true`
    */
   public AccountsListAccountsRequest withFilter(Optional<String> filter) {
     Utils.checkNotNull(filter, "filter");
@@ -418,6 +426,8 @@ public class AccountsListAccountsRequest {
      * `enrollments.type` `enrollments.state` `identifiers.type` `identifiers.value` `create_time`
      * with format of timestamp("2025-08-13T18:31:40Z")
      * `parties.legal_natural_person.investigation_id` `parties.legal_entity.investigation_id`
+     * `returned_mail.returned_mail_boolean` and `returned_mail.returned_mail_restricted_boolean`,
+     * compared to `true` or `false`, e.g. `returned_mail.returned_mail_boolean == true`
      */
     public Builder filter(String filter) {
       Utils.checkNotNull(filter, "filter");
@@ -443,6 +453,8 @@ public class AccountsListAccountsRequest {
      * `enrollments.type` `enrollments.state` `identifiers.type` `identifiers.value` `create_time`
      * with format of timestamp("2025-08-13T18:31:40Z")
      * `parties.legal_natural_person.investigation_id` `parties.legal_entity.investigation_id`
+     * `returned_mail.returned_mail_boolean` and `returned_mail.returned_mail_restricted_boolean`,
+     * compared to `true` or `false`, e.g. `returned_mail.returned_mail_boolean == true`
      */
     public Builder filter(Optional<String> filter) {
       Utils.checkNotNull(filter, "filter");

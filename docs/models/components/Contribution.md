@@ -1,0 +1,12 @@
+# Contribution
+
+Contribution context when assets are moving into a retirement account
+
+
+## Fields
+
+| Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          | Example                                                                              |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `contributionType`                                                                   | [Optional\<EntryContributionType>](../../models/components/EntryContributionType.md) | :heavy_minus_sign:                                                                   | The reason for the contribution                                                      | REGULAR                                                                              |
+| `contributionYear`                                                                   | *Optional\<Integer>*                                                                 | :heavy_minus_sign:                                                                   | Tax year the contribution should be applied to                                       | 2024                                                                                 |
+| `originatingAccountNumber`                                                           | *Optional\<String>*                                                                  | :heavy_minus_sign:                                                                   | Human readable account identifier for the account the assets were journaled from.    | 1234567                                                                              |

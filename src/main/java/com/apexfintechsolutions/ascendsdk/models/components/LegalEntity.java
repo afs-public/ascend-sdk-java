@@ -232,11 +232,6 @@ public class LegalEntity {
   @JsonProperty("tax_form_id")
   private Optional<String> taxFormId;
 
-  /** The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type */
-  @JsonInclude(Include.NON_ABSENT)
-  @JsonProperty("tax_id")
-  private Optional<String> taxId;
-
   /**
    * The last four characters of the related person's tax identifier; Masked/truncated to "last
    * four" in most usage contexts to preserve data privacy.
@@ -297,7 +292,6 @@ public class LegalEntity {
       @JsonProperty("related_document_ids") Optional<? extends List<String>> relatedDocumentIds,
       @JsonProperty("revocable_trust") Optional<Boolean> revocableTrust,
       @JsonProperty("tax_form_id") Optional<String> taxFormId,
-      @JsonProperty("tax_id") Optional<String> taxId,
       @JsonProperty("tax_id_last_four") Optional<String> taxIdLastFour,
       @JsonProperty("tax_id_type") Optional<? extends LegalEntityTaxIdType> taxIdType,
       @JsonProperty("tax_profile") JsonNullable<? extends LegalEntityTaxProfile> taxProfile) {
@@ -332,7 +326,6 @@ public class LegalEntity {
     Utils.checkNotNull(relatedDocumentIds, "relatedDocumentIds");
     Utils.checkNotNull(revocableTrust, "revocableTrust");
     Utils.checkNotNull(taxFormId, "taxFormId");
-    Utils.checkNotNull(taxId, "taxId");
     Utils.checkNotNull(taxIdLastFour, "taxIdLastFour");
     Utils.checkNotNull(taxIdType, "taxIdType");
     Utils.checkNotNull(taxProfile, "taxProfile");
@@ -367,7 +360,6 @@ public class LegalEntity {
     this.relatedDocumentIds = relatedDocumentIds;
     this.revocableTrust = revocableTrust;
     this.taxFormId = taxFormId;
-    this.taxId = taxId;
     this.taxIdLastFour = taxIdLastFour;
     this.taxIdType = taxIdType;
     this.taxProfile = taxProfile;
@@ -397,7 +389,6 @@ public class LegalEntity {
         Optional.empty(),
         JsonNullable.undefined(),
         JsonNullable.undefined(),
-        Optional.empty(),
         Optional.empty(),
         Optional.empty(),
         Optional.empty(),
@@ -663,12 +654,6 @@ public class LegalEntity {
   @JsonIgnore
   public Optional<String> taxFormId() {
     return taxFormId;
-  }
-
-  /** The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type */
-  @JsonIgnore
-  public Optional<String> taxId() {
-    return taxId;
   }
 
   /**
@@ -1256,20 +1241,6 @@ public class LegalEntity {
     return this;
   }
 
-  /** The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type */
-  public LegalEntity withTaxId(String taxId) {
-    Utils.checkNotNull(taxId, "taxId");
-    this.taxId = Optional.ofNullable(taxId);
-    return this;
-  }
-
-  /** The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type */
-  public LegalEntity withTaxId(Optional<String> taxId) {
-    Utils.checkNotNull(taxId, "taxId");
-    this.taxId = taxId;
-    return this;
-  }
-
   /**
    * The last four characters of the related person's tax identifier; Masked/truncated to "last
    * four" in most usage contexts to preserve data privacy.
@@ -1368,7 +1339,6 @@ public class LegalEntity {
         && Utils.enhancedDeepEquals(this.relatedDocumentIds, other.relatedDocumentIds)
         && Utils.enhancedDeepEquals(this.revocableTrust, other.revocableTrust)
         && Utils.enhancedDeepEquals(this.taxFormId, other.taxFormId)
-        && Utils.enhancedDeepEquals(this.taxId, other.taxId)
         && Utils.enhancedDeepEquals(this.taxIdLastFour, other.taxIdLastFour)
         && Utils.enhancedDeepEquals(this.taxIdType, other.taxIdType)
         && Utils.enhancedDeepEquals(this.taxProfile, other.taxProfile);
@@ -1408,7 +1378,6 @@ public class LegalEntity {
         relatedDocumentIds,
         revocableTrust,
         taxFormId,
-        taxId,
         taxIdLastFour,
         taxIdType,
         taxProfile);
@@ -1480,8 +1449,6 @@ public class LegalEntity {
         revocableTrust,
         "taxFormId",
         taxFormId,
-        "taxId",
-        taxId,
         "taxIdLastFour",
         taxIdLastFour,
         "taxIdType",
@@ -1557,8 +1524,6 @@ public class LegalEntity {
     private Optional<Boolean> revocableTrust = Optional.empty();
 
     private Optional<String> taxFormId = Optional.empty();
-
-    private Optional<String> taxId = Optional.empty();
 
     private Optional<String> taxIdLastFour = Optional.empty();
 
@@ -2129,20 +2094,6 @@ public class LegalEntity {
       return this;
     }
 
-    /** The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type */
-    public Builder taxId(String taxId) {
-      Utils.checkNotNull(taxId, "taxId");
-      this.taxId = Optional.ofNullable(taxId);
-      return this;
-    }
-
-    /** The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type */
-    public Builder taxId(Optional<String> taxId) {
-      Utils.checkNotNull(taxId, "taxId");
-      this.taxId = taxId;
-      return this;
-    }
-
     /**
      * The last four characters of the related person's tax identifier; Masked/truncated to "last
      * four" in most usage contexts to preserve data privacy.
@@ -2231,7 +2182,6 @@ public class LegalEntity {
           relatedDocumentIds,
           revocableTrust,
           taxFormId,
-          taxId,
           taxIdLastFour,
           taxIdType,
           taxProfile);

@@ -3,7 +3,7 @@
   "component": {
     "group": "com.apexfintechsolutions",
     "module": "ascendsdk",
-    "version": "1.7.0",
+    "version": "1.8.0",
     "attributes": {
       "org.gradle.status": "release"
     }
@@ -47,13 +47,13 @@
       ],
       "files": [
         {
-          "name": "ascendsdk-1.7.0.jar",
-          "url": "ascendsdk-1.7.0.jar",
-          "size": 15557963,
-          "sha512": "0b56c5088a75bc804ab9cea355d3eae2810a3dcb0a8e2d76ddee59a646a69b73e91917ae33c6dffa29ed962c3e9c1b413c8187206fccadbec0de9c693fd90319",
-          "sha256": "e2a5e9da472453de5be7e28160a81741dd73be204b53af116bf6310b29a7fc3a",
-          "sha1": "9096714ab3609942c0e676f204f6f64dd9f01159",
-          "md5": "54d19dfb6cbf449f2a2a3099c46257dd"
+          "name": "ascendsdk-1.8.0.jar",
+          "url": "ascendsdk-1.8.0.jar",
+          "size": 17003397,
+          "sha512": "471fb419f4a2d2558ab4655db2b6f4fa4f3ddf0c14a8cdc1a9ce3329fe23d409dbf482844a229352de4ccc387d691ed309b246e6c8e889bcab1812832febec92",
+          "sha256": "432a481ef269522836cc0921629aa2a54961db2c966008fec372c636d343d77c",
+          "sha1": "095b1f489057568e4bcab9a545566929f1c61bd2",
+          "md5": "641eb2c289adccb7c78f346ca5a6808a"
         }
       ]
     },
@@ -139,13 +139,13 @@
       ],
       "files": [
         {
-          "name": "ascendsdk-1.7.0.jar",
-          "url": "ascendsdk-1.7.0.jar",
-          "size": 15557963,
-          "sha512": "0b56c5088a75bc804ab9cea355d3eae2810a3dcb0a8e2d76ddee59a646a69b73e91917ae33c6dffa29ed962c3e9c1b413c8187206fccadbec0de9c693fd90319",
-          "sha256": "e2a5e9da472453de5be7e28160a81741dd73be204b53af116bf6310b29a7fc3a",
-          "sha1": "9096714ab3609942c0e676f204f6f64dd9f01159",
-          "md5": "54d19dfb6cbf449f2a2a3099c46257dd"
+          "name": "ascendsdk-1.8.0.jar",
+          "url": "ascendsdk-1.8.0.jar",
+          "size": 17003397,
+          "sha512": "471fb419f4a2d2558ab4655db2b6f4fa4f3ddf0c14a8cdc1a9ce3329fe23d409dbf482844a229352de4ccc387d691ed309b246e6c8e889bcab1812832febec92",
+          "sha256": "432a481ef269522836cc0921629aa2a54961db2c966008fec372c636d343d77c",
+          "sha1": "095b1f489057568e4bcab9a545566929f1c61bd2",
+          "md5": "641eb2c289adccb7c78f346ca5a6808a"
         }
       ]
     },
@@ -159,13 +159,13 @@
       },
       "files": [
         {
-          "name": "ascendsdk-1.7.0-sources.jar",
-          "url": "ascendsdk-1.7.0-sources.jar",
-          "size": 6594824,
-          "sha512": "50fcbe909ae8361f1c4ffd8238e237181fd1c3ba5533986bee6c38c783707b11b515704676cc52ca2172e217a70b3b9caf8c25fc29e4fdb7230654c589856092",
-          "sha256": "d4e94e7200ffa02f024a76c6bb84f17bdc41a5087b7322acc363df22130034da",
-          "sha1": "0ad13f75d56f062568bc606e4aa65544f449e68c",
-          "md5": "cbf6135961d5a4d183fdc08985e2e7ff"
+          "name": "ascendsdk-1.8.0-sources.jar",
+          "url": "ascendsdk-1.8.0-sources.jar",
+          "size": 7203980,
+          "sha512": "38c5c726ce312658a1e058d2e1ce9d82dd33a99b9319c3882be76c6df2a0e4cdaea4191248f438519bfd6ac57e6d085a81c1b42d20cbcae82633817d0b216c67",
+          "sha256": "41f8ea40b0959db57f2d0d14e0531763ba183235145a8cc8e16a11407431fd48",
+          "sha1": "06ab587814178413e5f3b1077b9a47fe5eb1ab2e",
+          "md5": "272695c6114ea40ba9efc50ba1347454"
         }
       ]
     },
@@ -179,13 +179,13 @@
       },
       "files": [
         {
-          "name": "ascendsdk-1.7.0-javadoc.jar",
-          "url": "ascendsdk-1.7.0-javadoc.jar",
-          "size": 31684923,
-          "sha512": "2b98462799dbdd924cc6bce44dcb807dbab79b28fb4abb5542682aa09661c432443c71216d9a2a03c1a86383da94c4c6e3c5c4a9b7add5ae14ef8fb8d10e8675",
-          "sha256": "4f0b0380a2e0065034072f92108cc14b4f8f91fb5941e7c265163dacc922652d",
-          "sha1": "52e93058b78e9f53f39c3474656659d42b8dab08",
-          "md5": "ab18005cc034898a9e4a17c776ff4032"
+          "name": "ascendsdk-1.8.0-javadoc.jar",
+          "url": "ascendsdk-1.8.0-javadoc.jar",
+          "size": 34353295,
+          "sha512": "ba660915fca42a879ca33b75a12dbaf78bdf6af0fc1ecc8085bbf9d144d236064141c7dd803356af188ff1d93f75706bb31bde18bf067df94b7125cfc5ccab0b",
+          "sha256": "c0669fd87249717b5df9ec8b3edd80c222b3bc153c895921cbf467661f7b9ec7",
+          "sha1": "6dabff0a9b3c25cd9ea40951082647f059ca9993",
+          "md5": "90c79952bdb8584c8929eadb459a4f94"
         }
       ]
     }

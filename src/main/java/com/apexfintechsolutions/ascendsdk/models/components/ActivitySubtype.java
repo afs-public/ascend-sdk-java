@@ -98,6 +98,12 @@ public class ActivitySubtype {
       new ActivitySubtype("REDEMPTION_OF_WARRANTS");
   public static final ActivitySubtype INTERIM_PAYMENT = new ActivitySubtype("INTERIM_PAYMENT");
   public static final ActivitySubtype FINAL_PAYMENT = new ActivitySubtype("FINAL_PAYMENT");
+  public static final ActivitySubtype FULL_PREREFUNDING = new ActivitySubtype("FULL_PREREFUNDING");
+  public static final ActivitySubtype PARTIAL_PREREFUNDING =
+      new ActivitySubtype("PARTIAL_PREREFUNDING");
+  public static final ActivitySubtype PARTIAL_DEFEASANCE =
+      new ActivitySubtype("PARTIAL_DEFEASANCE");
+  public static final ActivitySubtype SELF_TENDER = new ActivitySubtype("SELF_TENDER");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -200,6 +206,10 @@ public class ActivitySubtype {
     map.put("REDEMPTION_OF_WARRANTS", REDEMPTION_OF_WARRANTS);
     map.put("INTERIM_PAYMENT", INTERIM_PAYMENT);
     map.put("FINAL_PAYMENT", FINAL_PAYMENT);
+    map.put("FULL_PREREFUNDING", FULL_PREREFUNDING);
+    map.put("PARTIAL_PREREFUNDING", PARTIAL_PREREFUNDING);
+    map.put("PARTIAL_DEFEASANCE", PARTIAL_DEFEASANCE);
+    map.put("SELF_TENDER", SELF_TENDER);
     return map;
   }
 
@@ -249,6 +259,10 @@ public class ActivitySubtype {
     map.put("REDEMPTION_OF_WARRANTS", ActivitySubtypeEnum.REDEMPTION_OF_WARRANTS);
     map.put("INTERIM_PAYMENT", ActivitySubtypeEnum.INTERIM_PAYMENT);
     map.put("FINAL_PAYMENT", ActivitySubtypeEnum.FINAL_PAYMENT);
+    map.put("FULL_PREREFUNDING", ActivitySubtypeEnum.FULL_PREREFUNDING);
+    map.put("PARTIAL_PREREFUNDING", ActivitySubtypeEnum.PARTIAL_PREREFUNDING);
+    map.put("PARTIAL_DEFEASANCE", ActivitySubtypeEnum.PARTIAL_DEFEASANCE);
+    map.put("SELF_TENDER", ActivitySubtypeEnum.SELF_TENDER);
     return map;
   }
 
@@ -318,6 +332,10 @@ public class ActivitySubtype {
     REDEMPTION_OF_WARRANTS("REDEMPTION_OF_WARRANTS"),
     INTERIM_PAYMENT("INTERIM_PAYMENT"),
     FINAL_PAYMENT("FINAL_PAYMENT"),
+    FULL_PREREFUNDING("FULL_PREREFUNDING"),
+    PARTIAL_PREREFUNDING("PARTIAL_PREREFUNDING"),
+    PARTIAL_DEFEASANCE("PARTIAL_DEFEASANCE"),
+    SELF_TENDER("SELF_TENDER"),
     ;
 
     private final String value;

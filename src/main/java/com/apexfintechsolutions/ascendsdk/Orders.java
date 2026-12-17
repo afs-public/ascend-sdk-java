@@ -7,6 +7,7 @@ import static com.apexfintechsolutions.ascendsdk.operations.Operations.RequestOp
 
 import com.apexfintechsolutions.ascendsdk.models.components.CancelOrderRequestCreate;
 import com.apexfintechsolutions.ascendsdk.models.components.OrderCreate;
+import com.apexfintechsolutions.ascendsdk.models.components.ReportRejectedOrderRequestCreate;
 import com.apexfintechsolutions.ascendsdk.models.components.TradingSetExtraReportingDataRequestCreate;
 import com.apexfintechsolutions.ascendsdk.models.operations.OrderServiceCancelOrderRequest;
 import com.apexfintechsolutions.ascendsdk.models.operations.OrderServiceCancelOrderRequestBuilder;
@@ -23,6 +24,9 @@ import com.apexfintechsolutions.ascendsdk.models.operations.OrderServiceListAcco
 import com.apexfintechsolutions.ascendsdk.models.operations.OrderServiceListCorrespondentOrdersRequest;
 import com.apexfintechsolutions.ascendsdk.models.operations.OrderServiceListCorrespondentOrdersRequestBuilder;
 import com.apexfintechsolutions.ascendsdk.models.operations.OrderServiceListCorrespondentOrdersResponse;
+import com.apexfintechsolutions.ascendsdk.models.operations.OrderServiceReportRejectedOrderRequest;
+import com.apexfintechsolutions.ascendsdk.models.operations.OrderServiceReportRejectedOrderRequestBuilder;
+import com.apexfintechsolutions.ascendsdk.models.operations.OrderServiceReportRejectedOrderResponse;
 import com.apexfintechsolutions.ascendsdk.models.operations.OrderServiceSetExtraReportingDataRequest;
 import com.apexfintechsolutions.ascendsdk.models.operations.OrderServiceSetExtraReportingDataRequestBuilder;
 import com.apexfintechsolutions.ascendsdk.models.operations.OrderServiceSetExtraReportingDataResponse;
@@ -31,6 +35,7 @@ import com.apexfintechsolutions.ascendsdk.operations.OrderServiceCreateOrder;
 import com.apexfintechsolutions.ascendsdk.operations.OrderServiceGetOrder;
 import com.apexfintechsolutions.ascendsdk.operations.OrderServiceListAccountOrders;
 import com.apexfintechsolutions.ascendsdk.operations.OrderServiceListCorrespondentOrders;
+import com.apexfintechsolutions.ascendsdk.operations.OrderServiceReportRejectedOrder;
 import com.apexfintechsolutions.ascendsdk.operations.OrderServiceSetExtraReportingData;
 import com.apexfintechsolutions.ascendsdk.utils.Options;
 import java.util.Optional;
@@ -366,6 +371,75 @@ public class Orders {
     RequestOperation<
             OrderServiceSetExtraReportingDataRequest, OrderServiceSetExtraReportingDataResponse>
         operation = new OrderServiceSetExtraReportingData.Sync(sdkConfiguration, options);
+    return operation.handleResponse(operation.doRequest(request));
+  }
+
+  /**
+   * Report Rejected Order
+   *
+   * <p>Reports an order that was rejected before an Apex order ID was assigned, so Apex can file a
+   * CAT report on the correspondent's behalf.
+   *
+   * <p>Use this when no Apex order ID exists — either because the order never reached Apex (e.g.,
+   * connectivity failure) or because Apex rejected it synchronously at the API layer. If the order
+   * exists in Apex's system (any status), use SetExtraReportingData instead.
+   *
+   * @return The call builder
+   */
+  public OrderServiceReportRejectedOrderRequestBuilder reportRejectedOrder() {
+    return new OrderServiceReportRejectedOrderRequestBuilder(sdkConfiguration);
+  }
+
+  /**
+   * Report Rejected Order
+   *
+   * <p>Reports an order that was rejected before an Apex order ID was assigned, so Apex can file a
+   * CAT report on the correspondent's behalf.
+   *
+   * <p>Use this when no Apex order ID exists — either because the order never reached Apex (e.g.,
+   * connectivity failure) or because Apex rejected it synchronously at the API layer. If the order
+   * exists in Apex's system (any status), use SetExtraReportingData instead.
+   *
+   * @param accountId The account id.
+   * @param reportRejectedOrderRequestCreate The request message for reporting a rejected order.
+   * @return The response from the API call
+   * @throws Exception if the API call fails
+   */
+  public OrderServiceReportRejectedOrderResponse reportRejectedOrder(
+      String accountId, ReportRejectedOrderRequestCreate reportRejectedOrderRequestCreate)
+      throws Exception {
+    return reportRejectedOrder(accountId, reportRejectedOrderRequestCreate, Optional.empty());
+  }
+
+  /**
+   * Report Rejected Order
+   *
+   * <p>Reports an order that was rejected before an Apex order ID was assigned, so Apex can file a
+   * CAT report on the correspondent's behalf.
+   *
+   * <p>Use this when no Apex order ID exists — either because the order never reached Apex (e.g.,
+   * connectivity failure) or because Apex rejected it synchronously at the API layer. If the order
+   * exists in Apex's system (any status), use SetExtraReportingData instead.
+   *
+   * @param accountId The account id.
+   * @param reportRejectedOrderRequestCreate The request message for reporting a rejected order.
+   * @param options additional options
+   * @return The response from the API call
+   * @throws Exception if the API call fails
+   */
+  public OrderServiceReportRejectedOrderResponse reportRejectedOrder(
+      String accountId,
+      ReportRejectedOrderRequestCreate reportRejectedOrderRequestCreate,
+      Optional<Options> options)
+      throws Exception {
+    OrderServiceReportRejectedOrderRequest request =
+        OrderServiceReportRejectedOrderRequest.builder()
+            .accountId(accountId)
+            .reportRejectedOrderRequestCreate(reportRejectedOrderRequestCreate)
+            .build();
+    RequestOperation<
+            OrderServiceReportRejectedOrderRequest, OrderServiceReportRejectedOrderResponse>
+        operation = new OrderServiceReportRejectedOrder.Sync(sdkConfiguration, options);
     return operation.handleResponse(operation.doRequest(request));
   }
 

@@ -49,6 +49,11 @@ public class RedemptionPartial {
   @JsonProperty("quantity")
   private JsonNullable<? extends EntryRedemptionPartialQuantity> quantity;
 
+  /** Corresponds to the subtype of corporate action type */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("subtype")
+  private Optional<? extends EntryRedemptionPartialSubtype> subtype;
+
   @JsonCreator
   public RedemptionPartial(
       @JsonProperty("action") Optional<? extends EntryRedemptionPartialAction> action,
@@ -58,17 +63,20 @@ public class RedemptionPartial {
               corporateActionGeneralInformation,
       @JsonProperty("payment_date")
           JsonNullable<? extends EntryRedemptionPartialPaymentDate> paymentDate,
-      @JsonProperty("quantity") JsonNullable<? extends EntryRedemptionPartialQuantity> quantity) {
+      @JsonProperty("quantity") JsonNullable<? extends EntryRedemptionPartialQuantity> quantity,
+      @JsonProperty("subtype") Optional<? extends EntryRedemptionPartialSubtype> subtype) {
     Utils.checkNotNull(action, "action");
     Utils.checkNotNull(cashRate, "cashRate");
     Utils.checkNotNull(corporateActionGeneralInformation, "corporateActionGeneralInformation");
     Utils.checkNotNull(paymentDate, "paymentDate");
     Utils.checkNotNull(quantity, "quantity");
+    Utils.checkNotNull(subtype, "subtype");
     this.action = action;
     this.cashRate = cashRate;
     this.corporateActionGeneralInformation = corporateActionGeneralInformation;
     this.paymentDate = paymentDate;
     this.quantity = quantity;
+    this.subtype = subtype;
   }
 
   public RedemptionPartial() {
@@ -77,7 +85,8 @@ public class RedemptionPartial {
         JsonNullable.undefined(),
         JsonNullable.undefined(),
         JsonNullable.undefined(),
-        JsonNullable.undefined());
+        JsonNullable.undefined(),
+        Optional.empty());
   }
 
   /** Corresponds to whether the entry is incoming or outgoing */
@@ -118,6 +127,13 @@ public class RedemptionPartial {
   @JsonIgnore
   public JsonNullable<EntryRedemptionPartialQuantity> quantity() {
     return (JsonNullable<EntryRedemptionPartialQuantity>) quantity;
+  }
+
+  /** Corresponds to the subtype of corporate action type */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public Optional<EntryRedemptionPartialSubtype> subtype() {
+    return (Optional<EntryRedemptionPartialSubtype>) subtype;
   }
 
   public static Builder builder() {
@@ -206,6 +222,20 @@ public class RedemptionPartial {
     return this;
   }
 
+  /** Corresponds to the subtype of corporate action type */
+  public RedemptionPartial withSubtype(EntryRedemptionPartialSubtype subtype) {
+    Utils.checkNotNull(subtype, "subtype");
+    this.subtype = Optional.ofNullable(subtype);
+    return this;
+  }
+
+  /** Corresponds to the subtype of corporate action type */
+  public RedemptionPartial withSubtype(Optional<? extends EntryRedemptionPartialSubtype> subtype) {
+    Utils.checkNotNull(subtype, "subtype");
+    this.subtype = subtype;
+    return this;
+  }
+
   @Override
   public boolean equals(java.lang.Object o) {
     if (this == o) {
@@ -220,13 +250,14 @@ public class RedemptionPartial {
         && Utils.enhancedDeepEquals(
             this.corporateActionGeneralInformation, other.corporateActionGeneralInformation)
         && Utils.enhancedDeepEquals(this.paymentDate, other.paymentDate)
-        && Utils.enhancedDeepEquals(this.quantity, other.quantity);
+        && Utils.enhancedDeepEquals(this.quantity, other.quantity)
+        && Utils.enhancedDeepEquals(this.subtype, other.subtype);
   }
 
   @Override
   public int hashCode() {
     return Utils.enhancedHash(
-        action, cashRate, corporateActionGeneralInformation, paymentDate, quantity);
+        action, cashRate, corporateActionGeneralInformation, paymentDate, quantity, subtype);
   }
 
   @Override
@@ -242,7 +273,9 @@ public class RedemptionPartial {
         "paymentDate",
         paymentDate,
         "quantity",
-        quantity);
+        quantity,
+        "subtype",
+        subtype);
   }
 
   @SuppressWarnings("UnusedReturnValue")
@@ -261,6 +294,8 @@ public class RedemptionPartial {
 
     private JsonNullable<? extends EntryRedemptionPartialQuantity> quantity =
         JsonNullable.undefined();
+
+    private Optional<? extends EntryRedemptionPartialSubtype> subtype = Optional.empty();
 
     private Builder() {
       // force use of static builder() method
@@ -346,10 +381,24 @@ public class RedemptionPartial {
       return this;
     }
 
+    /** Corresponds to the subtype of corporate action type */
+    public Builder subtype(EntryRedemptionPartialSubtype subtype) {
+      Utils.checkNotNull(subtype, "subtype");
+      this.subtype = Optional.ofNullable(subtype);
+      return this;
+    }
+
+    /** Corresponds to the subtype of corporate action type */
+    public Builder subtype(Optional<? extends EntryRedemptionPartialSubtype> subtype) {
+      Utils.checkNotNull(subtype, "subtype");
+      this.subtype = subtype;
+      return this;
+    }
+
     public RedemptionPartial build() {
 
       return new RedemptionPartial(
-          action, cashRate, corporateActionGeneralInformation, paymentDate, quantity);
+          action, cashRate, corporateActionGeneralInformation, paymentDate, quantity, subtype);
     }
   }
 }

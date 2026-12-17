@@ -50,6 +50,11 @@ public class EventMessage {
   @JsonProperty("event_type")
   private Optional<String> eventType;
 
+  /** The firm ID related to the event */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("firm_id")
+  private Optional<String> firmId;
+
   /** A unique identifier for the event */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("message_id")
@@ -81,6 +86,7 @@ public class EventMessage {
       @JsonProperty("correspondent_id") Optional<String> correspondentId,
       @JsonProperty("data") JsonNullable<? extends Map<String, Object>> data,
       @JsonProperty("event_type") Optional<String> eventType,
+      @JsonProperty("firm_id") Optional<String> firmId,
       @JsonProperty("message_id") Optional<String> messageId,
       @JsonProperty("name") Optional<String> name,
       @JsonProperty("partition_key") Optional<String> partitionKey,
@@ -91,6 +97,7 @@ public class EventMessage {
     Utils.checkNotNull(correspondentId, "correspondentId");
     Utils.checkNotNull(data, "data");
     Utils.checkNotNull(eventType, "eventType");
+    Utils.checkNotNull(firmId, "firmId");
     Utils.checkNotNull(messageId, "messageId");
     Utils.checkNotNull(name, "name");
     Utils.checkNotNull(partitionKey, "partitionKey");
@@ -101,6 +108,7 @@ public class EventMessage {
     this.correspondentId = correspondentId;
     this.data = data;
     this.eventType = eventType;
+    this.firmId = firmId;
     this.messageId = messageId;
     this.name = name;
     this.partitionKey = partitionKey;
@@ -114,6 +122,7 @@ public class EventMessage {
         Optional.empty(),
         Optional.empty(),
         JsonNullable.undefined(),
+        Optional.empty(),
         Optional.empty(),
         Optional.empty(),
         Optional.empty(),
@@ -156,6 +165,12 @@ public class EventMessage {
   @JsonIgnore
   public Optional<String> eventType() {
     return eventType;
+  }
+
+  /** The firm ID related to the event */
+  @JsonIgnore
+  public Optional<String> firmId() {
+    return firmId;
   }
 
   /** A unique identifier for the event */
@@ -273,6 +288,20 @@ public class EventMessage {
     return this;
   }
 
+  /** The firm ID related to the event */
+  public EventMessage withFirmId(String firmId) {
+    Utils.checkNotNull(firmId, "firmId");
+    this.firmId = Optional.ofNullable(firmId);
+    return this;
+  }
+
+  /** The firm ID related to the event */
+  public EventMessage withFirmId(Optional<String> firmId) {
+    Utils.checkNotNull(firmId, "firmId");
+    this.firmId = firmId;
+    return this;
+  }
+
   /** A unique identifier for the event */
   public EventMessage withMessageId(String messageId) {
     Utils.checkNotNull(messageId, "messageId");
@@ -350,6 +379,7 @@ public class EventMessage {
         && Utils.enhancedDeepEquals(this.correspondentId, other.correspondentId)
         && Utils.enhancedDeepEquals(this.data, other.data)
         && Utils.enhancedDeepEquals(this.eventType, other.eventType)
+        && Utils.enhancedDeepEquals(this.firmId, other.firmId)
         && Utils.enhancedDeepEquals(this.messageId, other.messageId)
         && Utils.enhancedDeepEquals(this.name, other.name)
         && Utils.enhancedDeepEquals(this.partitionKey, other.partitionKey)
@@ -365,6 +395,7 @@ public class EventMessage {
         correspondentId,
         data,
         eventType,
+        firmId,
         messageId,
         name,
         partitionKey,
@@ -387,6 +418,8 @@ public class EventMessage {
         data,
         "eventType",
         eventType,
+        "firmId",
+        firmId,
         "messageId",
         messageId,
         "name",
@@ -411,6 +444,8 @@ public class EventMessage {
     private JsonNullable<? extends Map<String, Object>> data = JsonNullable.undefined();
 
     private Optional<String> eventType = Optional.empty();
+
+    private Optional<String> firmId = Optional.empty();
 
     private Optional<String> messageId = Optional.empty();
 
@@ -508,6 +543,20 @@ public class EventMessage {
       return this;
     }
 
+    /** The firm ID related to the event */
+    public Builder firmId(String firmId) {
+      Utils.checkNotNull(firmId, "firmId");
+      this.firmId = Optional.ofNullable(firmId);
+      return this;
+    }
+
+    /** The firm ID related to the event */
+    public Builder firmId(Optional<String> firmId) {
+      Utils.checkNotNull(firmId, "firmId");
+      this.firmId = firmId;
+      return this;
+    }
+
     /** A unique identifier for the event */
     public Builder messageId(String messageId) {
       Utils.checkNotNull(messageId, "messageId");
@@ -579,6 +628,7 @@ public class EventMessage {
           correspondentId,
           data,
           eventType,
+          firmId,
           messageId,
           name,
           partitionKey,

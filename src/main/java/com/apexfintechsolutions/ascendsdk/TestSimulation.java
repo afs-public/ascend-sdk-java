@@ -9,6 +9,8 @@ import com.apexfintechsolutions.ascendsdk.models.components.ForceApproveAchDepos
 import com.apexfintechsolutions.ascendsdk.models.components.ForceApproveAchWithdrawalRequestCreate;
 import com.apexfintechsolutions.ascendsdk.models.components.ForceApproveCashJournalRequestCreate;
 import com.apexfintechsolutions.ascendsdk.models.components.ForceApproveCheckDepositRequestCreate;
+import com.apexfintechsolutions.ascendsdk.models.components.ForceApproveHoldingsGroupDepositRequestCreate;
+import com.apexfintechsolutions.ascendsdk.models.components.ForceApproveHoldingsGroupWithdrawalRequestCreate;
 import com.apexfintechsolutions.ascendsdk.models.components.ForceApproveIctDepositRequestCreate;
 import com.apexfintechsolutions.ascendsdk.models.components.ForceApproveIctWithdrawalRequestCreate;
 import com.apexfintechsolutions.ascendsdk.models.components.ForceApprovePositionJournalRequestCreate;
@@ -19,6 +21,8 @@ import com.apexfintechsolutions.ascendsdk.models.components.ForceNocAchWithdrawa
 import com.apexfintechsolutions.ascendsdk.models.components.ForceRejectAchDepositRequestCreate;
 import com.apexfintechsolutions.ascendsdk.models.components.ForceRejectAchWithdrawalRequestCreate;
 import com.apexfintechsolutions.ascendsdk.models.components.ForceRejectCashJournalRequestCreate;
+import com.apexfintechsolutions.ascendsdk.models.components.ForceRejectHoldingsGroupDepositRequestCreate;
+import com.apexfintechsolutions.ascendsdk.models.components.ForceRejectHoldingsGroupWithdrawalRequestCreate;
 import com.apexfintechsolutions.ascendsdk.models.components.ForceRejectIctDepositRequestCreate;
 import com.apexfintechsolutions.ascendsdk.models.components.ForceRejectIctWithdrawalRequestCreate;
 import com.apexfintechsolutions.ascendsdk.models.components.ForceRejectPositionJournalRequestCreate;
@@ -67,6 +71,18 @@ import com.apexfintechsolutions.ascendsdk.models.operations.CheckDepositsForceAp
 import com.apexfintechsolutions.ascendsdk.models.operations.CheckDepositsSimulateCreateCheckDepositRequest;
 import com.apexfintechsolutions.ascendsdk.models.operations.CheckDepositsSimulateCreateCheckDepositRequestBuilder;
 import com.apexfintechsolutions.ascendsdk.models.operations.CheckDepositsSimulateCreateCheckDepositResponse;
+import com.apexfintechsolutions.ascendsdk.models.operations.HoldingsGroupDepositsForceApproveHoldingsGroupDepositRequest;
+import com.apexfintechsolutions.ascendsdk.models.operations.HoldingsGroupDepositsForceApproveHoldingsGroupDepositRequestBuilder;
+import com.apexfintechsolutions.ascendsdk.models.operations.HoldingsGroupDepositsForceApproveHoldingsGroupDepositResponse;
+import com.apexfintechsolutions.ascendsdk.models.operations.HoldingsGroupDepositsForceRejectHoldingsGroupDepositRequest;
+import com.apexfintechsolutions.ascendsdk.models.operations.HoldingsGroupDepositsForceRejectHoldingsGroupDepositRequestBuilder;
+import com.apexfintechsolutions.ascendsdk.models.operations.HoldingsGroupDepositsForceRejectHoldingsGroupDepositResponse;
+import com.apexfintechsolutions.ascendsdk.models.operations.HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalRequest;
+import com.apexfintechsolutions.ascendsdk.models.operations.HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalRequestBuilder;
+import com.apexfintechsolutions.ascendsdk.models.operations.HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalResponse;
+import com.apexfintechsolutions.ascendsdk.models.operations.HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalRequest;
+import com.apexfintechsolutions.ascendsdk.models.operations.HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalRequestBuilder;
+import com.apexfintechsolutions.ascendsdk.models.operations.HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalResponse;
 import com.apexfintechsolutions.ascendsdk.models.operations.IctDepositsForceApproveIctDepositRequest;
 import com.apexfintechsolutions.ascendsdk.models.operations.IctDepositsForceApproveIctDepositRequestBuilder;
 import com.apexfintechsolutions.ascendsdk.models.operations.IctDepositsForceApproveIctDepositResponse;
@@ -113,6 +129,10 @@ import com.apexfintechsolutions.ascendsdk.operations.CashJournalsForceApproveCas
 import com.apexfintechsolutions.ascendsdk.operations.CashJournalsForceRejectCashJournal;
 import com.apexfintechsolutions.ascendsdk.operations.CheckDepositsForceApproveCheckDeposit;
 import com.apexfintechsolutions.ascendsdk.operations.CheckDepositsSimulateCreateCheckDeposit;
+import com.apexfintechsolutions.ascendsdk.operations.HoldingsGroupDepositsForceApproveHoldingsGroupDeposit;
+import com.apexfintechsolutions.ascendsdk.operations.HoldingsGroupDepositsForceRejectHoldingsGroupDeposit;
+import com.apexfintechsolutions.ascendsdk.operations.HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawal;
+import com.apexfintechsolutions.ascendsdk.operations.HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawal;
 import com.apexfintechsolutions.ascendsdk.operations.IctDepositsForceApproveIctDeposit;
 import com.apexfintechsolutions.ascendsdk.operations.IctDepositsForceRejectIctDeposit;
 import com.apexfintechsolutions.ascendsdk.operations.IctWithdrawalsForceApproveIctWithdrawal;
@@ -132,6 +152,304 @@ public class TestSimulation {
 
   TestSimulation(SDKConfiguration sdkConfiguration) {
     this.sdkConfiguration = sdkConfiguration;
+  }
+
+  /**
+   * Force Approve Holdings Group Deposit
+   *
+   * <p>Forces an approval on an existing Holdings Group deposit pending review - FOR TESTING
+   *
+   * @return The call builder
+   */
+  public HoldingsGroupDepositsForceApproveHoldingsGroupDepositRequestBuilder
+      forceApproveHoldingsGroupDeposit() {
+    return new HoldingsGroupDepositsForceApproveHoldingsGroupDepositRequestBuilder(
+        sdkConfiguration);
+  }
+
+  /**
+   * Force Approve Holdings Group Deposit
+   *
+   * <p>Forces an approval on an existing Holdings Group deposit pending review - FOR TESTING
+   *
+   * @param holdingsGroupId The holdingsGroup id.
+   * @param depositId The deposit id.
+   * @param forceApproveHoldingsGroupDepositRequestCreate Request to simulate the approval of a
+   *     Holdings Group deposit
+   * @return The response from the API call
+   * @throws Exception if the API call fails
+   */
+  public HoldingsGroupDepositsForceApproveHoldingsGroupDepositResponse
+      forceApproveHoldingsGroupDeposit(
+          String holdingsGroupId,
+          String depositId,
+          ForceApproveHoldingsGroupDepositRequestCreate
+              forceApproveHoldingsGroupDepositRequestCreate)
+          throws Exception {
+    return forceApproveHoldingsGroupDeposit(
+        holdingsGroupId,
+        depositId,
+        forceApproveHoldingsGroupDepositRequestCreate,
+        Optional.empty());
+  }
+
+  /**
+   * Force Approve Holdings Group Deposit
+   *
+   * <p>Forces an approval on an existing Holdings Group deposit pending review - FOR TESTING
+   *
+   * @param holdingsGroupId The holdingsGroup id.
+   * @param depositId The deposit id.
+   * @param forceApproveHoldingsGroupDepositRequestCreate Request to simulate the approval of a
+   *     Holdings Group deposit
+   * @param options additional options
+   * @return The response from the API call
+   * @throws Exception if the API call fails
+   */
+  public HoldingsGroupDepositsForceApproveHoldingsGroupDepositResponse
+      forceApproveHoldingsGroupDeposit(
+          String holdingsGroupId,
+          String depositId,
+          ForceApproveHoldingsGroupDepositRequestCreate
+              forceApproveHoldingsGroupDepositRequestCreate,
+          Optional<Options> options)
+          throws Exception {
+    HoldingsGroupDepositsForceApproveHoldingsGroupDepositRequest request =
+        HoldingsGroupDepositsForceApproveHoldingsGroupDepositRequest.builder()
+            .holdingsGroupId(holdingsGroupId)
+            .depositId(depositId)
+            .forceApproveHoldingsGroupDepositRequestCreate(
+                forceApproveHoldingsGroupDepositRequestCreate)
+            .build();
+    RequestOperation<
+            HoldingsGroupDepositsForceApproveHoldingsGroupDepositRequest,
+            HoldingsGroupDepositsForceApproveHoldingsGroupDepositResponse>
+        operation =
+            new HoldingsGroupDepositsForceApproveHoldingsGroupDeposit.Sync(
+                sdkConfiguration, options);
+    return operation.handleResponse(operation.doRequest(request));
+  }
+
+  /**
+   * Force Reject Holdings Group Deposit
+   *
+   * <p>Forces a rejection on an existing Holdings Group deposit pending review - FOR TESTING
+   *
+   * @return The call builder
+   */
+  public HoldingsGroupDepositsForceRejectHoldingsGroupDepositRequestBuilder
+      forceRejectHoldingsGroupDeposit() {
+    return new HoldingsGroupDepositsForceRejectHoldingsGroupDepositRequestBuilder(sdkConfiguration);
+  }
+
+  /**
+   * Force Reject Holdings Group Deposit
+   *
+   * <p>Forces a rejection on an existing Holdings Group deposit pending review - FOR TESTING
+   *
+   * @param holdingsGroupId The holdingsGroup id.
+   * @param depositId The deposit id.
+   * @param forceRejectHoldingsGroupDepositRequestCreate Request to simulate the rejection of a
+   *     Holdings Group deposit
+   * @return The response from the API call
+   * @throws Exception if the API call fails
+   */
+  public HoldingsGroupDepositsForceRejectHoldingsGroupDepositResponse
+      forceRejectHoldingsGroupDeposit(
+          String holdingsGroupId,
+          String depositId,
+          ForceRejectHoldingsGroupDepositRequestCreate forceRejectHoldingsGroupDepositRequestCreate)
+          throws Exception {
+    return forceRejectHoldingsGroupDeposit(
+        holdingsGroupId, depositId, forceRejectHoldingsGroupDepositRequestCreate, Optional.empty());
+  }
+
+  /**
+   * Force Reject Holdings Group Deposit
+   *
+   * <p>Forces a rejection on an existing Holdings Group deposit pending review - FOR TESTING
+   *
+   * @param holdingsGroupId The holdingsGroup id.
+   * @param depositId The deposit id.
+   * @param forceRejectHoldingsGroupDepositRequestCreate Request to simulate the rejection of a
+   *     Holdings Group deposit
+   * @param options additional options
+   * @return The response from the API call
+   * @throws Exception if the API call fails
+   */
+  public HoldingsGroupDepositsForceRejectHoldingsGroupDepositResponse
+      forceRejectHoldingsGroupDeposit(
+          String holdingsGroupId,
+          String depositId,
+          ForceRejectHoldingsGroupDepositRequestCreate forceRejectHoldingsGroupDepositRequestCreate,
+          Optional<Options> options)
+          throws Exception {
+    HoldingsGroupDepositsForceRejectHoldingsGroupDepositRequest request =
+        HoldingsGroupDepositsForceRejectHoldingsGroupDepositRequest.builder()
+            .holdingsGroupId(holdingsGroupId)
+            .depositId(depositId)
+            .forceRejectHoldingsGroupDepositRequestCreate(
+                forceRejectHoldingsGroupDepositRequestCreate)
+            .build();
+    RequestOperation<
+            HoldingsGroupDepositsForceRejectHoldingsGroupDepositRequest,
+            HoldingsGroupDepositsForceRejectHoldingsGroupDepositResponse>
+        operation =
+            new HoldingsGroupDepositsForceRejectHoldingsGroupDeposit.Sync(
+                sdkConfiguration, options);
+    return operation.handleResponse(operation.doRequest(request));
+  }
+
+  /**
+   * Force Approve Holdings Group Withdrawal
+   *
+   * <p>Forces an approval on an existing Holdings Group withdrawal pending review - FOR TESTING
+   *
+   * @return The call builder
+   */
+  public HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalRequestBuilder
+      forceApproveHoldingsGroupWithdrawal() {
+    return new HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalRequestBuilder(
+        sdkConfiguration);
+  }
+
+  /**
+   * Force Approve Holdings Group Withdrawal
+   *
+   * <p>Forces an approval on an existing Holdings Group withdrawal pending review - FOR TESTING
+   *
+   * @param holdingsGroupId The holdingsGroup id.
+   * @param withdrawalId The withdrawal id.
+   * @param forceApproveHoldingsGroupWithdrawalRequestCreate Request to simulate the approval of a
+   *     Holdings Group withdrawal
+   * @return The response from the API call
+   * @throws Exception if the API call fails
+   */
+  public HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalResponse
+      forceApproveHoldingsGroupWithdrawal(
+          String holdingsGroupId,
+          String withdrawalId,
+          ForceApproveHoldingsGroupWithdrawalRequestCreate
+              forceApproveHoldingsGroupWithdrawalRequestCreate)
+          throws Exception {
+    return forceApproveHoldingsGroupWithdrawal(
+        holdingsGroupId,
+        withdrawalId,
+        forceApproveHoldingsGroupWithdrawalRequestCreate,
+        Optional.empty());
+  }
+
+  /**
+   * Force Approve Holdings Group Withdrawal
+   *
+   * <p>Forces an approval on an existing Holdings Group withdrawal pending review - FOR TESTING
+   *
+   * @param holdingsGroupId The holdingsGroup id.
+   * @param withdrawalId The withdrawal id.
+   * @param forceApproveHoldingsGroupWithdrawalRequestCreate Request to simulate the approval of a
+   *     Holdings Group withdrawal
+   * @param options additional options
+   * @return The response from the API call
+   * @throws Exception if the API call fails
+   */
+  public HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalResponse
+      forceApproveHoldingsGroupWithdrawal(
+          String holdingsGroupId,
+          String withdrawalId,
+          ForceApproveHoldingsGroupWithdrawalRequestCreate
+              forceApproveHoldingsGroupWithdrawalRequestCreate,
+          Optional<Options> options)
+          throws Exception {
+    HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalRequest request =
+        HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalRequest.builder()
+            .holdingsGroupId(holdingsGroupId)
+            .withdrawalId(withdrawalId)
+            .forceApproveHoldingsGroupWithdrawalRequestCreate(
+                forceApproveHoldingsGroupWithdrawalRequestCreate)
+            .build();
+    RequestOperation<
+            HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalRequest,
+            HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalResponse>
+        operation =
+            new HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawal.Sync(
+                sdkConfiguration, options);
+    return operation.handleResponse(operation.doRequest(request));
+  }
+
+  /**
+   * Force Reject Holdings Group Withdrawal
+   *
+   * <p>Forces a rejection on an existing Holdings Group withdrawal pending review - FOR TESTING
+   *
+   * @return The call builder
+   */
+  public HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalRequestBuilder
+      forceRejectHoldingsGroupWithdrawal() {
+    return new HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalRequestBuilder(
+        sdkConfiguration);
+  }
+
+  /**
+   * Force Reject Holdings Group Withdrawal
+   *
+   * <p>Forces a rejection on an existing Holdings Group withdrawal pending review - FOR TESTING
+   *
+   * @param holdingsGroupId The holdingsGroup id.
+   * @param withdrawalId The withdrawal id.
+   * @param forceRejectHoldingsGroupWithdrawalRequestCreate Request to simulate the rejection of a
+   *     Holdings Group withdrawal
+   * @return The response from the API call
+   * @throws Exception if the API call fails
+   */
+  public HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalResponse
+      forceRejectHoldingsGroupWithdrawal(
+          String holdingsGroupId,
+          String withdrawalId,
+          ForceRejectHoldingsGroupWithdrawalRequestCreate
+              forceRejectHoldingsGroupWithdrawalRequestCreate)
+          throws Exception {
+    return forceRejectHoldingsGroupWithdrawal(
+        holdingsGroupId,
+        withdrawalId,
+        forceRejectHoldingsGroupWithdrawalRequestCreate,
+        Optional.empty());
+  }
+
+  /**
+   * Force Reject Holdings Group Withdrawal
+   *
+   * <p>Forces a rejection on an existing Holdings Group withdrawal pending review - FOR TESTING
+   *
+   * @param holdingsGroupId The holdingsGroup id.
+   * @param withdrawalId The withdrawal id.
+   * @param forceRejectHoldingsGroupWithdrawalRequestCreate Request to simulate the rejection of a
+   *     Holdings Group withdrawal
+   * @param options additional options
+   * @return The response from the API call
+   * @throws Exception if the API call fails
+   */
+  public HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalResponse
+      forceRejectHoldingsGroupWithdrawal(
+          String holdingsGroupId,
+          String withdrawalId,
+          ForceRejectHoldingsGroupWithdrawalRequestCreate
+              forceRejectHoldingsGroupWithdrawalRequestCreate,
+          Optional<Options> options)
+          throws Exception {
+    HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalRequest request =
+        HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalRequest.builder()
+            .holdingsGroupId(holdingsGroupId)
+            .withdrawalId(withdrawalId)
+            .forceRejectHoldingsGroupWithdrawalRequestCreate(
+                forceRejectHoldingsGroupWithdrawalRequestCreate)
+            .build();
+    RequestOperation<
+            HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalRequest,
+            HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalResponse>
+        operation =
+            new HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawal.Sync(
+                sdkConfiguration, options);
+    return operation.handleResponse(operation.doRequest(request));
   }
 
   /**

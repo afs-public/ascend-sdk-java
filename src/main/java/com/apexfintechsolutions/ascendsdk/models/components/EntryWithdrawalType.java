@@ -56,6 +56,8 @@ public class EntryWithdrawalType {
   public static final EntryWithdrawalType ICT = new EntryWithdrawalType("ICT");
   public static final EntryWithdrawalType JOURNAL = new EntryWithdrawalType("JOURNAL");
   public static final EntryWithdrawalType EXTERNAL_ACH = new EntryWithdrawalType("EXTERNAL_ACH");
+  public static final EntryWithdrawalType HOLDINGS_GROUP =
+      new EntryWithdrawalType("HOLDINGS_GROUP");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -132,6 +134,7 @@ public class EntryWithdrawalType {
     map.put("ICT", ICT);
     map.put("JOURNAL", JOURNAL);
     map.put("EXTERNAL_ACH", EXTERNAL_ACH);
+    map.put("HOLDINGS_GROUP", HOLDINGS_GROUP);
     return map;
   }
 
@@ -148,6 +151,7 @@ public class EntryWithdrawalType {
     map.put("ICT", EntryWithdrawalTypeEnum.ICT);
     map.put("JOURNAL", EntryWithdrawalTypeEnum.JOURNAL);
     map.put("EXTERNAL_ACH", EntryWithdrawalTypeEnum.EXTERNAL_ACH);
+    map.put("HOLDINGS_GROUP", EntryWithdrawalTypeEnum.HOLDINGS_GROUP);
     return map;
   }
 
@@ -191,6 +195,7 @@ public class EntryWithdrawalType {
     ICT("ICT"),
     JOURNAL("JOURNAL"),
     EXTERNAL_ACH("EXTERNAL_ACH"),
+    HOLDINGS_GROUP("HOLDINGS_GROUP"),
     ;
 
     private final String value;

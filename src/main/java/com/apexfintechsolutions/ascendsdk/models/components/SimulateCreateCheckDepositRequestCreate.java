@@ -6,7 +6,10 @@ package com.apexfintechsolutions.ascendsdk.models.components;
 import com.apexfintechsolutions.ascendsdk.utils.Utils;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.Optional;
 
 /**
  * SimulateCreateCheckDepositRequestCreate
@@ -25,17 +28,30 @@ public class SimulateCreateCheckDepositRequestCreate {
   @JsonProperty("amount")
   private DecimalCreate amount;
 
+  /** The type of the simulated check */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("check_type")
+  private Optional<? extends CheckType> checkType;
+
   /** The parent account of the check deposit */
   @JsonProperty("parent")
   private String parent;
 
   @JsonCreator
   public SimulateCreateCheckDepositRequestCreate(
-      @JsonProperty("amount") DecimalCreate amount, @JsonProperty("parent") String parent) {
+      @JsonProperty("amount") DecimalCreate amount,
+      @JsonProperty("check_type") Optional<? extends CheckType> checkType,
+      @JsonProperty("parent") String parent) {
     Utils.checkNotNull(amount, "amount");
+    Utils.checkNotNull(checkType, "checkType");
     Utils.checkNotNull(parent, "parent");
     this.amount = amount;
+    this.checkType = checkType;
     this.parent = parent;
+  }
+
+  public SimulateCreateCheckDepositRequestCreate(DecimalCreate amount, String parent) {
+    this(amount, Optional.empty(), parent);
   }
 
   /**
@@ -49,6 +65,13 @@ public class SimulateCreateCheckDepositRequestCreate {
   @JsonIgnore
   public DecimalCreate amount() {
     return amount;
+  }
+
+  /** The type of the simulated check */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public Optional<CheckType> checkType() {
+    return (Optional<CheckType>) checkType;
   }
 
   /** The parent account of the check deposit */
@@ -75,6 +98,21 @@ public class SimulateCreateCheckDepositRequestCreate {
     return this;
   }
 
+  /** The type of the simulated check */
+  public SimulateCreateCheckDepositRequestCreate withCheckType(CheckType checkType) {
+    Utils.checkNotNull(checkType, "checkType");
+    this.checkType = Optional.ofNullable(checkType);
+    return this;
+  }
+
+  /** The type of the simulated check */
+  public SimulateCreateCheckDepositRequestCreate withCheckType(
+      Optional<? extends CheckType> checkType) {
+    Utils.checkNotNull(checkType, "checkType");
+    this.checkType = checkType;
+    return this;
+  }
+
   /** The parent account of the check deposit */
   public SimulateCreateCheckDepositRequestCreate withParent(String parent) {
     Utils.checkNotNull(parent, "parent");
@@ -92,24 +130,33 @@ public class SimulateCreateCheckDepositRequestCreate {
     }
     SimulateCreateCheckDepositRequestCreate other = (SimulateCreateCheckDepositRequestCreate) o;
     return Utils.enhancedDeepEquals(this.amount, other.amount)
+        && Utils.enhancedDeepEquals(this.checkType, other.checkType)
         && Utils.enhancedDeepEquals(this.parent, other.parent);
   }
 
   @Override
   public int hashCode() {
-    return Utils.enhancedHash(amount, parent);
+    return Utils.enhancedHash(amount, checkType, parent);
   }
 
   @Override
   public String toString() {
     return Utils.toString(
-        SimulateCreateCheckDepositRequestCreate.class, "amount", amount, "parent", parent);
+        SimulateCreateCheckDepositRequestCreate.class,
+        "amount",
+        amount,
+        "checkType",
+        checkType,
+        "parent",
+        parent);
   }
 
   @SuppressWarnings("UnusedReturnValue")
   public static final class Builder {
 
     private DecimalCreate amount;
+
+    private Optional<? extends CheckType> checkType = Optional.empty();
 
     private String parent;
 
@@ -132,6 +179,20 @@ public class SimulateCreateCheckDepositRequestCreate {
       return this;
     }
 
+    /** The type of the simulated check */
+    public Builder checkType(CheckType checkType) {
+      Utils.checkNotNull(checkType, "checkType");
+      this.checkType = Optional.ofNullable(checkType);
+      return this;
+    }
+
+    /** The type of the simulated check */
+    public Builder checkType(Optional<? extends CheckType> checkType) {
+      Utils.checkNotNull(checkType, "checkType");
+      this.checkType = checkType;
+      return this;
+    }
+
     /** The parent account of the check deposit */
     public Builder parent(String parent) {
       Utils.checkNotNull(parent, "parent");
@@ -141,7 +202,7 @@ public class SimulateCreateCheckDepositRequestCreate {
 
     public SimulateCreateCheckDepositRequestCreate build() {
 
-      return new SimulateCreateCheckDepositRequestCreate(amount, parent);
+      return new SimulateCreateCheckDepositRequestCreate(amount, checkType, parent);
     }
   }
 }

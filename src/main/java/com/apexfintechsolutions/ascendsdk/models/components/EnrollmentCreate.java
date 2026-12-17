@@ -70,6 +70,14 @@ public class EnrollmentCreate {
   @JsonProperty("futures_enrollment_metadata")
   private Optional<? extends FuturesEnrollmentMetadataCreate> futuresEnrollmentMetadata;
 
+  /**
+   * Enrollment metadata for the REGISTRATION_HOLDINGS_GROUP enrollment type. Contains tax
+   * withholding information required for international holdings groups.
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("holdings_group_enrollment_metadata")
+  private Optional<? extends HoldingsGroupEnrollmentMetadataCreate> holdingsGroupEnrollmentMetadata;
+
   /** Enrollment metadata for Individual accounts enrollment type */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("individual_enrollment_metadata")
@@ -155,10 +163,13 @@ public class EnrollmentCreate {
   /**
    * The ULID is associated with the approver of a given enrollment. The approver you create will
    * contain the CRD Number issued to the person by FINRA. As an RIA, you should use the ULID
-   * associated with Apex's approver.
+   * associated with Apex's approver. Required unless broker-dealer account review is enabled for
+   * your correspondent. In that case this field must not be sent and fails with INVALID_ARGUMENT;
+   * the approver is recorded on the review decision (DecideReview) instead.
    */
+  @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("principal_approver_id")
-  private String principalApproverId;
+  private Optional<String> principalApproverId;
 
   /** Enrollment metadata for the SOLE_PROPRIETORSHIP enrollment type */
   @JsonInclude(Include.NON_ABSENT)
@@ -206,6 +217,8 @@ public class EnrollmentCreate {
           Optional<? extends FPSLEnrollmentMetaDataCreate> fpslEnrollmentMetadata,
       @JsonProperty("futures_enrollment_metadata")
           Optional<? extends FuturesEnrollmentMetadataCreate> futuresEnrollmentMetadata,
+      @JsonProperty("holdings_group_enrollment_metadata")
+          Optional<? extends HoldingsGroupEnrollmentMetadataCreate> holdingsGroupEnrollmentMetadata,
       @JsonProperty("individual_enrollment_metadata")
           Optional<? extends IndividualEnrollmentMetadataCreate> individualEnrollmentMetadata,
       @JsonProperty("ira_beneficiary_enrollment_metadata")
@@ -243,7 +256,7 @@ public class EnrollmentCreate {
               ordersOptionsTradingEnrollmentMetadata,
       @JsonProperty("partnership_enrollment_metadata")
           Optional<? extends PartnershipEnrollmentMetadataCreate> partnershipEnrollmentMetadata,
-      @JsonProperty("principal_approver_id") String principalApproverId,
+      @JsonProperty("principal_approver_id") Optional<String> principalApproverId,
       @JsonProperty("sole_proprietorship_enrollment_metadata")
           Optional<? extends SoleProprietorshipEnrollmentMetadataCreate>
               soleProprietorshipEnrollmentMetadata,
@@ -265,6 +278,7 @@ public class EnrollmentCreate {
         foreignJointAccountEnrollmentMetadata, "foreignJointAccountEnrollmentMetadata");
     Utils.checkNotNull(fpslEnrollmentMetadata, "fpslEnrollmentMetadata");
     Utils.checkNotNull(futuresEnrollmentMetadata, "futuresEnrollmentMetadata");
+    Utils.checkNotNull(holdingsGroupEnrollmentMetadata, "holdingsGroupEnrollmentMetadata");
     Utils.checkNotNull(individualEnrollmentMetadata, "individualEnrollmentMetadata");
     Utils.checkNotNull(iraBeneficiaryEnrollmentMetadata, "iraBeneficiaryEnrollmentMetadata");
     Utils.checkNotNull(iraRolloverEnrollmentMetadata, "iraRolloverEnrollmentMetadata");
@@ -303,6 +317,7 @@ public class EnrollmentCreate {
     this.foreignJointAccountEnrollmentMetadata = foreignJointAccountEnrollmentMetadata;
     this.fpslEnrollmentMetadata = fpslEnrollmentMetadata;
     this.futuresEnrollmentMetadata = futuresEnrollmentMetadata;
+    this.holdingsGroupEnrollmentMetadata = holdingsGroupEnrollmentMetadata;
     this.individualEnrollmentMetadata = individualEnrollmentMetadata;
     this.iraBeneficiaryEnrollmentMetadata = iraBeneficiaryEnrollmentMetadata;
     this.iraRolloverEnrollmentMetadata = iraRolloverEnrollmentMetadata;
@@ -326,7 +341,7 @@ public class EnrollmentCreate {
     this.virtualAccountNumberEnrollmentMetadata = virtualAccountNumberEnrollmentMetadata;
   }
 
-  public EnrollmentCreate(String principalApproverId, EnrollmentCreateType type) {
+  public EnrollmentCreate(EnrollmentCreateType type) {
     this(
         Optional.empty(),
         Optional.empty(),
@@ -353,7 +368,8 @@ public class EnrollmentCreate {
         Optional.empty(),
         Optional.empty(),
         Optional.empty(),
-        principalApproverId,
+        Optional.empty(),
+        Optional.empty(),
         Optional.empty(),
         Optional.empty(),
         type,
@@ -432,6 +448,16 @@ public class EnrollmentCreate {
   @JsonIgnore
   public Optional<FuturesEnrollmentMetadataCreate> futuresEnrollmentMetadata() {
     return (Optional<FuturesEnrollmentMetadataCreate>) futuresEnrollmentMetadata;
+  }
+
+  /**
+   * Enrollment metadata for the REGISTRATION_HOLDINGS_GROUP enrollment type. Contains tax
+   * withholding information required for international holdings groups.
+   */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public Optional<HoldingsGroupEnrollmentMetadataCreate> holdingsGroupEnrollmentMetadata() {
+    return (Optional<HoldingsGroupEnrollmentMetadataCreate>) holdingsGroupEnrollmentMetadata;
   }
 
   /** Enrollment metadata for Individual accounts enrollment type */
@@ -552,10 +578,12 @@ public class EnrollmentCreate {
   /**
    * The ULID is associated with the approver of a given enrollment. The approver you create will
    * contain the CRD Number issued to the person by FINRA. As an RIA, you should use the ULID
-   * associated with Apex's approver.
+   * associated with Apex's approver. Required unless broker-dealer account review is enabled for
+   * your correspondent. In that case this field must not be sent and fails with INVALID_ARGUMENT;
+   * the approver is recorded on the review decision (DecideReview) instead.
    */
   @JsonIgnore
-  public String principalApproverId() {
+  public Optional<String> principalApproverId() {
     return principalApproverId;
   }
 
@@ -760,6 +788,28 @@ public class EnrollmentCreate {
       Optional<? extends FuturesEnrollmentMetadataCreate> futuresEnrollmentMetadata) {
     Utils.checkNotNull(futuresEnrollmentMetadata, "futuresEnrollmentMetadata");
     this.futuresEnrollmentMetadata = futuresEnrollmentMetadata;
+    return this;
+  }
+
+  /**
+   * Enrollment metadata for the REGISTRATION_HOLDINGS_GROUP enrollment type. Contains tax
+   * withholding information required for international holdings groups.
+   */
+  public EnrollmentCreate withHoldingsGroupEnrollmentMetadata(
+      HoldingsGroupEnrollmentMetadataCreate holdingsGroupEnrollmentMetadata) {
+    Utils.checkNotNull(holdingsGroupEnrollmentMetadata, "holdingsGroupEnrollmentMetadata");
+    this.holdingsGroupEnrollmentMetadata = Optional.ofNullable(holdingsGroupEnrollmentMetadata);
+    return this;
+  }
+
+  /**
+   * Enrollment metadata for the REGISTRATION_HOLDINGS_GROUP enrollment type. Contains tax
+   * withholding information required for international holdings groups.
+   */
+  public EnrollmentCreate withHoldingsGroupEnrollmentMetadata(
+      Optional<? extends HoldingsGroupEnrollmentMetadataCreate> holdingsGroupEnrollmentMetadata) {
+    Utils.checkNotNull(holdingsGroupEnrollmentMetadata, "holdingsGroupEnrollmentMetadata");
+    this.holdingsGroupEnrollmentMetadata = holdingsGroupEnrollmentMetadata;
     return this;
   }
 
@@ -1030,9 +1080,24 @@ public class EnrollmentCreate {
   /**
    * The ULID is associated with the approver of a given enrollment. The approver you create will
    * contain the CRD Number issued to the person by FINRA. As an RIA, you should use the ULID
-   * associated with Apex's approver.
+   * associated with Apex's approver. Required unless broker-dealer account review is enabled for
+   * your correspondent. In that case this field must not be sent and fails with INVALID_ARGUMENT;
+   * the approver is recorded on the review decision (DecideReview) instead.
    */
   public EnrollmentCreate withPrincipalApproverId(String principalApproverId) {
+    Utils.checkNotNull(principalApproverId, "principalApproverId");
+    this.principalApproverId = Optional.ofNullable(principalApproverId);
+    return this;
+  }
+
+  /**
+   * The ULID is associated with the approver of a given enrollment. The approver you create will
+   * contain the CRD Number issued to the person by FINRA. As an RIA, you should use the ULID
+   * associated with Apex's approver. Required unless broker-dealer account review is enabled for
+   * your correspondent. In that case this field must not be sent and fails with INVALID_ARGUMENT;
+   * the approver is recorded on the review decision (DecideReview) instead.
+   */
+  public EnrollmentCreate withPrincipalApproverId(Optional<String> principalApproverId) {
     Utils.checkNotNull(principalApproverId, "principalApproverId");
     this.principalApproverId = principalApproverId;
     return this;
@@ -1128,6 +1193,8 @@ public class EnrollmentCreate {
         && Utils.enhancedDeepEquals(this.fpslEnrollmentMetadata, other.fpslEnrollmentMetadata)
         && Utils.enhancedDeepEquals(this.futuresEnrollmentMetadata, other.futuresEnrollmentMetadata)
         && Utils.enhancedDeepEquals(
+            this.holdingsGroupEnrollmentMetadata, other.holdingsGroupEnrollmentMetadata)
+        && Utils.enhancedDeepEquals(
             this.individualEnrollmentMetadata, other.individualEnrollmentMetadata)
         && Utils.enhancedDeepEquals(
             this.iraBeneficiaryEnrollmentMetadata, other.iraBeneficiaryEnrollmentMetadata)
@@ -1182,6 +1249,7 @@ public class EnrollmentCreate {
         foreignJointAccountEnrollmentMetadata,
         fpslEnrollmentMetadata,
         futuresEnrollmentMetadata,
+        holdingsGroupEnrollmentMetadata,
         individualEnrollmentMetadata,
         iraBeneficiaryEnrollmentMetadata,
         iraRolloverEnrollmentMetadata,
@@ -1228,6 +1296,8 @@ public class EnrollmentCreate {
         fpslEnrollmentMetadata,
         "futuresEnrollmentMetadata",
         futuresEnrollmentMetadata,
+        "holdingsGroupEnrollmentMetadata",
+        holdingsGroupEnrollmentMetadata,
         "individualEnrollmentMetadata",
         individualEnrollmentMetadata,
         "iraBeneficiaryEnrollmentMetadata",
@@ -1302,6 +1372,9 @@ public class EnrollmentCreate {
     private Optional<? extends FuturesEnrollmentMetadataCreate> futuresEnrollmentMetadata =
         Optional.empty();
 
+    private Optional<? extends HoldingsGroupEnrollmentMetadataCreate>
+        holdingsGroupEnrollmentMetadata = Optional.empty();
+
     private Optional<? extends IndividualEnrollmentMetadataCreate> individualEnrollmentMetadata =
         Optional.empty();
 
@@ -1347,7 +1420,7 @@ public class EnrollmentCreate {
     private Optional<? extends PartnershipEnrollmentMetadataCreate> partnershipEnrollmentMetadata =
         Optional.empty();
 
-    private String principalApproverId;
+    private Optional<String> principalApproverId = Optional.empty();
 
     private Optional<? extends SoleProprietorshipEnrollmentMetadataCreate>
         soleProprietorshipEnrollmentMetadata = Optional.empty();
@@ -1529,6 +1602,28 @@ public class EnrollmentCreate {
         Optional<? extends FuturesEnrollmentMetadataCreate> futuresEnrollmentMetadata) {
       Utils.checkNotNull(futuresEnrollmentMetadata, "futuresEnrollmentMetadata");
       this.futuresEnrollmentMetadata = futuresEnrollmentMetadata;
+      return this;
+    }
+
+    /**
+     * Enrollment metadata for the REGISTRATION_HOLDINGS_GROUP enrollment type. Contains tax
+     * withholding information required for international holdings groups.
+     */
+    public Builder holdingsGroupEnrollmentMetadata(
+        HoldingsGroupEnrollmentMetadataCreate holdingsGroupEnrollmentMetadata) {
+      Utils.checkNotNull(holdingsGroupEnrollmentMetadata, "holdingsGroupEnrollmentMetadata");
+      this.holdingsGroupEnrollmentMetadata = Optional.ofNullable(holdingsGroupEnrollmentMetadata);
+      return this;
+    }
+
+    /**
+     * Enrollment metadata for the REGISTRATION_HOLDINGS_GROUP enrollment type. Contains tax
+     * withholding information required for international holdings groups.
+     */
+    public Builder holdingsGroupEnrollmentMetadata(
+        Optional<? extends HoldingsGroupEnrollmentMetadataCreate> holdingsGroupEnrollmentMetadata) {
+      Utils.checkNotNull(holdingsGroupEnrollmentMetadata, "holdingsGroupEnrollmentMetadata");
+      this.holdingsGroupEnrollmentMetadata = holdingsGroupEnrollmentMetadata;
       return this;
     }
 
@@ -1800,9 +1895,24 @@ public class EnrollmentCreate {
     /**
      * The ULID is associated with the approver of a given enrollment. The approver you create will
      * contain the CRD Number issued to the person by FINRA. As an RIA, you should use the ULID
-     * associated with Apex's approver.
+     * associated with Apex's approver. Required unless broker-dealer account review is enabled for
+     * your correspondent. In that case this field must not be sent and fails with INVALID_ARGUMENT;
+     * the approver is recorded on the review decision (DecideReview) instead.
      */
     public Builder principalApproverId(String principalApproverId) {
+      Utils.checkNotNull(principalApproverId, "principalApproverId");
+      this.principalApproverId = Optional.ofNullable(principalApproverId);
+      return this;
+    }
+
+    /**
+     * The ULID is associated with the approver of a given enrollment. The approver you create will
+     * contain the CRD Number issued to the person by FINRA. As an RIA, you should use the ULID
+     * associated with Apex's approver. Required unless broker-dealer account review is enabled for
+     * your correspondent. In that case this field must not be sent and fails with INVALID_ARGUMENT;
+     * the approver is recorded on the review decision (DecideReview) instead.
+     */
+    public Builder principalApproverId(Optional<String> principalApproverId) {
       Utils.checkNotNull(principalApproverId, "principalApproverId");
       this.principalApproverId = principalApproverId;
       return this;
@@ -1883,6 +1993,7 @@ public class EnrollmentCreate {
           foreignJointAccountEnrollmentMetadata,
           fpslEnrollmentMetadata,
           futuresEnrollmentMetadata,
+          holdingsGroupEnrollmentMetadata,
           individualEnrollmentMetadata,
           iraBeneficiaryEnrollmentMetadata,
           iraRolloverEnrollmentMetadata,

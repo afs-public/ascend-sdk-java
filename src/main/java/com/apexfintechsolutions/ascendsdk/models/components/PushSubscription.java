@@ -9,6 +9,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -45,6 +46,11 @@ public class PushSubscription {
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("correspondent_id")
   private Optional<String> correspondentId;
+
+  /** The time at which the subscription was created */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("create_time")
+  private JsonNullable<OffsetDateTime> createTime;
 
   /** The user-defined name for the subscription */
   @JsonInclude(Include.NON_ABSENT)
@@ -93,6 +99,7 @@ public class PushSubscription {
       @JsonProperty("account_group_id") Optional<String> accountGroupId,
       @JsonProperty("client_id") Optional<String> clientId,
       @JsonProperty("correspondent_id") Optional<String> correspondentId,
+      @JsonProperty("create_time") JsonNullable<OffsetDateTime> createTime,
       @JsonProperty("display_name") Optional<String> displayName,
       @JsonProperty("event_types") Optional<? extends List<String>> eventTypes,
       @JsonProperty("http_callback") JsonNullable<? extends HttpCallback> httpCallback,
@@ -103,6 +110,7 @@ public class PushSubscription {
     Utils.checkNotNull(accountGroupId, "accountGroupId");
     Utils.checkNotNull(clientId, "clientId");
     Utils.checkNotNull(correspondentId, "correspondentId");
+    Utils.checkNotNull(createTime, "createTime");
     Utils.checkNotNull(displayName, "displayName");
     Utils.checkNotNull(eventTypes, "eventTypes");
     Utils.checkNotNull(httpCallback, "httpCallback");
@@ -113,6 +121,7 @@ public class PushSubscription {
     this.accountGroupId = accountGroupId;
     this.clientId = clientId;
     this.correspondentId = correspondentId;
+    this.createTime = createTime;
     this.displayName = displayName;
     this.eventTypes = eventTypes;
     this.httpCallback = httpCallback;
@@ -127,6 +136,7 @@ public class PushSubscription {
         Optional.empty(),
         Optional.empty(),
         Optional.empty(),
+        JsonNullable.undefined(),
         Optional.empty(),
         Optional.empty(),
         JsonNullable.undefined(),
@@ -164,6 +174,12 @@ public class PushSubscription {
   @JsonIgnore
   public Optional<String> correspondentId() {
     return correspondentId;
+  }
+
+  /** The time at which the subscription was created */
+  @JsonIgnore
+  public JsonNullable<OffsetDateTime> createTime() {
+    return createTime;
   }
 
   /** The user-defined name for the subscription */
@@ -285,6 +301,20 @@ public class PushSubscription {
   public PushSubscription withCorrespondentId(Optional<String> correspondentId) {
     Utils.checkNotNull(correspondentId, "correspondentId");
     this.correspondentId = correspondentId;
+    return this;
+  }
+
+  /** The time at which the subscription was created */
+  public PushSubscription withCreateTime(OffsetDateTime createTime) {
+    Utils.checkNotNull(createTime, "createTime");
+    this.createTime = JsonNullable.of(createTime);
+    return this;
+  }
+
+  /** The time at which the subscription was created */
+  public PushSubscription withCreateTime(JsonNullable<OffsetDateTime> createTime) {
+    Utils.checkNotNull(createTime, "createTime");
+    this.createTime = createTime;
     return this;
   }
 
@@ -412,6 +442,7 @@ public class PushSubscription {
     return Utils.enhancedDeepEquals(this.accountGroupId, other.accountGroupId)
         && Utils.enhancedDeepEquals(this.clientId, other.clientId)
         && Utils.enhancedDeepEquals(this.correspondentId, other.correspondentId)
+        && Utils.enhancedDeepEquals(this.createTime, other.createTime)
         && Utils.enhancedDeepEquals(this.displayName, other.displayName)
         && Utils.enhancedDeepEquals(this.eventTypes, other.eventTypes)
         && Utils.enhancedDeepEquals(this.httpCallback, other.httpCallback)
@@ -427,6 +458,7 @@ public class PushSubscription {
         accountGroupId,
         clientId,
         correspondentId,
+        createTime,
         displayName,
         eventTypes,
         httpCallback,
@@ -446,6 +478,8 @@ public class PushSubscription {
         clientId,
         "correspondentId",
         correspondentId,
+        "createTime",
+        createTime,
         "displayName",
         displayName,
         "eventTypes",
@@ -470,6 +504,8 @@ public class PushSubscription {
     private Optional<String> clientId = Optional.empty();
 
     private Optional<String> correspondentId = Optional.empty();
+
+    private JsonNullable<OffsetDateTime> createTime = JsonNullable.undefined();
 
     private Optional<String> displayName = Optional.empty();
 
@@ -552,6 +588,20 @@ public class PushSubscription {
     public Builder correspondentId(Optional<String> correspondentId) {
       Utils.checkNotNull(correspondentId, "correspondentId");
       this.correspondentId = correspondentId;
+      return this;
+    }
+
+    /** The time at which the subscription was created */
+    public Builder createTime(OffsetDateTime createTime) {
+      Utils.checkNotNull(createTime, "createTime");
+      this.createTime = JsonNullable.of(createTime);
+      return this;
+    }
+
+    /** The time at which the subscription was created */
+    public Builder createTime(JsonNullable<OffsetDateTime> createTime) {
+      Utils.checkNotNull(createTime, "createTime");
+      this.createTime = createTime;
       return this;
     }
 
@@ -673,6 +723,7 @@ public class PushSubscription {
           accountGroupId,
           clientId,
           correspondentId,
+          createTime,
           displayName,
           eventTypes,
           httpCallback,

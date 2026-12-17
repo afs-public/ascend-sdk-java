@@ -80,6 +80,7 @@ public class OperatingPurpose {
       new OperatingPurpose("TRANSFER_LOCATION");
   public static final OperatingPurpose CONTROL_DEPOSITORY =
       new OperatingPurpose("CONTROL_DEPOSITORY");
+  public static final OperatingPurpose AVERAGE_PRICE = new OperatingPurpose("AVERAGE_PRICE");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -173,6 +174,7 @@ public class OperatingPurpose {
     map.put("SETTLEMENT", SETTLEMENT);
     map.put("TRANSFER_LOCATION", TRANSFER_LOCATION);
     map.put("CONTROL_DEPOSITORY", CONTROL_DEPOSITORY);
+    map.put("AVERAGE_PRICE", AVERAGE_PRICE);
     return map;
   }
 
@@ -205,6 +207,7 @@ public class OperatingPurpose {
     map.put("SETTLEMENT", OperatingPurposeEnum.SETTLEMENT);
     map.put("TRANSFER_LOCATION", OperatingPurposeEnum.TRANSFER_LOCATION);
     map.put("CONTROL_DEPOSITORY", OperatingPurposeEnum.CONTROL_DEPOSITORY);
+    map.put("AVERAGE_PRICE", OperatingPurposeEnum.AVERAGE_PRICE);
     return map;
   }
 
@@ -265,6 +268,7 @@ public class OperatingPurpose {
     SETTLEMENT("SETTLEMENT"),
     TRANSFER_LOCATION("TRANSFER_LOCATION"),
     CONTROL_DEPOSITORY("CONTROL_DEPOSITORY"),
+    AVERAGE_PRICE("AVERAGE_PRICE"),
     ;
 
     private final String value;

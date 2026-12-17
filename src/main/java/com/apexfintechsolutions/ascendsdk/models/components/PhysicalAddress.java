@@ -15,7 +15,8 @@ import java.util.Optional;
 /**
  * PhysicalAddress
  *
- * <p>The issuer’s physical address.
+ * <p>The issuer’s physical address. Only address_lines, locality (city), administrative_area
+ * (state), and postal_code are populated; other PostalAddress fields are not set.
  */
 public class PhysicalAddress {
   /**

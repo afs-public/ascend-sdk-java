@@ -15,7 +15,9 @@ public class ReaderListEventMessagesRequest {
    * Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
    * Guides for more information; If left empty, all events the user has permission to view are
    * returned; Filter options include: `name` `message_id` `event_type` `publish_time`
-   * `partition_key` `client_id` `correspondent_id` `account_group_id` `account_id`
+   * `partition_key` `client_id` `correspondent_id` `account_group_id` `account_id` `firm_id` *If
+   * `publish_time` is not specified, a default will be set for the current day at midnight US
+   * Central Time.
    */
   @SpeakeasyMetadata("queryParam:style=form,explode=true,name=filter")
   private Optional<String> filter;
@@ -48,7 +50,9 @@ public class ReaderListEventMessagesRequest {
    * Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
    * Guides for more information; If left empty, all events the user has permission to view are
    * returned; Filter options include: `name` `message_id` `event_type` `publish_time`
-   * `partition_key` `client_id` `correspondent_id` `account_group_id` `account_id`
+   * `partition_key` `client_id` `correspondent_id` `account_group_id` `account_id` `firm_id` *If
+   * `publish_time` is not specified, a default will be set for the current day at midnight US
+   * Central Time.
    */
   @JsonIgnore
   public Optional<String> filter() {
@@ -76,7 +80,9 @@ public class ReaderListEventMessagesRequest {
    * Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
    * Guides for more information; If left empty, all events the user has permission to view are
    * returned; Filter options include: `name` `message_id` `event_type` `publish_time`
-   * `partition_key` `client_id` `correspondent_id` `account_group_id` `account_id`
+   * `partition_key` `client_id` `correspondent_id` `account_group_id` `account_id` `firm_id` *If
+   * `publish_time` is not specified, a default will be set for the current day at midnight US
+   * Central Time.
    */
   public ReaderListEventMessagesRequest withFilter(String filter) {
     Utils.checkNotNull(filter, "filter");
@@ -89,7 +95,9 @@ public class ReaderListEventMessagesRequest {
    * Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
    * Guides for more information; If left empty, all events the user has permission to view are
    * returned; Filter options include: `name` `message_id` `event_type` `publish_time`
-   * `partition_key` `client_id` `correspondent_id` `account_group_id` `account_id`
+   * `partition_key` `client_id` `correspondent_id` `account_group_id` `account_id` `firm_id` *If
+   * `publish_time` is not specified, a default will be set for the current day at midnight US
+   * Central Time.
    */
   public ReaderListEventMessagesRequest withFilter(Optional<String> filter) {
     Utils.checkNotNull(filter, "filter");
@@ -174,7 +182,9 @@ public class ReaderListEventMessagesRequest {
      * Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
      * Guides for more information; If left empty, all events the user has permission to view are
      * returned; Filter options include: `name` `message_id` `event_type` `publish_time`
-     * `partition_key` `client_id` `correspondent_id` `account_group_id` `account_id`
+     * `partition_key` `client_id` `correspondent_id` `account_group_id` `account_id` `firm_id` *If
+     * `publish_time` is not specified, a default will be set for the current day at midnight US
+     * Central Time.
      */
     public Builder filter(String filter) {
       Utils.checkNotNull(filter, "filter");
@@ -187,7 +197,9 @@ public class ReaderListEventMessagesRequest {
      * Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
      * Guides for more information; If left empty, all events the user has permission to view are
      * returned; Filter options include: `name` `message_id` `event_type` `publish_time`
-     * `partition_key` `client_id` `correspondent_id` `account_group_id` `account_id`
+     * `partition_key` `client_id` `correspondent_id` `account_group_id` `account_id` `firm_id` *If
+     * `publish_time` is not specified, a default will be set for the current day at midnight US
+     * Central Time.
      */
     public Builder filter(Optional<String> filter) {
       Utils.checkNotNull(filter, "filter");

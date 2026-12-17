@@ -15,8 +15,9 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * InvestmentProfile
  *
- * <p>The account's goals and customer's financial profile; Used to assess customer fitness and is
- * required by FINRA
+ * <p>The account's goals and customer's financial profile, used to assess customer fitness and is
+ * required by FINRA. Only populated when this information was provided to Apex; if you are the BD,
+ * you hold this data yourself and it will not appear here.
  */
 public class InvestmentProfile {
   /** Account goals. */

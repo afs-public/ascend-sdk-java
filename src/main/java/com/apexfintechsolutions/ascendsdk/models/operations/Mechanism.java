@@ -26,7 +26,8 @@ public enum Mechanism {
   RTP("RTP"),
   TPJ("TPJ"),
   WIRE("WIRE"),
-  EXTERNAL_ACH("EXTERNAL_ACH");
+  EXTERNAL_ACH("EXTERNAL_ACH"),
+  HOLDINGS_GROUP("HOLDINGS_GROUP");
 
   @JsonValue private final String value;
 

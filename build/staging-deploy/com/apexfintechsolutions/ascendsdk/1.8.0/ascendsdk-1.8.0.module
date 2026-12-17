@@ -1,0 +1,193 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.apexfintechsolutions",
+    "module": "ascendsdk",
+    "version": "1.8.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.fasterxml.jackson.core",
+          "module": "jackson-annotations",
+          "version": {
+            "requires": "2.18.2"
+          }
+        },
+        {
+          "group": "org.openapitools",
+          "module": "jackson-databind-nullable",
+          "version": {
+            "requires": "0.2.6"
+          },
+          "excludes": [
+            {
+              "group": "com.fasterxml.jackson.core",
+              "module": "jackson-databind"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "name": "ascendsdk-1.8.0.jar",
+          "url": "ascendsdk-1.8.0.jar",
+          "size": 17003397,
+          "sha512": "471fb419f4a2d2558ab4655db2b6f4fa4f3ddf0c14a8cdc1a9ce3329fe23d409dbf482844a229352de4ccc387d691ed309b246e6c8e889bcab1812832febec92",
+          "sha256": "432a481ef269522836cc0921629aa2a54961db2c966008fec372c636d343d77c",
+          "sha1": "095b1f489057568e4bcab9a545566929f1c61bd2",
+          "md5": "641eb2c289adccb7c78f346ca5a6808a"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.nimbusds",
+          "module": "nimbus-jose-jwt",
+          "version": {
+            "requires": "9.9.3"
+          }
+        },
+        {
+          "group": "javax.servlet",
+          "module": "javax.servlet-api",
+          "version": {
+            "requires": "3.1.0"
+          }
+        },
+        {
+          "group": "com.fasterxml.jackson.core",
+          "module": "jackson-databind",
+          "version": {
+            "requires": "2.18.2"
+          }
+        },
+        {
+          "group": "com.fasterxml.jackson.datatype",
+          "module": "jackson-datatype-jsr310",
+          "version": {
+            "requires": "2.18.2"
+          }
+        },
+        {
+          "group": "com.fasterxml.jackson.datatype",
+          "module": "jackson-datatype-jdk8",
+          "version": {
+            "requires": "2.18.2"
+          }
+        },
+        {
+          "group": "commons-io",
+          "module": "commons-io",
+          "version": {
+            "requires": "2.18.0"
+          }
+        },
+        {
+          "group": "com.jayway.jsonpath",
+          "module": "json-path",
+          "version": {
+            "requires": "2.9.0"
+          }
+        },
+        {
+          "group": "com.fasterxml.jackson.core",
+          "module": "jackson-annotations",
+          "version": {
+            "requires": "2.18.2"
+          }
+        },
+        {
+          "group": "org.openapitools",
+          "module": "jackson-databind-nullable",
+          "version": {
+            "requires": "0.2.6"
+          },
+          "excludes": [
+            {
+              "group": "com.fasterxml.jackson.core",
+              "module": "jackson-databind"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "name": "ascendsdk-1.8.0.jar",
+          "url": "ascendsdk-1.8.0.jar",
+          "size": 17003397,
+          "sha512": "471fb419f4a2d2558ab4655db2b6f4fa4f3ddf0c14a8cdc1a9ce3329fe23d409dbf482844a229352de4ccc387d691ed309b246e6c8e889bcab1812832febec92",
+          "sha256": "432a481ef269522836cc0921629aa2a54961db2c966008fec372c636d343d77c",
+          "sha1": "095b1f489057568e4bcab9a545566929f1c61bd2",
+          "md5": "641eb2c289adccb7c78f346ca5a6808a"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "ascendsdk-1.8.0-sources.jar",
+          "url": "ascendsdk-1.8.0-sources.jar",
+          "size": 7203980,
+          "sha512": "38c5c726ce312658a1e058d2e1ce9d82dd33a99b9319c3882be76c6df2a0e4cdaea4191248f438519bfd6ac57e6d085a81c1b42d20cbcae82633817d0b216c67",
+          "sha256": "41f8ea40b0959db57f2d0d14e0531763ba183235145a8cc8e16a11407431fd48",
+          "sha1": "06ab587814178413e5f3b1077b9a47fe5eb1ab2e",
+          "md5": "272695c6114ea40ba9efc50ba1347454"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "ascendsdk-1.8.0-javadoc.jar",
+          "url": "ascendsdk-1.8.0-javadoc.jar",
+          "size": 34353295,
+          "sha512": "ba660915fca42a879ca33b75a12dbaf78bdf6af0fc1ecc8085bbf9d144d236064141c7dd803356af188ff1d93f75706bb31bde18bf067df94b7125cfc5ccab0b",
+          "sha256": "c0669fd87249717b5df9ec8b3edd80c222b3bc153c895921cbf467661f7b9ec7",
+          "sha1": "6dabff0a9b3c25cd9ea40951082647f059ca9993",
+          "md5": "90c79952bdb8584c8929eadb459a4f94"
+        }
+      ]
+    }
+  ]
+}

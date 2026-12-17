@@ -10,6 +10,7 @@
 * [getOrder](#getorder) - Get Order
 * [cancelOrder](#cancelorder) - Cancel Order
 * [setExtraReportingData](#setextrareportingdata) - Set Extra Reporting Data
+* [reportRejectedOrder](#reportrejectedorder) - Report Rejected Order
 * [listCorrespondentOrders](#listcorrespondentorders) - List Correspondent Orders
 
 ## createOrder
@@ -356,6 +357,85 @@ public class Application {
 | Error Type             | Status Code            | Content Type           |
 | ---------------------- | ---------------------- | ---------------------- |
 | models/errors/Status   | 400, 401, 403, 404     | application/json       |
+| models/errors/Status   | 500, 503               | application/json       |
+| models/errors/SDKError | 4XX, 5XX               | \*/\*                  |
+
+## reportRejectedOrder
+
+Reports an order that was rejected before an Apex order ID was assigned, so Apex can file a CAT report on the correspondent's behalf.
+
+ Use this when no Apex order ID exists — either because the order never reached Apex (e.g., connectivity failure) or because Apex rejected it synchronously at the API layer. If the order exists in Apex's system (any status), use SetExtraReportingData instead.
+
+### Example Usage
+
+<!-- UsageSnippet language="java" operationID="OrderService_ReportRejectedOrder" method="post" path="/trading/v1/accounts/{account_id}/orders:reportRejected" -->
+```java
+package hello.world;
+
+import com.apexfintechsolutions.ascendsdk.SDK;
+import com.apexfintechsolutions.ascendsdk.models.components.*;
+import com.apexfintechsolutions.ascendsdk.models.errors.Status;
+import com.apexfintechsolutions.ascendsdk.models.operations.OrderServiceReportRejectedOrderResponse;
+import java.lang.Exception;
+import java.time.OffsetDateTime;
+
+public class Application {
+
+    public static void main(String[] args) throws Status, Status, Exception {
+
+        SDK sdk = SDK.builder()
+                .security(Security.builder()
+                    .apiKey("ABCDEFGHIJ0123456789abcdefghij0123456789")
+                    .serviceAccountCreds(ServiceAccountCreds.builder()
+                        .privateKey("-----BEGIN PRIVATE KEY--{OMITTED FOR BREVITY}")
+                        .name("FinFirm")
+                        .organization("correspondents/00000000-0000-0000-0000-000000000000")
+                        .type("serviceAccount")
+                        .build())
+                    .build())
+            .build();
+
+        OrderServiceReportRejectedOrderResponse res = sdk.orders().reportRejectedOrder()
+                .accountId("01HBRQ5BW6ZAY4BNWP4GWRD80X")
+                .reportRejectedOrderRequestCreate(ReportRejectedOrderRequestCreate.builder()
+                    .cancelConfirmedTime(OffsetDateTime.parse("2025-12-13T15:28:17.262732Z"))
+                    .order(OrderCreate.builder()
+                        .assetType(AssetType.EQUITY)
+                        .clientOrderId("a6d5258b-6b23-478a-8145-98e79d60427a")
+                        .identifier("SBUX")
+                        .identifierType(OrderCreateIdentifierType.SYMBOL)
+                        .orderType(OrderType.MARKET)
+                        .side(Side.BUY)
+                        .timeInForce(TimeInForce.DAY)
+                        .build())
+                    .parent("accounts/01HBRQ5BW6ZAY4BNWP4GWRD80X")
+                    .rejectInitiator(RejectInitiator.FIRM)
+                    .build())
+                .call();
+
+        if (res.reportRejectedOrderResponse().isPresent()) {
+            // handle response
+        }
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                       | Type                                                                                            | Required                                                                                        | Description                                                                                     | Example                                                                                         |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `accountId`                                                                                     | *String*                                                                                        | :heavy_check_mark:                                                                              | The account id.                                                                                 | 01HBRQ5BW6ZAY4BNWP4GWRD80X                                                                      |
+| `reportRejectedOrderRequestCreate`                                                              | [ReportRejectedOrderRequestCreate](../../models/components/ReportRejectedOrderRequestCreate.md) | :heavy_check_mark:                                                                              | N/A                                                                                             |                                                                                                 |
+
+### Response
+
+**[OrderServiceReportRejectedOrderResponse](../../models/operations/OrderServiceReportRejectedOrderResponse.md)**
+
+### Errors
+
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| models/errors/Status   | 400, 401, 403, 409     | application/json       |
 | models/errors/Status   | 500, 503               | application/json       |
 | models/errors/SDKError | 4XX, 5XX               | \*/\*                  |
 

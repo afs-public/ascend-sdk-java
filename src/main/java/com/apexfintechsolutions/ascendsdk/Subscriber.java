@@ -379,7 +379,8 @@ public class Subscriber {
    *     Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
    *     Guides for more information; If left empty, all deliveries the user has permission to view
    *     are returned; Filter options include: `name` `delivery_id` `event` `event_publish_time`
-   *     `result` `last_response` `last_send_time` `duration`
+   *     `result` `last_response` `last_send_time` `duration` *If `event_publish_time` is not
+   *     specified, a default will be set for the current day at midnight US Central Time.
    * @param pageSize The number of entries to return in a single page; Default = 100; Maximum = 1000
    * @param pageToken Page token used for pagination; Supplying a page token returns the next page
    *     of results

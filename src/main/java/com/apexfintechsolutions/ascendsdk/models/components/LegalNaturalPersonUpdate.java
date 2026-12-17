@@ -243,6 +243,15 @@ public class LegalNaturalPersonUpdate {
   private Optional<String> politicallyExposedOrganization;
 
   /**
+   * Describes the origins of the person's accumulated assets for KYC purposes; Each entry names one
+   * source category with an optional elaboration; For foreign persons, `natural_person_fdd` also
+   * captures this as free text
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("sources_of_wealth")
+  private Optional<? extends List<FinancialSourceUpdate>> sourcesOfWealth;
+
+  /**
    * Boolean indicator whether the LNP is subject to backup withholding. By default, this is set to
    * `false`.
    */
@@ -251,7 +260,9 @@ public class LegalNaturalPersonUpdate {
   private Optional<Boolean> subjectToBackupWithholding;
 
   /**
-   * The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type
+   * The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type;
+   * Required when `tax_profile.irs_form_type` is `W_9`, otherwise optional; Input only - this field
+   * is omitted from all responses; reads return `tax_id_last_four` instead.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("tax_id")
@@ -307,6 +318,8 @@ public class LegalNaturalPersonUpdate {
           Optional<? extends List<String>> politicallyExposedImmediateFamilyNames,
       @JsonProperty("politically_exposed_organization")
           Optional<String> politicallyExposedOrganization,
+      @JsonProperty("sources_of_wealth")
+          Optional<? extends List<FinancialSourceUpdate>> sourcesOfWealth,
       @JsonProperty("subject_to_backup_withholding") Optional<Boolean> subjectToBackupWithholding,
       @JsonProperty("tax_id") Optional<String> taxId,
       @JsonProperty("tax_id_type") Optional<? extends LegalNaturalPersonUpdateTaxIdType> taxIdType,
@@ -339,6 +352,7 @@ public class LegalNaturalPersonUpdate {
     Utils.checkNotNull(
         politicallyExposedImmediateFamilyNames, "politicallyExposedImmediateFamilyNames");
     Utils.checkNotNull(politicallyExposedOrganization, "politicallyExposedOrganization");
+    Utils.checkNotNull(sourcesOfWealth, "sourcesOfWealth");
     Utils.checkNotNull(subjectToBackupWithholding, "subjectToBackupWithholding");
     Utils.checkNotNull(taxId, "taxId");
     Utils.checkNotNull(taxIdType, "taxIdType");
@@ -370,6 +384,7 @@ public class LegalNaturalPersonUpdate {
     this.personalAddress = personalAddress;
     this.politicallyExposedImmediateFamilyNames = politicallyExposedImmediateFamilyNames;
     this.politicallyExposedOrganization = politicallyExposedOrganization;
+    this.sourcesOfWealth = sourcesOfWealth;
     this.subjectToBackupWithholding = subjectToBackupWithholding;
     this.taxId = taxId;
     this.taxIdType = taxIdType;
@@ -378,6 +393,7 @@ public class LegalNaturalPersonUpdate {
 
   public LegalNaturalPersonUpdate() {
     this(
+        Optional.empty(),
         Optional.empty(),
         Optional.empty(),
         Optional.empty(),
@@ -676,6 +692,17 @@ public class LegalNaturalPersonUpdate {
   }
 
   /**
+   * Describes the origins of the person's accumulated assets for KYC purposes; Each entry names one
+   * source category with an optional elaboration; For foreign persons, `natural_person_fdd` also
+   * captures this as free text
+   */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public Optional<List<FinancialSourceUpdate>> sourcesOfWealth() {
+    return (Optional<List<FinancialSourceUpdate>>) sourcesOfWealth;
+  }
+
+  /**
    * Boolean indicator whether the LNP is subject to backup withholding. By default, this is set to
    * `false`.
    */
@@ -685,7 +712,9 @@ public class LegalNaturalPersonUpdate {
   }
 
   /**
-   * The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type
+   * The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type;
+   * Required when `tax_profile.irs_form_type` is `W_9`, otherwise optional; Input only - this field
+   * is omitted from all responses; reads return `tax_id_last_four` instead.
    */
   @JsonIgnore
   public Optional<String> taxId() {
@@ -1295,6 +1324,29 @@ public class LegalNaturalPersonUpdate {
   }
 
   /**
+   * Describes the origins of the person's accumulated assets for KYC purposes; Each entry names one
+   * source category with an optional elaboration; For foreign persons, `natural_person_fdd` also
+   * captures this as free text
+   */
+  public LegalNaturalPersonUpdate withSourcesOfWealth(List<FinancialSourceUpdate> sourcesOfWealth) {
+    Utils.checkNotNull(sourcesOfWealth, "sourcesOfWealth");
+    this.sourcesOfWealth = Optional.ofNullable(sourcesOfWealth);
+    return this;
+  }
+
+  /**
+   * Describes the origins of the person's accumulated assets for KYC purposes; Each entry names one
+   * source category with an optional elaboration; For foreign persons, `natural_person_fdd` also
+   * captures this as free text
+   */
+  public LegalNaturalPersonUpdate withSourcesOfWealth(
+      Optional<? extends List<FinancialSourceUpdate>> sourcesOfWealth) {
+    Utils.checkNotNull(sourcesOfWealth, "sourcesOfWealth");
+    this.sourcesOfWealth = sourcesOfWealth;
+    return this;
+  }
+
+  /**
    * Boolean indicator whether the LNP is subject to backup withholding. By default, this is set to
    * `false`.
    */
@@ -1317,7 +1369,9 @@ public class LegalNaturalPersonUpdate {
   }
 
   /**
-   * The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type
+   * The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type;
+   * Required when `tax_profile.irs_form_type` is `W_9`, otherwise optional; Input only - this field
+   * is omitted from all responses; reads return `tax_id_last_four` instead.
    */
   public LegalNaturalPersonUpdate withTaxId(String taxId) {
     Utils.checkNotNull(taxId, "taxId");
@@ -1326,7 +1380,9 @@ public class LegalNaturalPersonUpdate {
   }
 
   /**
-   * The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type
+   * The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type;
+   * Required when `tax_profile.irs_form_type` is `W_9`, otherwise optional; Input only - this field
+   * is omitted from all responses; reads return `tax_id_last_four` instead.
    */
   public LegalNaturalPersonUpdate withTaxId(Optional<String> taxId) {
     Utils.checkNotNull(taxId, "taxId");
@@ -1410,6 +1466,7 @@ public class LegalNaturalPersonUpdate {
             other.politicallyExposedImmediateFamilyNames)
         && Utils.enhancedDeepEquals(
             this.politicallyExposedOrganization, other.politicallyExposedOrganization)
+        && Utils.enhancedDeepEquals(this.sourcesOfWealth, other.sourcesOfWealth)
         && Utils.enhancedDeepEquals(
             this.subjectToBackupWithholding, other.subjectToBackupWithholding)
         && Utils.enhancedDeepEquals(this.taxId, other.taxId)
@@ -1447,6 +1504,7 @@ public class LegalNaturalPersonUpdate {
         personalAddress,
         politicallyExposedImmediateFamilyNames,
         politicallyExposedOrganization,
+        sourcesOfWealth,
         subjectToBackupWithholding,
         taxId,
         taxIdType,
@@ -1511,6 +1569,8 @@ public class LegalNaturalPersonUpdate {
         politicallyExposedImmediateFamilyNames,
         "politicallyExposedOrganization",
         politicallyExposedOrganization,
+        "sourcesOfWealth",
+        sourcesOfWealth,
         "subjectToBackupWithholding",
         subjectToBackupWithholding,
         "taxId",
@@ -1581,6 +1641,8 @@ public class LegalNaturalPersonUpdate {
         Optional.empty();
 
     private Optional<String> politicallyExposedOrganization = Optional.empty();
+
+    private Optional<? extends List<FinancialSourceUpdate>> sourcesOfWealth = Optional.empty();
 
     private Optional<Boolean> subjectToBackupWithholding = Optional.empty();
 
@@ -2167,6 +2229,29 @@ public class LegalNaturalPersonUpdate {
     }
 
     /**
+     * Describes the origins of the person's accumulated assets for KYC purposes; Each entry names
+     * one source category with an optional elaboration; For foreign persons, `natural_person_fdd`
+     * also captures this as free text
+     */
+    public Builder sourcesOfWealth(List<FinancialSourceUpdate> sourcesOfWealth) {
+      Utils.checkNotNull(sourcesOfWealth, "sourcesOfWealth");
+      this.sourcesOfWealth = Optional.ofNullable(sourcesOfWealth);
+      return this;
+    }
+
+    /**
+     * Describes the origins of the person's accumulated assets for KYC purposes; Each entry names
+     * one source category with an optional elaboration; For foreign persons, `natural_person_fdd`
+     * also captures this as free text
+     */
+    public Builder sourcesOfWealth(
+        Optional<? extends List<FinancialSourceUpdate>> sourcesOfWealth) {
+      Utils.checkNotNull(sourcesOfWealth, "sourcesOfWealth");
+      this.sourcesOfWealth = sourcesOfWealth;
+      return this;
+    }
+
+    /**
      * Boolean indicator whether the LNP is subject to backup withholding. By default, this is set
      * to `false`.
      */
@@ -2187,7 +2272,9 @@ public class LegalNaturalPersonUpdate {
     }
 
     /**
-     * The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type
+     * The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type;
+     * Required when `tax_profile.irs_form_type` is `W_9`, otherwise optional; Input only - this
+     * field is omitted from all responses; reads return `tax_id_last_four` instead.
      */
     public Builder taxId(String taxId) {
       Utils.checkNotNull(taxId, "taxId");
@@ -2196,7 +2283,9 @@ public class LegalNaturalPersonUpdate {
     }
 
     /**
-     * The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type
+     * The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type;
+     * Required when `tax_profile.irs_form_type` is `W_9`, otherwise optional; Input only - this
+     * field is omitted from all responses; reads return `tax_id_last_four` instead.
      */
     public Builder taxId(Optional<String> taxId) {
       Utils.checkNotNull(taxId, "taxId");
@@ -2268,6 +2357,7 @@ public class LegalNaturalPersonUpdate {
           personalAddress,
           politicallyExposedImmediateFamilyNames,
           politicallyExposedOrganization,
+          sourcesOfWealth,
           subjectToBackupWithholding,
           taxId,
           taxIdType,

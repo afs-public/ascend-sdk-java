@@ -56,6 +56,8 @@ public class ActivityDepositType {
   public static final ActivityDepositType ICT = new ActivityDepositType("ICT");
   public static final ActivityDepositType JOURNAL = new ActivityDepositType("JOURNAL");
   public static final ActivityDepositType EXTERNAL_ACH = new ActivityDepositType("EXTERNAL_ACH");
+  public static final ActivityDepositType HOLDINGS_GROUP =
+      new ActivityDepositType("HOLDINGS_GROUP");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -132,6 +134,7 @@ public class ActivityDepositType {
     map.put("ICT", ICT);
     map.put("JOURNAL", JOURNAL);
     map.put("EXTERNAL_ACH", EXTERNAL_ACH);
+    map.put("HOLDINGS_GROUP", HOLDINGS_GROUP);
     return map;
   }
 
@@ -148,6 +151,7 @@ public class ActivityDepositType {
     map.put("ICT", ActivityDepositTypeEnum.ICT);
     map.put("JOURNAL", ActivityDepositTypeEnum.JOURNAL);
     map.put("EXTERNAL_ACH", ActivityDepositTypeEnum.EXTERNAL_ACH);
+    map.put("HOLDINGS_GROUP", ActivityDepositTypeEnum.HOLDINGS_GROUP);
     return map;
   }
 
@@ -191,6 +195,7 @@ public class ActivityDepositType {
     ICT("ICT"),
     JOURNAL("JOURNAL"),
     EXTERNAL_ACH("EXTERNAL_ACH"),
+    HOLDINGS_GROUP("HOLDINGS_GROUP"),
     ;
 
     private final String value;

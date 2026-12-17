@@ -62,6 +62,10 @@ public class EntryTransferType {
   public static final EntryTransferType TOKENIZATION_TRANSFER =
       new EntryTransferType("TOKENIZATION_TRANSFER");
   public static final EntryTransferType ESCHEATMENT = new EntryTransferType("ESCHEATMENT");
+  public static final EntryTransferType RETIREMENT_JOURNAL =
+      new EntryTransferType("RETIREMENT_JOURNAL");
+  public static final EntryTransferType POSITION_TRANSFER =
+      new EntryTransferType("POSITION_TRANSFER");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -140,6 +144,8 @@ public class EntryTransferType {
     map.put("STOCK_REWARD", STOCK_REWARD);
     map.put("TOKENIZATION_TRANSFER", TOKENIZATION_TRANSFER);
     map.put("ESCHEATMENT", ESCHEATMENT);
+    map.put("RETIREMENT_JOURNAL", RETIREMENT_JOURNAL);
+    map.put("POSITION_TRANSFER", POSITION_TRANSFER);
     return map;
   }
 
@@ -156,6 +162,8 @@ public class EntryTransferType {
     map.put("STOCK_REWARD", EntryTransferTypeEnum.STOCK_REWARD);
     map.put("TOKENIZATION_TRANSFER", EntryTransferTypeEnum.TOKENIZATION_TRANSFER);
     map.put("ESCHEATMENT", EntryTransferTypeEnum.ESCHEATMENT);
+    map.put("RETIREMENT_JOURNAL", EntryTransferTypeEnum.RETIREMENT_JOURNAL);
+    map.put("POSITION_TRANSFER", EntryTransferTypeEnum.POSITION_TRANSFER);
     return map;
   }
 
@@ -201,6 +209,8 @@ public class EntryTransferType {
     STOCK_REWARD("STOCK_REWARD"),
     TOKENIZATION_TRANSFER("TOKENIZATION_TRANSFER"),
     ESCHEATMENT("ESCHEATMENT"),
+    RETIREMENT_JOURNAL("RETIREMENT_JOURNAL"),
+    POSITION_TRANSFER("POSITION_TRANSFER"),
     ;
 
     private final String value;

@@ -19,7 +19,8 @@ public class SubscriberListPushSubscriptionDeliveriesRequest {
    * Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
    * Guides for more information; If left empty, all deliveries the user has permission to view are
    * returned; Filter options include: `name` `delivery_id` `event` `event_publish_time` `result`
-   * `last_response` `last_send_time` `duration`
+   * `last_response` `last_send_time` `duration` *If `event_publish_time` is not specified, a
+   * default will be set for the current day at midnight US Central Time.
    */
   @SpeakeasyMetadata("queryParam:style=form,explode=true,name=filter")
   private Optional<String> filter;
@@ -63,7 +64,8 @@ public class SubscriberListPushSubscriptionDeliveriesRequest {
    * Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
    * Guides for more information; If left empty, all deliveries the user has permission to view are
    * returned; Filter options include: `name` `delivery_id` `event` `event_publish_time` `result`
-   * `last_response` `last_send_time` `duration`
+   * `last_response` `last_send_time` `duration` *If `event_publish_time` is not specified, a
+   * default will be set for the current day at midnight US Central Time.
    */
   @JsonIgnore
   public Optional<String> filter() {
@@ -98,7 +100,8 @@ public class SubscriberListPushSubscriptionDeliveriesRequest {
    * Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
    * Guides for more information; If left empty, all deliveries the user has permission to view are
    * returned; Filter options include: `name` `delivery_id` `event` `event_publish_time` `result`
-   * `last_response` `last_send_time` `duration`
+   * `last_response` `last_send_time` `duration` *If `event_publish_time` is not specified, a
+   * default will be set for the current day at midnight US Central Time.
    */
   public SubscriberListPushSubscriptionDeliveriesRequest withFilter(String filter) {
     Utils.checkNotNull(filter, "filter");
@@ -111,7 +114,8 @@ public class SubscriberListPushSubscriptionDeliveriesRequest {
    * Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
    * Guides for more information; If left empty, all deliveries the user has permission to view are
    * returned; Filter options include: `name` `delivery_id` `event` `event_publish_time` `result`
-   * `last_response` `last_send_time` `duration`
+   * `last_response` `last_send_time` `duration` *If `event_publish_time` is not specified, a
+   * default will be set for the current day at midnight US Central Time.
    */
   public SubscriberListPushSubscriptionDeliveriesRequest withFilter(Optional<String> filter) {
     Utils.checkNotNull(filter, "filter");
@@ -209,7 +213,8 @@ public class SubscriberListPushSubscriptionDeliveriesRequest {
      * Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
      * Guides for more information; If left empty, all deliveries the user has permission to view
      * are returned; Filter options include: `name` `delivery_id` `event` `event_publish_time`
-     * `result` `last_response` `last_send_time` `duration`
+     * `result` `last_response` `last_send_time` `duration` *If `event_publish_time` is not
+     * specified, a default will be set for the current day at midnight US Central Time.
      */
     public Builder filter(String filter) {
       Utils.checkNotNull(filter, "filter");
@@ -222,7 +227,8 @@ public class SubscriberListPushSubscriptionDeliveriesRequest {
      * Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
      * Guides for more information; If left empty, all deliveries the user has permission to view
      * are returned; Filter options include: `name` `delivery_id` `event` `event_publish_time`
-     * `result` `last_response` `last_send_time` `duration`
+     * `result` `last_response` `last_send_time` `duration` *If `event_publish_time` is not
+     * specified, a default will be set for the current day at midnight US Central Time.
      */
     public Builder filter(Optional<String> filter) {
       Utils.checkNotNull(filter, "filter");

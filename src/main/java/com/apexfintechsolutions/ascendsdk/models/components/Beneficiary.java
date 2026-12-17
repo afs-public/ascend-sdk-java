@@ -58,6 +58,13 @@ public class Beneficiary {
   private Optional<String> familyName;
 
   /**
+   * Foreign identification for a beneficiary; required if birth_date and tax_id are not provided.
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("foreign_identification")
+  private JsonNullable<? extends BeneficiaryForeignIdentification> foreignIdentification;
+
+  /**
    * The given name of a natural person; Conventionally known as 'first name' in most
    * English-speaking countries.Required if the beneficiary is a natural person.
    */
@@ -120,6 +127,8 @@ public class Beneficiary {
       @JsonProperty("entity_name") Optional<String> entityName,
       @JsonProperty("entity_type") Optional<? extends BeneficiaryEntityType> entityType,
       @JsonProperty("family_name") Optional<String> familyName,
+      @JsonProperty("foreign_identification")
+          JsonNullable<? extends BeneficiaryForeignIdentification> foreignIdentification,
       @JsonProperty("given_name") Optional<String> givenName,
       @JsonProperty("mailing_address") JsonNullable<? extends MailingAddress> mailingAddress,
       @JsonProperty("middle_names") Optional<String> middleNames,
@@ -133,6 +142,7 @@ public class Beneficiary {
     Utils.checkNotNull(entityName, "entityName");
     Utils.checkNotNull(entityType, "entityType");
     Utils.checkNotNull(familyName, "familyName");
+    Utils.checkNotNull(foreignIdentification, "foreignIdentification");
     Utils.checkNotNull(givenName, "givenName");
     Utils.checkNotNull(mailingAddress, "mailingAddress");
     Utils.checkNotNull(middleNames, "middleNames");
@@ -146,6 +156,7 @@ public class Beneficiary {
     this.entityName = entityName;
     this.entityType = entityType;
     this.familyName = familyName;
+    this.foreignIdentification = foreignIdentification;
     this.givenName = givenName;
     this.mailingAddress = mailingAddress;
     this.middleNames = middleNames;
@@ -163,6 +174,7 @@ public class Beneficiary {
         Optional.empty(),
         Optional.empty(),
         Optional.empty(),
+        JsonNullable.undefined(),
         Optional.empty(),
         JsonNullable.undefined(),
         Optional.empty(),
@@ -217,6 +229,15 @@ public class Beneficiary {
   @JsonIgnore
   public Optional<String> familyName() {
     return familyName;
+  }
+
+  /**
+   * Foreign identification for a beneficiary; required if birth_date and tax_id are not provided.
+   */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public JsonNullable<BeneficiaryForeignIdentification> foreignIdentification() {
+    return (JsonNullable<BeneficiaryForeignIdentification>) foreignIdentification;
   }
 
   /**
@@ -392,6 +413,26 @@ public class Beneficiary {
   }
 
   /**
+   * Foreign identification for a beneficiary; required if birth_date and tax_id are not provided.
+   */
+  public Beneficiary withForeignIdentification(
+      BeneficiaryForeignIdentification foreignIdentification) {
+    Utils.checkNotNull(foreignIdentification, "foreignIdentification");
+    this.foreignIdentification = JsonNullable.of(foreignIdentification);
+    return this;
+  }
+
+  /**
+   * Foreign identification for a beneficiary; required if birth_date and tax_id are not provided.
+   */
+  public Beneficiary withForeignIdentification(
+      JsonNullable<? extends BeneficiaryForeignIdentification> foreignIdentification) {
+    Utils.checkNotNull(foreignIdentification, "foreignIdentification");
+    this.foreignIdentification = foreignIdentification;
+    return this;
+  }
+
+  /**
    * The given name of a natural person; Conventionally known as 'first name' in most
    * English-speaking countries.Required if the beneficiary is a natural person.
    */
@@ -544,6 +585,7 @@ public class Beneficiary {
         && Utils.enhancedDeepEquals(this.entityName, other.entityName)
         && Utils.enhancedDeepEquals(this.entityType, other.entityType)
         && Utils.enhancedDeepEquals(this.familyName, other.familyName)
+        && Utils.enhancedDeepEquals(this.foreignIdentification, other.foreignIdentification)
         && Utils.enhancedDeepEquals(this.givenName, other.givenName)
         && Utils.enhancedDeepEquals(this.mailingAddress, other.mailingAddress)
         && Utils.enhancedDeepEquals(this.middleNames, other.middleNames)
@@ -562,6 +604,7 @@ public class Beneficiary {
         entityName,
         entityType,
         familyName,
+        foreignIdentification,
         givenName,
         mailingAddress,
         middleNames,
@@ -587,6 +630,8 @@ public class Beneficiary {
         entityType,
         "familyName",
         familyName,
+        "foreignIdentification",
+        foreignIdentification,
         "givenName",
         givenName,
         "mailingAddress",
@@ -617,6 +662,9 @@ public class Beneficiary {
     private Optional<? extends BeneficiaryEntityType> entityType = Optional.empty();
 
     private Optional<String> familyName = Optional.empty();
+
+    private JsonNullable<? extends BeneficiaryForeignIdentification> foreignIdentification =
+        JsonNullable.undefined();
 
     private Optional<String> givenName = Optional.empty();
 
@@ -735,6 +783,25 @@ public class Beneficiary {
     public Builder familyName(Optional<String> familyName) {
       Utils.checkNotNull(familyName, "familyName");
       this.familyName = familyName;
+      return this;
+    }
+
+    /**
+     * Foreign identification for a beneficiary; required if birth_date and tax_id are not provided.
+     */
+    public Builder foreignIdentification(BeneficiaryForeignIdentification foreignIdentification) {
+      Utils.checkNotNull(foreignIdentification, "foreignIdentification");
+      this.foreignIdentification = JsonNullable.of(foreignIdentification);
+      return this;
+    }
+
+    /**
+     * Foreign identification for a beneficiary; required if birth_date and tax_id are not provided.
+     */
+    public Builder foreignIdentification(
+        JsonNullable<? extends BeneficiaryForeignIdentification> foreignIdentification) {
+      Utils.checkNotNull(foreignIdentification, "foreignIdentification");
+      this.foreignIdentification = foreignIdentification;
       return this;
     }
 
@@ -885,6 +952,7 @@ public class Beneficiary {
           entityName,
           entityType,
           familyName,
+          foreignIdentification,
           givenName,
           mailingAddress,
           middleNames,

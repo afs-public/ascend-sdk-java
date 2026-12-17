@@ -41,8 +41,7 @@ import java.util.Optional;
  * SearchClosedLotsRequestCreateIdentifierType
  *
  * <p>The type of the identifier provided in the identifier field. Please include an identifier_type
- * if you are using an identifier. (-- api-linter: core::0140::abbreviations=disabled
- * aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+ * if you are using an identifier.
  */
 @JsonDeserialize(using = SearchClosedLotsRequestCreateIdentifierType._Deserializer.class)
 @JsonSerialize(using = SearchClosedLotsRequestCreateIdentifierType._Serializer.class)

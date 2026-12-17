@@ -94,6 +94,8 @@ public class EnrollmentOperatingPurpose {
       new EnrollmentOperatingPurpose("TRANSFER_LOCATION");
   public static final EnrollmentOperatingPurpose CONTROL_DEPOSITORY =
       new EnrollmentOperatingPurpose("CONTROL_DEPOSITORY");
+  public static final EnrollmentOperatingPurpose AVERAGE_PRICE =
+      new EnrollmentOperatingPurpose("AVERAGE_PRICE");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -188,6 +190,7 @@ public class EnrollmentOperatingPurpose {
     map.put("SETTLEMENT", SETTLEMENT);
     map.put("TRANSFER_LOCATION", TRANSFER_LOCATION);
     map.put("CONTROL_DEPOSITORY", CONTROL_DEPOSITORY);
+    map.put("AVERAGE_PRICE", AVERAGE_PRICE);
     return map;
   }
 
@@ -223,6 +226,7 @@ public class EnrollmentOperatingPurpose {
     map.put("SETTLEMENT", EnrollmentOperatingPurposeEnum.SETTLEMENT);
     map.put("TRANSFER_LOCATION", EnrollmentOperatingPurposeEnum.TRANSFER_LOCATION);
     map.put("CONTROL_DEPOSITORY", EnrollmentOperatingPurposeEnum.CONTROL_DEPOSITORY);
+    map.put("AVERAGE_PRICE", EnrollmentOperatingPurposeEnum.AVERAGE_PRICE);
     return map;
   }
 
@@ -284,6 +288,7 @@ public class EnrollmentOperatingPurpose {
     SETTLEMENT("SETTLEMENT"),
     TRANSFER_LOCATION("TRANSFER_LOCATION"),
     CONTROL_DEPOSITORY("CONTROL_DEPOSITORY"),
+    AVERAGE_PRICE("AVERAGE_PRICE"),
     ;
 
     private final String value;

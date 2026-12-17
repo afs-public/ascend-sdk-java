@@ -20,8 +20,7 @@ public class SearchOpenLotsRequestCreate {
   /**
    * The security identifiers (see identifier_type) to filter open lots for one or more securities.
    * If not specified, open lots meeting all other request criteria are returned regardless of
-   * security. (-- api-linter: core::0140::abbreviations=disabled aip.dev/not-precedent: Aligning
-   * with apex api standard for identifiers)
+   * security.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("identifier")
@@ -29,8 +28,7 @@ public class SearchOpenLotsRequestCreate {
 
   /**
    * The type of the identifier provided in the identifier field. Please include an identifier_type
-   * if you are using an identifier. (-- api-linter: core::0140::abbreviations=disabled
-   * aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+   * if you are using an identifier.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("identifier_type")
@@ -105,8 +103,7 @@ public class SearchOpenLotsRequestCreate {
   /**
    * The security identifiers (see identifier_type) to filter open lots for one or more securities.
    * If not specified, open lots meeting all other request criteria are returned regardless of
-   * security. (-- api-linter: core::0140::abbreviations=disabled aip.dev/not-precedent: Aligning
-   * with apex api standard for identifiers)
+   * security.
    */
   @JsonIgnore
   public Optional<String> identifier() {
@@ -115,8 +112,7 @@ public class SearchOpenLotsRequestCreate {
 
   /**
    * The type of the identifier provided in the identifier field. Please include an identifier_type
-   * if you are using an identifier. (-- api-linter: core::0140::abbreviations=disabled
-   * aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+   * if you are using an identifier.
    */
   @SuppressWarnings("unchecked")
   @JsonIgnore
@@ -170,8 +166,7 @@ public class SearchOpenLotsRequestCreate {
   /**
    * The security identifiers (see identifier_type) to filter open lots for one or more securities.
    * If not specified, open lots meeting all other request criteria are returned regardless of
-   * security. (-- api-linter: core::0140::abbreviations=disabled aip.dev/not-precedent: Aligning
-   * with apex api standard for identifiers)
+   * security.
    */
   public SearchOpenLotsRequestCreate withIdentifier(String identifier) {
     Utils.checkNotNull(identifier, "identifier");
@@ -182,8 +177,7 @@ public class SearchOpenLotsRequestCreate {
   /**
    * The security identifiers (see identifier_type) to filter open lots for one or more securities.
    * If not specified, open lots meeting all other request criteria are returned regardless of
-   * security. (-- api-linter: core::0140::abbreviations=disabled aip.dev/not-precedent: Aligning
-   * with apex api standard for identifiers)
+   * security.
    */
   public SearchOpenLotsRequestCreate withIdentifier(Optional<String> identifier) {
     Utils.checkNotNull(identifier, "identifier");
@@ -193,8 +187,7 @@ public class SearchOpenLotsRequestCreate {
 
   /**
    * The type of the identifier provided in the identifier field. Please include an identifier_type
-   * if you are using an identifier. (-- api-linter: core::0140::abbreviations=disabled
-   * aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+   * if you are using an identifier.
    */
   public SearchOpenLotsRequestCreate withIdentifierType(
       SearchOpenLotsRequestCreateIdentifierType identifierType) {
@@ -205,8 +198,7 @@ public class SearchOpenLotsRequestCreate {
 
   /**
    * The type of the identifier provided in the identifier field. Please include an identifier_type
-   * if you are using an identifier. (-- api-linter: core::0140::abbreviations=disabled
-   * aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+   * if you are using an identifier.
    */
   public SearchOpenLotsRequestCreate withIdentifierType(
       Optional<? extends SearchOpenLotsRequestCreateIdentifierType> identifierType) {
@@ -357,8 +349,7 @@ public class SearchOpenLotsRequestCreate {
     /**
      * The security identifiers (see identifier_type) to filter open lots for one or more
      * securities. If not specified, open lots meeting all other request criteria are returned
-     * regardless of security. (-- api-linter: core::0140::abbreviations=disabled
-     * aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+     * regardless of security.
      */
     public Builder identifier(String identifier) {
       Utils.checkNotNull(identifier, "identifier");
@@ -369,8 +360,7 @@ public class SearchOpenLotsRequestCreate {
     /**
      * The security identifiers (see identifier_type) to filter open lots for one or more
      * securities. If not specified, open lots meeting all other request criteria are returned
-     * regardless of security. (-- api-linter: core::0140::abbreviations=disabled
-     * aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+     * regardless of security.
      */
     public Builder identifier(Optional<String> identifier) {
       Utils.checkNotNull(identifier, "identifier");
@@ -380,9 +370,7 @@ public class SearchOpenLotsRequestCreate {
 
     /**
      * The type of the identifier provided in the identifier field. Please include an
-     * identifier_type if you are using an identifier. (-- api-linter:
-     * core::0140::abbreviations=disabled aip.dev/not-precedent: Aligning with apex api standard for
-     * identifiers)
+     * identifier_type if you are using an identifier.
      */
     public Builder identifierType(SearchOpenLotsRequestCreateIdentifierType identifierType) {
       Utils.checkNotNull(identifierType, "identifierType");
@@ -392,9 +380,7 @@ public class SearchOpenLotsRequestCreate {
 
     /**
      * The type of the identifier provided in the identifier field. Please include an
-     * identifier_type if you are using an identifier. (-- api-linter:
-     * core::0140::abbreviations=disabled aip.dev/not-precedent: Aligning with apex api standard for
-     * identifiers)
+     * identifier_type if you are using an identifier.
      */
     public Builder identifierType(
         Optional<? extends SearchOpenLotsRequestCreateIdentifierType> identifierType) {

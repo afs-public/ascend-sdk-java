@@ -15,7 +15,7 @@ import java.util.Optional;
  * EntryQuantity
  *
  * <p>The quantity of shares bought, sold, or moved. For entries/ activities involving Fixed Income
- * assets, quantity is expressed as par value Required for trades and memos, optional for movements.
+ * assets, quantity is expressed as par valueRequired for trades and memos, optional for movements.
  */
 public class EntryQuantity {
   /**

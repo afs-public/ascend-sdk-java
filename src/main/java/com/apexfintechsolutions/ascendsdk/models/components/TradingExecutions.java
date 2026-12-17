@@ -55,7 +55,7 @@ public class TradingExecutions {
   private Optional<String> executionId;
 
   /**
-   * The net currency amount exchanged in this transaction, in the order currency. Will only be
+   * The markup or markdown gross credit on this execution, in the order currency. Will only be
    * present for orders of Fixed Income assets.
    */
   @JsonInclude(Include.NON_ABSENT)
@@ -159,7 +159,7 @@ public class TradingExecutions {
   }
 
   /**
-   * The net currency amount exchanged in this transaction, in the order currency. Will only be
+   * The markup or markdown gross credit on this execution, in the order currency. Will only be
    * present for orders of Fixed Income assets.
    */
   @SuppressWarnings("unchecked")
@@ -279,7 +279,7 @@ public class TradingExecutions {
   }
 
   /**
-   * The net currency amount exchanged in this transaction, in the order currency. Will only be
+   * The markup or markdown gross credit on this execution, in the order currency. Will only be
    * present for orders of Fixed Income assets.
    */
   public TradingExecutions withGrossCreditAmount(GrossCreditAmount grossCreditAmount) {
@@ -289,7 +289,7 @@ public class TradingExecutions {
   }
 
   /**
-   * The net currency amount exchanged in this transaction, in the order currency. Will only be
+   * The markup or markdown gross credit on this execution, in the order currency. Will only be
    * present for orders of Fixed Income assets.
    */
   public TradingExecutions withGrossCreditAmount(
@@ -500,7 +500,7 @@ public class TradingExecutions {
     }
 
     /**
-     * The net currency amount exchanged in this transaction, in the order currency. Will only be
+     * The markup or markdown gross credit on this execution, in the order currency. Will only be
      * present for orders of Fixed Income assets.
      */
     public Builder grossCreditAmount(GrossCreditAmount grossCreditAmount) {
@@ -510,7 +510,7 @@ public class TradingExecutions {
     }
 
     /**
-     * The net currency amount exchanged in this transaction, in the order currency. Will only be
+     * The markup or markdown gross credit on this execution, in the order currency. Will only be
      * present for orders of Fixed Income assets.
      */
     public Builder grossCreditAmount(JsonNullable<? extends GrossCreditAmount> grossCreditAmount) {

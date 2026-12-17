@@ -21,7 +21,8 @@ public class SubmitBasketRequestCreate {
   /**
    * Time the basket submission request was sent by the client. This is a required field for clients
    * that we report on behalf of, and it will be validated accordingly. Timezone information will
-   * default to UTC if not provided.
+   * default to UTC if not provided. This time is used for CAT reporting and should be provided with
+   * at least millisecond precision.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("client_basket_submit_time")
@@ -49,7 +50,8 @@ public class SubmitBasketRequestCreate {
   /**
    * Time the basket submission request was sent by the client. This is a required field for clients
    * that we report on behalf of, and it will be validated accordingly. Timezone information will
-   * default to UTC if not provided.
+   * default to UTC if not provided. This time is used for CAT reporting and should be provided with
+   * at least millisecond precision.
    */
   @JsonIgnore
   public JsonNullable<OffsetDateTime> clientBasketSubmitTime() {
@@ -69,7 +71,8 @@ public class SubmitBasketRequestCreate {
   /**
    * Time the basket submission request was sent by the client. This is a required field for clients
    * that we report on behalf of, and it will be validated accordingly. Timezone information will
-   * default to UTC if not provided.
+   * default to UTC if not provided. This time is used for CAT reporting and should be provided with
+   * at least millisecond precision.
    */
   public SubmitBasketRequestCreate withClientBasketSubmitTime(
       OffsetDateTime clientBasketSubmitTime) {
@@ -81,7 +84,8 @@ public class SubmitBasketRequestCreate {
   /**
    * Time the basket submission request was sent by the client. This is a required field for clients
    * that we report on behalf of, and it will be validated accordingly. Timezone information will
-   * default to UTC if not provided.
+   * default to UTC if not provided. This time is used for CAT reporting and should be provided with
+   * at least millisecond precision.
    */
   public SubmitBasketRequestCreate withClientBasketSubmitTime(
       JsonNullable<OffsetDateTime> clientBasketSubmitTime) {
@@ -139,7 +143,8 @@ public class SubmitBasketRequestCreate {
     /**
      * Time the basket submission request was sent by the client. This is a required field for
      * clients that we report on behalf of, and it will be validated accordingly. Timezone
-     * information will default to UTC if not provided.
+     * information will default to UTC if not provided. This time is used for CAT reporting and
+     * should be provided with at least millisecond precision.
      */
     public Builder clientBasketSubmitTime(OffsetDateTime clientBasketSubmitTime) {
       Utils.checkNotNull(clientBasketSubmitTime, "clientBasketSubmitTime");
@@ -150,7 +155,8 @@ public class SubmitBasketRequestCreate {
     /**
      * Time the basket submission request was sent by the client. This is a required field for
      * clients that we report on behalf of, and it will be validated accordingly. Timezone
-     * information will default to UTC if not provided.
+     * information will default to UTC if not provided. This time is used for CAT reporting and
+     * should be provided with at least millisecond precision.
      */
     public Builder clientBasketSubmitTime(JsonNullable<OffsetDateTime> clientBasketSubmitTime) {
       Utils.checkNotNull(clientBasketSubmitTime, "clientBasketSubmitTime");

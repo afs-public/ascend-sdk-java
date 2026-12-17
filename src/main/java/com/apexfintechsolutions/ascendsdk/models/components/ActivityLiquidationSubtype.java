@@ -114,6 +114,14 @@ public class ActivityLiquidationSubtype {
       new ActivityLiquidationSubtype("INTERIM_PAYMENT");
   public static final ActivityLiquidationSubtype FINAL_PAYMENT =
       new ActivityLiquidationSubtype("FINAL_PAYMENT");
+  public static final ActivityLiquidationSubtype FULL_PREREFUNDING =
+      new ActivityLiquidationSubtype("FULL_PREREFUNDING");
+  public static final ActivityLiquidationSubtype PARTIAL_PREREFUNDING =
+      new ActivityLiquidationSubtype("PARTIAL_PREREFUNDING");
+  public static final ActivityLiquidationSubtype PARTIAL_DEFEASANCE =
+      new ActivityLiquidationSubtype("PARTIAL_DEFEASANCE");
+  public static final ActivityLiquidationSubtype SELF_TENDER =
+      new ActivityLiquidationSubtype("SELF_TENDER");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -217,6 +225,10 @@ public class ActivityLiquidationSubtype {
     map.put("REDEMPTION_OF_WARRANTS", REDEMPTION_OF_WARRANTS);
     map.put("INTERIM_PAYMENT", INTERIM_PAYMENT);
     map.put("FINAL_PAYMENT", FINAL_PAYMENT);
+    map.put("FULL_PREREFUNDING", FULL_PREREFUNDING);
+    map.put("PARTIAL_PREREFUNDING", PARTIAL_PREREFUNDING);
+    map.put("PARTIAL_DEFEASANCE", PARTIAL_DEFEASANCE);
+    map.put("SELF_TENDER", SELF_TENDER);
     return map;
   }
 
@@ -281,6 +293,10 @@ public class ActivityLiquidationSubtype {
     map.put("REDEMPTION_OF_WARRANTS", ActivityLiquidationSubtypeEnum.REDEMPTION_OF_WARRANTS);
     map.put("INTERIM_PAYMENT", ActivityLiquidationSubtypeEnum.INTERIM_PAYMENT);
     map.put("FINAL_PAYMENT", ActivityLiquidationSubtypeEnum.FINAL_PAYMENT);
+    map.put("FULL_PREREFUNDING", ActivityLiquidationSubtypeEnum.FULL_PREREFUNDING);
+    map.put("PARTIAL_PREREFUNDING", ActivityLiquidationSubtypeEnum.PARTIAL_PREREFUNDING);
+    map.put("PARTIAL_DEFEASANCE", ActivityLiquidationSubtypeEnum.PARTIAL_DEFEASANCE);
+    map.put("SELF_TENDER", ActivityLiquidationSubtypeEnum.SELF_TENDER);
     return map;
   }
 
@@ -351,6 +367,10 @@ public class ActivityLiquidationSubtype {
     REDEMPTION_OF_WARRANTS("REDEMPTION_OF_WARRANTS"),
     INTERIM_PAYMENT("INTERIM_PAYMENT"),
     FINAL_PAYMENT("FINAL_PAYMENT"),
+    FULL_PREREFUNDING("FULL_PREREFUNDING"),
+    PARTIAL_PREREFUNDING("PARTIAL_PREREFUNDING"),
+    PARTIAL_DEFEASANCE("PARTIAL_DEFEASANCE"),
+    SELF_TENDER("SELF_TENDER"),
     ;
 
     private final String value;

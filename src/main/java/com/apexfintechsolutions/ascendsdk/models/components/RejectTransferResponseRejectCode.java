@@ -83,6 +83,11 @@ public class RejectTransferResponseRejectCode {
       new RejectTransferResponseRejectCode("REJECT_CODE_RECLAIM");
   public static final RejectTransferResponseRejectCode REJECT_CODE_MUTUAL_FUND_CLEANUP =
       new RejectTransferResponseRejectCode("REJECT_CODE_MUTUAL_FUND_CLEANUP");
+  public static final RejectTransferResponseRejectCode
+      REJECT_CODE_POSITION_TRANSFER_FUND_DELIVERER =
+          new RejectTransferResponseRejectCode("REJECT_CODE_POSITION_TRANSFER_FUND_DELIVERER");
+  public static final RejectTransferResponseRejectCode REJECT_CODE_POSITION_TRANSFER_FUND_RECEIVER =
+      new RejectTransferResponseRejectCode("REJECT_CODE_POSITION_TRANSFER_FUND_RECEIVER");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -174,6 +179,11 @@ public class RejectTransferResponseRejectCode {
     map.put("REJECT_CODE_FAIL_REVERSAL", REJECT_CODE_FAIL_REVERSAL);
     map.put("REJECT_CODE_RECLAIM", REJECT_CODE_RECLAIM);
     map.put("REJECT_CODE_MUTUAL_FUND_CLEANUP", REJECT_CODE_MUTUAL_FUND_CLEANUP);
+    map.put(
+        "REJECT_CODE_POSITION_TRANSFER_FUND_DELIVERER",
+        REJECT_CODE_POSITION_TRANSFER_FUND_DELIVERER);
+    map.put(
+        "REJECT_CODE_POSITION_TRANSFER_FUND_RECEIVER", REJECT_CODE_POSITION_TRANSFER_FUND_RECEIVER);
     return map;
   }
 
@@ -222,6 +232,12 @@ public class RejectTransferResponseRejectCode {
     map.put(
         "REJECT_CODE_MUTUAL_FUND_CLEANUP",
         RejectTransferResponseRejectCodeEnum.REJECT_CODE_MUTUAL_FUND_CLEANUP);
+    map.put(
+        "REJECT_CODE_POSITION_TRANSFER_FUND_DELIVERER",
+        RejectTransferResponseRejectCodeEnum.REJECT_CODE_POSITION_TRANSFER_FUND_DELIVERER);
+    map.put(
+        "REJECT_CODE_POSITION_TRANSFER_FUND_RECEIVER",
+        RejectTransferResponseRejectCodeEnum.REJECT_CODE_POSITION_TRANSFER_FUND_RECEIVER);
     return map;
   }
 
@@ -277,6 +293,8 @@ public class RejectTransferResponseRejectCode {
     REJECT_CODE_FAIL_REVERSAL("REJECT_CODE_FAIL_REVERSAL"),
     REJECT_CODE_RECLAIM("REJECT_CODE_RECLAIM"),
     REJECT_CODE_MUTUAL_FUND_CLEANUP("REJECT_CODE_MUTUAL_FUND_CLEANUP"),
+    REJECT_CODE_POSITION_TRANSFER_FUND_DELIVERER("REJECT_CODE_POSITION_TRANSFER_FUND_DELIVERER"),
+    REJECT_CODE_POSITION_TRANSFER_FUND_RECEIVER("REJECT_CODE_POSITION_TRANSFER_FUND_RECEIVER"),
     ;
 
     private final String value;
