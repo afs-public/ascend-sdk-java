@@ -144,9 +144,10 @@ public class Order {
   private JsonNullable<OffsetDateTime> createTime;
 
   /**
-   * The sum of order quantity &amp; price, across all fills, reported in the currency specified in
-   * the order. (This will be rounded to 2 decimal places for USD currencies). Will be absent if an
-   * order has no fill information.
+   * The sum of quantity x price across all fills, reported in the currency specified in the order.
+   * For Fixed Income assets each fill contributes face quantity x percentage-of-par price / 100;
+   * fills are summed exactly and the total is rounded once (to 2 decimal places for USD
+   * currencies). Will be absent if an order has no fill information.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("cumulative_notional_value")
@@ -748,9 +749,10 @@ public class Order {
   }
 
   /**
-   * The sum of order quantity &amp; price, across all fills, reported in the currency specified in
-   * the order. (This will be rounded to 2 decimal places for USD currencies). Will be absent if an
-   * order has no fill information.
+   * The sum of quantity x price across all fills, reported in the currency specified in the order.
+   * For Fixed Income assets each fill contributes face quantity x percentage-of-par price / 100;
+   * fills are summed exactly and the total is rounded once (to 2 decimal places for USD
+   * currencies). Will be absent if an order has no fill information.
    */
   @SuppressWarnings("unchecked")
   @JsonIgnore
@@ -1369,9 +1371,10 @@ public class Order {
   }
 
   /**
-   * The sum of order quantity &amp; price, across all fills, reported in the currency specified in
-   * the order. (This will be rounded to 2 decimal places for USD currencies). Will be absent if an
-   * order has no fill information.
+   * The sum of quantity x price across all fills, reported in the currency specified in the order.
+   * For Fixed Income assets each fill contributes face quantity x percentage-of-par price / 100;
+   * fills are summed exactly and the total is rounded once (to 2 decimal places for USD
+   * currencies). Will be absent if an order has no fill information.
    */
   public Order withCumulativeNotionalValue(CumulativeNotionalValue cumulativeNotionalValue) {
     Utils.checkNotNull(cumulativeNotionalValue, "cumulativeNotionalValue");
@@ -1380,9 +1383,10 @@ public class Order {
   }
 
   /**
-   * The sum of order quantity &amp; price, across all fills, reported in the currency specified in
-   * the order. (This will be rounded to 2 decimal places for USD currencies). Will be absent if an
-   * order has no fill information.
+   * The sum of quantity x price across all fills, reported in the currency specified in the order.
+   * For Fixed Income assets each fill contributes face quantity x percentage-of-par price / 100;
+   * fills are summed exactly and the total is rounded once (to 2 decimal places for USD
+   * currencies). Will be absent if an order has no fill information.
    */
   public Order withCumulativeNotionalValue(
       JsonNullable<? extends CumulativeNotionalValue> cumulativeNotionalValue) {
@@ -2643,9 +2647,10 @@ public class Order {
     }
 
     /**
-     * The sum of order quantity &amp; price, across all fills, reported in the currency specified
-     * in the order. (This will be rounded to 2 decimal places for USD currencies). Will be absent
-     * if an order has no fill information.
+     * The sum of quantity x price across all fills, reported in the currency specified in the
+     * order. For Fixed Income assets each fill contributes face quantity x percentage-of-par price
+     * / 100; fills are summed exactly and the total is rounded once (to 2 decimal places for USD
+     * currencies). Will be absent if an order has no fill information.
      */
     public Builder cumulativeNotionalValue(CumulativeNotionalValue cumulativeNotionalValue) {
       Utils.checkNotNull(cumulativeNotionalValue, "cumulativeNotionalValue");
@@ -2654,9 +2659,10 @@ public class Order {
     }
 
     /**
-     * The sum of order quantity &amp; price, across all fills, reported in the currency specified
-     * in the order. (This will be rounded to 2 decimal places for USD currencies). Will be absent
-     * if an order has no fill information.
+     * The sum of quantity x price across all fills, reported in the currency specified in the
+     * order. For Fixed Income assets each fill contributes face quantity x percentage-of-par price
+     * / 100; fills are summed exactly and the total is rounded once (to 2 decimal places for USD
+     * currencies). Will be absent if an order has no fill information.
      */
     public Builder cumulativeNotionalValue(
         JsonNullable<? extends CumulativeNotionalValue> cumulativeNotionalValue) {

@@ -67,6 +67,18 @@ public class NewTradeAllocation {
   @JsonProperty("commission_amount")
   private JsonNullable<? extends RebookTradeAllocationResponseCommissionAmount> commissionAmount;
 
+  /**
+   * The ID of the trade allocation that replaced this one. It is set on the original trade
+   * allocation of a finished rebook when that allocation was booked from a stand-in account: the
+   * allocation is REBOOKED and its position is on the trade allocation named here. It is empty on
+   * every other trade allocation. When a REBOOKED trade allocation booked from a stand-in account
+   * has it empty, either the replacement did not book or its ID was not recorded; contact Apex with
+   * the request_id of the rebook to find out which.
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("correction_trade_allocation_id")
+  private Optional<String> correctionTradeAllocationId;
+
   /** Executing broker of the trade allocation. */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("executing_broker")
@@ -256,6 +268,7 @@ public class NewTradeAllocation {
       @JsonProperty("client_order_id") Optional<String> clientOrderId,
       @JsonProperty("commission_amount")
           JsonNullable<? extends RebookTradeAllocationResponseCommissionAmount> commissionAmount,
+      @JsonProperty("correction_trade_allocation_id") Optional<String> correctionTradeAllocationId,
       @JsonProperty("executing_broker") Optional<String> executingBroker,
       @JsonProperty("execution_time") JsonNullable<OffsetDateTime> executionTime,
       @JsonProperty("fees") Optional<? extends List<BookingFee>> fees,
@@ -302,6 +315,7 @@ public class NewTradeAllocation {
     Utils.checkNotNull(brokerCapacity, "brokerCapacity");
     Utils.checkNotNull(clientOrderId, "clientOrderId");
     Utils.checkNotNull(commissionAmount, "commissionAmount");
+    Utils.checkNotNull(correctionTradeAllocationId, "correctionTradeAllocationId");
     Utils.checkNotNull(executingBroker, "executingBroker");
     Utils.checkNotNull(executionTime, "executionTime");
     Utils.checkNotNull(fees, "fees");
@@ -336,6 +350,7 @@ public class NewTradeAllocation {
     this.brokerCapacity = brokerCapacity;
     this.clientOrderId = clientOrderId;
     this.commissionAmount = commissionAmount;
+    this.correctionTradeAllocationId = correctionTradeAllocationId;
     this.executingBroker = executingBroker;
     this.executionTime = executionTime;
     this.fees = fees;
@@ -374,6 +389,7 @@ public class NewTradeAllocation {
         Optional.empty(),
         Optional.empty(),
         JsonNullable.undefined(),
+        Optional.empty(),
         Optional.empty(),
         JsonNullable.undefined(),
         Optional.empty(),
@@ -459,6 +475,19 @@ public class NewTradeAllocation {
   @JsonIgnore
   public JsonNullable<RebookTradeAllocationResponseCommissionAmount> commissionAmount() {
     return (JsonNullable<RebookTradeAllocationResponseCommissionAmount>) commissionAmount;
+  }
+
+  /**
+   * The ID of the trade allocation that replaced this one. It is set on the original trade
+   * allocation of a finished rebook when that allocation was booked from a stand-in account: the
+   * allocation is REBOOKED and its position is on the trade allocation named here. It is empty on
+   * every other trade allocation. When a REBOOKED trade allocation booked from a stand-in account
+   * has it empty, either the replacement did not book or its ID was not recorded; contact Apex with
+   * the request_id of the rebook to find out which.
+   */
+  @JsonIgnore
+  public Optional<String> correctionTradeAllocationId() {
+    return correctionTradeAllocationId;
   }
 
   /** Executing broker of the trade allocation. */
@@ -804,6 +833,35 @@ public class NewTradeAllocation {
       JsonNullable<? extends RebookTradeAllocationResponseCommissionAmount> commissionAmount) {
     Utils.checkNotNull(commissionAmount, "commissionAmount");
     this.commissionAmount = commissionAmount;
+    return this;
+  }
+
+  /**
+   * The ID of the trade allocation that replaced this one. It is set on the original trade
+   * allocation of a finished rebook when that allocation was booked from a stand-in account: the
+   * allocation is REBOOKED and its position is on the trade allocation named here. It is empty on
+   * every other trade allocation. When a REBOOKED trade allocation booked from a stand-in account
+   * has it empty, either the replacement did not book or its ID was not recorded; contact Apex with
+   * the request_id of the rebook to find out which.
+   */
+  public NewTradeAllocation withCorrectionTradeAllocationId(String correctionTradeAllocationId) {
+    Utils.checkNotNull(correctionTradeAllocationId, "correctionTradeAllocationId");
+    this.correctionTradeAllocationId = Optional.ofNullable(correctionTradeAllocationId);
+    return this;
+  }
+
+  /**
+   * The ID of the trade allocation that replaced this one. It is set on the original trade
+   * allocation of a finished rebook when that allocation was booked from a stand-in account: the
+   * allocation is REBOOKED and its position is on the trade allocation named here. It is empty on
+   * every other trade allocation. When a REBOOKED trade allocation booked from a stand-in account
+   * has it empty, either the replacement did not book or its ID was not recorded; contact Apex with
+   * the request_id of the rebook to find out which.
+   */
+  public NewTradeAllocation withCorrectionTradeAllocationId(
+      Optional<String> correctionTradeAllocationId) {
+    Utils.checkNotNull(correctionTradeAllocationId, "correctionTradeAllocationId");
+    this.correctionTradeAllocationId = correctionTradeAllocationId;
     return this;
   }
 
@@ -1298,6 +1356,8 @@ public class NewTradeAllocation {
         && Utils.enhancedDeepEquals(this.brokerCapacity, other.brokerCapacity)
         && Utils.enhancedDeepEquals(this.clientOrderId, other.clientOrderId)
         && Utils.enhancedDeepEquals(this.commissionAmount, other.commissionAmount)
+        && Utils.enhancedDeepEquals(
+            this.correctionTradeAllocationId, other.correctionTradeAllocationId)
         && Utils.enhancedDeepEquals(this.executingBroker, other.executingBroker)
         && Utils.enhancedDeepEquals(this.executionTime, other.executionTime)
         && Utils.enhancedDeepEquals(this.fees, other.fees)
@@ -1337,6 +1397,7 @@ public class NewTradeAllocation {
         brokerCapacity,
         clientOrderId,
         commissionAmount,
+        correctionTradeAllocationId,
         executingBroker,
         executionTime,
         fees,
@@ -1384,6 +1445,8 @@ public class NewTradeAllocation {
         clientOrderId,
         "commissionAmount",
         commissionAmount,
+        "correctionTradeAllocationId",
+        correctionTradeAllocationId,
         "executingBroker",
         executingBroker,
         "executionTime",
@@ -1459,6 +1522,8 @@ public class NewTradeAllocation {
 
     private JsonNullable<? extends RebookTradeAllocationResponseCommissionAmount> commissionAmount =
         JsonNullable.undefined();
+
+    private Optional<String> correctionTradeAllocationId = Optional.empty();
 
     private Optional<String> executingBroker = Optional.empty();
 
@@ -1653,6 +1718,34 @@ public class NewTradeAllocation {
         JsonNullable<? extends RebookTradeAllocationResponseCommissionAmount> commissionAmount) {
       Utils.checkNotNull(commissionAmount, "commissionAmount");
       this.commissionAmount = commissionAmount;
+      return this;
+    }
+
+    /**
+     * The ID of the trade allocation that replaced this one. It is set on the original trade
+     * allocation of a finished rebook when that allocation was booked from a stand-in account: the
+     * allocation is REBOOKED and its position is on the trade allocation named here. It is empty on
+     * every other trade allocation. When a REBOOKED trade allocation booked from a stand-in account
+     * has it empty, either the replacement did not book or its ID was not recorded; contact Apex
+     * with the request_id of the rebook to find out which.
+     */
+    public Builder correctionTradeAllocationId(String correctionTradeAllocationId) {
+      Utils.checkNotNull(correctionTradeAllocationId, "correctionTradeAllocationId");
+      this.correctionTradeAllocationId = Optional.ofNullable(correctionTradeAllocationId);
+      return this;
+    }
+
+    /**
+     * The ID of the trade allocation that replaced this one. It is set on the original trade
+     * allocation of a finished rebook when that allocation was booked from a stand-in account: the
+     * allocation is REBOOKED and its position is on the trade allocation named here. It is empty on
+     * every other trade allocation. When a REBOOKED trade allocation booked from a stand-in account
+     * has it empty, either the replacement did not book or its ID was not recorded; contact Apex
+     * with the request_id of the rebook to find out which.
+     */
+    public Builder correctionTradeAllocationId(Optional<String> correctionTradeAllocationId) {
+      Utils.checkNotNull(correctionTradeAllocationId, "correctionTradeAllocationId");
+      this.correctionTradeAllocationId = correctionTradeAllocationId;
       return this;
     }
 
@@ -2144,6 +2237,7 @@ public class NewTradeAllocation {
           brokerCapacity,
           clientOrderId,
           commissionAmount,
+          correctionTradeAllocationId,
           executingBroker,
           executionTime,
           fees,

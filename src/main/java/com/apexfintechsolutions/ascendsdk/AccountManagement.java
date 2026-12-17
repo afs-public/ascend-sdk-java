@@ -58,6 +58,9 @@ import com.apexfintechsolutions.ascendsdk.models.operations.AccountsListAvailabl
 import com.apexfintechsolutions.ascendsdk.models.operations.AccountsListNotesRequest;
 import com.apexfintechsolutions.ascendsdk.models.operations.AccountsListNotesRequestBuilder;
 import com.apexfintechsolutions.ascendsdk.models.operations.AccountsListNotesResponse;
+import com.apexfintechsolutions.ascendsdk.models.operations.AccountsListRestrictionsRequest;
+import com.apexfintechsolutions.ascendsdk.models.operations.AccountsListRestrictionsRequestBuilder;
+import com.apexfintechsolutions.ascendsdk.models.operations.AccountsListRestrictionsResponse;
 import com.apexfintechsolutions.ascendsdk.models.operations.AccountsRemovePartyRequest;
 import com.apexfintechsolutions.ascendsdk.models.operations.AccountsRemovePartyRequestBuilder;
 import com.apexfintechsolutions.ascendsdk.models.operations.AccountsRemovePartyResponse;
@@ -92,6 +95,7 @@ import com.apexfintechsolutions.ascendsdk.operations.AccountsGetNote;
 import com.apexfintechsolutions.ascendsdk.operations.AccountsListAccounts;
 import com.apexfintechsolutions.ascendsdk.operations.AccountsListAvailableRestrictions;
 import com.apexfintechsolutions.ascendsdk.operations.AccountsListNotes;
+import com.apexfintechsolutions.ascendsdk.operations.AccountsListRestrictions;
 import com.apexfintechsolutions.ascendsdk.operations.AccountsRemoveParty;
 import com.apexfintechsolutions.ascendsdk.operations.AccountsReplaceParty;
 import com.apexfintechsolutions.ascendsdk.operations.AccountsUpdateAccount;
@@ -934,6 +938,51 @@ public class AccountManagement {
     RequestOperation<
             AccountsListAvailableRestrictionsRequest, AccountsListAvailableRestrictionsResponse>
         operation = new AccountsListAvailableRestrictions.Sync(sdkConfiguration, options);
+    return operation.handleResponse(operation.doRequest(request));
+  }
+
+  /**
+   * List Restrictions
+   *
+   * <p>Gets a list of Restrictions on an Account, including both active and historical
+   * restrictions.
+   *
+   * @return The call builder
+   */
+  public AccountsListRestrictionsRequestBuilder listRestrictions() {
+    return new AccountsListRestrictionsRequestBuilder(sdkConfiguration);
+  }
+
+  /**
+   * List Restrictions
+   *
+   * <p>Gets a list of Restrictions on an Account, including both active and historical
+   * restrictions.
+   *
+   * @param request The request object containing all the parameters for the API call.
+   * @return The response from the API call
+   * @throws Exception if the API call fails
+   */
+  public AccountsListRestrictionsResponse listRestrictions(AccountsListRestrictionsRequest request)
+      throws Exception {
+    return listRestrictions(request, Optional.empty());
+  }
+
+  /**
+   * List Restrictions
+   *
+   * <p>Gets a list of Restrictions on an Account, including both active and historical
+   * restrictions.
+   *
+   * @param request The request object containing all the parameters for the API call.
+   * @param options additional options
+   * @return The response from the API call
+   * @throws Exception if the API call fails
+   */
+  public AccountsListRestrictionsResponse listRestrictions(
+      AccountsListRestrictionsRequest request, Optional<Options> options) throws Exception {
+    RequestOperation<AccountsListRestrictionsRequest, AccountsListRestrictionsResponse> operation =
+        new AccountsListRestrictions.Sync(sdkConfiguration, options);
     return operation.handleResponse(operation.doRequest(request));
   }
 

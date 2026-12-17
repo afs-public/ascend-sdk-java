@@ -32,6 +32,25 @@ public class ActivityTransfer {
   @JsonProperty("client_brokerage")
   private Optional<String> clientBrokerage;
 
+  /** Contribution details for retirement deposits */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("contribution")
+  private JsonNullable<? extends ActivityContribution> contribution;
+
+  /**
+   * Account number that positions are being moved TO. Populated on the sending leg of the journal
+   * so the sender's activity can identify the destination account PII: on a third party transfer
+   * the counterparty belongs to another client -- omit, mask, or use a non-identifying name.
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("destination_account_number")
+  private Optional<String> destinationAccountNumber;
+
+  /** Distribution details for retirement withdrawals */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("distribution")
+  private JsonNullable<? extends ActivityDistribution> distribution;
+
   /**
    * Total value of the securities being transferred. Used for sponsored transfers activity to
    * ensure cost basis is accurately moved with the assets to the new account
@@ -45,6 +64,16 @@ public class ActivityTransfer {
   @JsonProperty("fair_market_value_date")
   private JsonNullable<? extends ActivityTransferFairMarketValueDate> fairMarketValueDate;
 
+  /**
+   * Account number that positions are being moved FROM. Populated on the receiving leg of the
+   * journal so the recipient's activity can identify the source account PII: on a third party
+   * transfer the counterparty belongs to another client -- omit, mask, or use a non-identifying
+   * name.
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("originating_account_number")
+  private Optional<String> originatingAccountNumber;
+
   /** Provides more granular detail on the purpose of transfer */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("transfer_type")
@@ -54,20 +83,32 @@ public class ActivityTransfer {
   public ActivityTransfer(
       @JsonProperty("additional_instructions") Optional<String> additionalInstructions,
       @JsonProperty("client_brokerage") Optional<String> clientBrokerage,
+      @JsonProperty("contribution") JsonNullable<? extends ActivityContribution> contribution,
+      @JsonProperty("destination_account_number") Optional<String> destinationAccountNumber,
+      @JsonProperty("distribution") JsonNullable<? extends ActivityDistribution> distribution,
       @JsonProperty("fair_market_value")
           JsonNullable<? extends ActivityTransferFairMarketValue> fairMarketValue,
       @JsonProperty("fair_market_value_date")
           JsonNullable<? extends ActivityTransferFairMarketValueDate> fairMarketValueDate,
+      @JsonProperty("originating_account_number") Optional<String> originatingAccountNumber,
       @JsonProperty("transfer_type") Optional<? extends ActivityTransferType> transferType) {
     Utils.checkNotNull(additionalInstructions, "additionalInstructions");
     Utils.checkNotNull(clientBrokerage, "clientBrokerage");
+    Utils.checkNotNull(contribution, "contribution");
+    Utils.checkNotNull(destinationAccountNumber, "destinationAccountNumber");
+    Utils.checkNotNull(distribution, "distribution");
     Utils.checkNotNull(fairMarketValue, "fairMarketValue");
     Utils.checkNotNull(fairMarketValueDate, "fairMarketValueDate");
+    Utils.checkNotNull(originatingAccountNumber, "originatingAccountNumber");
     Utils.checkNotNull(transferType, "transferType");
     this.additionalInstructions = additionalInstructions;
     this.clientBrokerage = clientBrokerage;
+    this.contribution = contribution;
+    this.destinationAccountNumber = destinationAccountNumber;
+    this.distribution = distribution;
     this.fairMarketValue = fairMarketValue;
     this.fairMarketValueDate = fairMarketValueDate;
+    this.originatingAccountNumber = originatingAccountNumber;
     this.transferType = transferType;
   }
 
@@ -76,7 +117,11 @@ public class ActivityTransfer {
         Optional.empty(),
         Optional.empty(),
         JsonNullable.undefined(),
+        Optional.empty(),
         JsonNullable.undefined(),
+        JsonNullable.undefined(),
+        JsonNullable.undefined(),
+        Optional.empty(),
         Optional.empty());
   }
 
@@ -95,6 +140,30 @@ public class ActivityTransfer {
     return clientBrokerage;
   }
 
+  /** Contribution details for retirement deposits */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public JsonNullable<ActivityContribution> contribution() {
+    return (JsonNullable<ActivityContribution>) contribution;
+  }
+
+  /**
+   * Account number that positions are being moved TO. Populated on the sending leg of the journal
+   * so the sender's activity can identify the destination account PII: on a third party transfer
+   * the counterparty belongs to another client -- omit, mask, or use a non-identifying name.
+   */
+  @JsonIgnore
+  public Optional<String> destinationAccountNumber() {
+    return destinationAccountNumber;
+  }
+
+  /** Distribution details for retirement withdrawals */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public JsonNullable<ActivityDistribution> distribution() {
+    return (JsonNullable<ActivityDistribution>) distribution;
+  }
+
   /**
    * Total value of the securities being transferred. Used for sponsored transfers activity to
    * ensure cost basis is accurately moved with the assets to the new account
@@ -110,6 +179,17 @@ public class ActivityTransfer {
   @JsonIgnore
   public JsonNullable<ActivityTransferFairMarketValueDate> fairMarketValueDate() {
     return (JsonNullable<ActivityTransferFairMarketValueDate>) fairMarketValueDate;
+  }
+
+  /**
+   * Account number that positions are being moved FROM. Populated on the receiving leg of the
+   * journal so the recipient's activity can identify the source account PII: on a third party
+   * transfer the counterparty belongs to another client -- omit, mask, or use a non-identifying
+   * name.
+   */
+  @JsonIgnore
+  public Optional<String> originatingAccountNumber() {
+    return originatingAccountNumber;
   }
 
   /** Provides more granular detail on the purpose of transfer */
@@ -157,6 +237,58 @@ public class ActivityTransfer {
     return this;
   }
 
+  /** Contribution details for retirement deposits */
+  public ActivityTransfer withContribution(ActivityContribution contribution) {
+    Utils.checkNotNull(contribution, "contribution");
+    this.contribution = JsonNullable.of(contribution);
+    return this;
+  }
+
+  /** Contribution details for retirement deposits */
+  public ActivityTransfer withContribution(
+      JsonNullable<? extends ActivityContribution> contribution) {
+    Utils.checkNotNull(contribution, "contribution");
+    this.contribution = contribution;
+    return this;
+  }
+
+  /**
+   * Account number that positions are being moved TO. Populated on the sending leg of the journal
+   * so the sender's activity can identify the destination account PII: on a third party transfer
+   * the counterparty belongs to another client -- omit, mask, or use a non-identifying name.
+   */
+  public ActivityTransfer withDestinationAccountNumber(String destinationAccountNumber) {
+    Utils.checkNotNull(destinationAccountNumber, "destinationAccountNumber");
+    this.destinationAccountNumber = Optional.ofNullable(destinationAccountNumber);
+    return this;
+  }
+
+  /**
+   * Account number that positions are being moved TO. Populated on the sending leg of the journal
+   * so the sender's activity can identify the destination account PII: on a third party transfer
+   * the counterparty belongs to another client -- omit, mask, or use a non-identifying name.
+   */
+  public ActivityTransfer withDestinationAccountNumber(Optional<String> destinationAccountNumber) {
+    Utils.checkNotNull(destinationAccountNumber, "destinationAccountNumber");
+    this.destinationAccountNumber = destinationAccountNumber;
+    return this;
+  }
+
+  /** Distribution details for retirement withdrawals */
+  public ActivityTransfer withDistribution(ActivityDistribution distribution) {
+    Utils.checkNotNull(distribution, "distribution");
+    this.distribution = JsonNullable.of(distribution);
+    return this;
+  }
+
+  /** Distribution details for retirement withdrawals */
+  public ActivityTransfer withDistribution(
+      JsonNullable<? extends ActivityDistribution> distribution) {
+    Utils.checkNotNull(distribution, "distribution");
+    this.distribution = distribution;
+    return this;
+  }
+
   /**
    * Total value of the securities being transferred. Used for sponsored transfers activity to
    * ensure cost basis is accurately moved with the assets to the new account
@@ -194,6 +326,30 @@ public class ActivityTransfer {
     return this;
   }
 
+  /**
+   * Account number that positions are being moved FROM. Populated on the receiving leg of the
+   * journal so the recipient's activity can identify the source account PII: on a third party
+   * transfer the counterparty belongs to another client -- omit, mask, or use a non-identifying
+   * name.
+   */
+  public ActivityTransfer withOriginatingAccountNumber(String originatingAccountNumber) {
+    Utils.checkNotNull(originatingAccountNumber, "originatingAccountNumber");
+    this.originatingAccountNumber = Optional.ofNullable(originatingAccountNumber);
+    return this;
+  }
+
+  /**
+   * Account number that positions are being moved FROM. Populated on the receiving leg of the
+   * journal so the recipient's activity can identify the source account PII: on a third party
+   * transfer the counterparty belongs to another client -- omit, mask, or use a non-identifying
+   * name.
+   */
+  public ActivityTransfer withOriginatingAccountNumber(Optional<String> originatingAccountNumber) {
+    Utils.checkNotNull(originatingAccountNumber, "originatingAccountNumber");
+    this.originatingAccountNumber = originatingAccountNumber;
+    return this;
+  }
+
   /** Provides more granular detail on the purpose of transfer */
   public ActivityTransfer withTransferType(ActivityTransferType transferType) {
     Utils.checkNotNull(transferType, "transferType");
@@ -219,8 +375,12 @@ public class ActivityTransfer {
     ActivityTransfer other = (ActivityTransfer) o;
     return Utils.enhancedDeepEquals(this.additionalInstructions, other.additionalInstructions)
         && Utils.enhancedDeepEquals(this.clientBrokerage, other.clientBrokerage)
+        && Utils.enhancedDeepEquals(this.contribution, other.contribution)
+        && Utils.enhancedDeepEquals(this.destinationAccountNumber, other.destinationAccountNumber)
+        && Utils.enhancedDeepEquals(this.distribution, other.distribution)
         && Utils.enhancedDeepEquals(this.fairMarketValue, other.fairMarketValue)
         && Utils.enhancedDeepEquals(this.fairMarketValueDate, other.fairMarketValueDate)
+        && Utils.enhancedDeepEquals(this.originatingAccountNumber, other.originatingAccountNumber)
         && Utils.enhancedDeepEquals(this.transferType, other.transferType);
   }
 
@@ -229,8 +389,12 @@ public class ActivityTransfer {
     return Utils.enhancedHash(
         additionalInstructions,
         clientBrokerage,
+        contribution,
+        destinationAccountNumber,
+        distribution,
         fairMarketValue,
         fairMarketValueDate,
+        originatingAccountNumber,
         transferType);
   }
 
@@ -242,10 +406,18 @@ public class ActivityTransfer {
         additionalInstructions,
         "clientBrokerage",
         clientBrokerage,
+        "contribution",
+        contribution,
+        "destinationAccountNumber",
+        destinationAccountNumber,
+        "distribution",
+        distribution,
         "fairMarketValue",
         fairMarketValue,
         "fairMarketValueDate",
         fairMarketValueDate,
+        "originatingAccountNumber",
+        originatingAccountNumber,
         "transferType",
         transferType);
   }
@@ -257,11 +429,19 @@ public class ActivityTransfer {
 
     private Optional<String> clientBrokerage = Optional.empty();
 
+    private JsonNullable<? extends ActivityContribution> contribution = JsonNullable.undefined();
+
+    private Optional<String> destinationAccountNumber = Optional.empty();
+
+    private JsonNullable<? extends ActivityDistribution> distribution = JsonNullable.undefined();
+
     private JsonNullable<? extends ActivityTransferFairMarketValue> fairMarketValue =
         JsonNullable.undefined();
 
     private JsonNullable<? extends ActivityTransferFairMarketValueDate> fairMarketValueDate =
         JsonNullable.undefined();
+
+    private Optional<String> originatingAccountNumber = Optional.empty();
 
     private Optional<? extends ActivityTransferType> transferType = Optional.empty();
 
@@ -303,6 +483,56 @@ public class ActivityTransfer {
       return this;
     }
 
+    /** Contribution details for retirement deposits */
+    public Builder contribution(ActivityContribution contribution) {
+      Utils.checkNotNull(contribution, "contribution");
+      this.contribution = JsonNullable.of(contribution);
+      return this;
+    }
+
+    /** Contribution details for retirement deposits */
+    public Builder contribution(JsonNullable<? extends ActivityContribution> contribution) {
+      Utils.checkNotNull(contribution, "contribution");
+      this.contribution = contribution;
+      return this;
+    }
+
+    /**
+     * Account number that positions are being moved TO. Populated on the sending leg of the journal
+     * so the sender's activity can identify the destination account PII: on a third party transfer
+     * the counterparty belongs to another client -- omit, mask, or use a non-identifying name.
+     */
+    public Builder destinationAccountNumber(String destinationAccountNumber) {
+      Utils.checkNotNull(destinationAccountNumber, "destinationAccountNumber");
+      this.destinationAccountNumber = Optional.ofNullable(destinationAccountNumber);
+      return this;
+    }
+
+    /**
+     * Account number that positions are being moved TO. Populated on the sending leg of the journal
+     * so the sender's activity can identify the destination account PII: on a third party transfer
+     * the counterparty belongs to another client -- omit, mask, or use a non-identifying name.
+     */
+    public Builder destinationAccountNumber(Optional<String> destinationAccountNumber) {
+      Utils.checkNotNull(destinationAccountNumber, "destinationAccountNumber");
+      this.destinationAccountNumber = destinationAccountNumber;
+      return this;
+    }
+
+    /** Distribution details for retirement withdrawals */
+    public Builder distribution(ActivityDistribution distribution) {
+      Utils.checkNotNull(distribution, "distribution");
+      this.distribution = JsonNullable.of(distribution);
+      return this;
+    }
+
+    /** Distribution details for retirement withdrawals */
+    public Builder distribution(JsonNullable<? extends ActivityDistribution> distribution) {
+      Utils.checkNotNull(distribution, "distribution");
+      this.distribution = distribution;
+      return this;
+    }
+
     /**
      * Total value of the securities being transferred. Used for sponsored transfers activity to
      * ensure cost basis is accurately moved with the assets to the new account
@@ -339,6 +569,30 @@ public class ActivityTransfer {
       return this;
     }
 
+    /**
+     * Account number that positions are being moved FROM. Populated on the receiving leg of the
+     * journal so the recipient's activity can identify the source account PII: on a third party
+     * transfer the counterparty belongs to another client -- omit, mask, or use a non-identifying
+     * name.
+     */
+    public Builder originatingAccountNumber(String originatingAccountNumber) {
+      Utils.checkNotNull(originatingAccountNumber, "originatingAccountNumber");
+      this.originatingAccountNumber = Optional.ofNullable(originatingAccountNumber);
+      return this;
+    }
+
+    /**
+     * Account number that positions are being moved FROM. Populated on the receiving leg of the
+     * journal so the recipient's activity can identify the source account PII: on a third party
+     * transfer the counterparty belongs to another client -- omit, mask, or use a non-identifying
+     * name.
+     */
+    public Builder originatingAccountNumber(Optional<String> originatingAccountNumber) {
+      Utils.checkNotNull(originatingAccountNumber, "originatingAccountNumber");
+      this.originatingAccountNumber = originatingAccountNumber;
+      return this;
+    }
+
     /** Provides more granular detail on the purpose of transfer */
     public Builder transferType(ActivityTransferType transferType) {
       Utils.checkNotNull(transferType, "transferType");
@@ -358,8 +612,12 @@ public class ActivityTransfer {
       return new ActivityTransfer(
           additionalInstructions,
           clientBrokerage,
+          contribution,
+          destinationAccountNumber,
+          distribution,
           fairMarketValue,
           fairMarketValueDate,
+          originatingAccountNumber,
           transferType);
     }
   }

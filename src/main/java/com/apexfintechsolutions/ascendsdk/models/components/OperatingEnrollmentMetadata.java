@@ -24,8 +24,11 @@ public class OperatingEnrollmentMetadata {
   private Optional<? extends EnrollmentOperatingPurpose> operatingPurpose;
 
   /**
-   * Indicates whether the depository is foreign (true) or domestic (false). Used for
-   * CONTROL_DEPOSITORY operating purpose to determine FINRA COA code.
+   * Indicates whether the depository or settlement entity is foreign (true) or domestic (false).
+   * Used for CONTROL_DEPOSITORY, SAFEKEEPING_BOOK_ENTITY_DOMESTIC, and SETTLEMENT operating
+   * purposes to determine FINRA COA code. For firm SETTLEMENT accounts, when
+   * firm-coa-derivation-phase1 is enabled, true selects FINRA COA 57 (foreign); false, including an
+   * omitted value, selects FINRA COA 56 (domestic).
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("represents_foreign_entity")
@@ -71,8 +74,11 @@ public class OperatingEnrollmentMetadata {
   }
 
   /**
-   * Indicates whether the depository is foreign (true) or domestic (false). Used for
-   * CONTROL_DEPOSITORY operating purpose to determine FINRA COA code.
+   * Indicates whether the depository or settlement entity is foreign (true) or domestic (false).
+   * Used for CONTROL_DEPOSITORY, SAFEKEEPING_BOOK_ENTITY_DOMESTIC, and SETTLEMENT operating
+   * purposes to determine FINRA COA code. For firm SETTLEMENT accounts, when
+   * firm-coa-derivation-phase1 is enabled, true selects FINRA COA 57 (foreign); false, including an
+   * omitted value, selects FINRA COA 56 (domestic).
    */
   @JsonIgnore
   public Optional<Boolean> representsForeignEntity() {
@@ -113,8 +119,11 @@ public class OperatingEnrollmentMetadata {
   }
 
   /**
-   * Indicates whether the depository is foreign (true) or domestic (false). Used for
-   * CONTROL_DEPOSITORY operating purpose to determine FINRA COA code.
+   * Indicates whether the depository or settlement entity is foreign (true) or domestic (false).
+   * Used for CONTROL_DEPOSITORY, SAFEKEEPING_BOOK_ENTITY_DOMESTIC, and SETTLEMENT operating
+   * purposes to determine FINRA COA code. For firm SETTLEMENT accounts, when
+   * firm-coa-derivation-phase1 is enabled, true selects FINRA COA 57 (foreign); false, including an
+   * omitted value, selects FINRA COA 56 (domestic).
    */
   public OperatingEnrollmentMetadata withRepresentsForeignEntity(boolean representsForeignEntity) {
     Utils.checkNotNull(representsForeignEntity, "representsForeignEntity");
@@ -123,8 +132,11 @@ public class OperatingEnrollmentMetadata {
   }
 
   /**
-   * Indicates whether the depository is foreign (true) or domestic (false). Used for
-   * CONTROL_DEPOSITORY operating purpose to determine FINRA COA code.
+   * Indicates whether the depository or settlement entity is foreign (true) or domestic (false).
+   * Used for CONTROL_DEPOSITORY, SAFEKEEPING_BOOK_ENTITY_DOMESTIC, and SETTLEMENT operating
+   * purposes to determine FINRA COA code. For firm SETTLEMENT accounts, when
+   * firm-coa-derivation-phase1 is enabled, true selects FINRA COA 57 (foreign); false, including an
+   * omitted value, selects FINRA COA 56 (domestic).
    */
   public OperatingEnrollmentMetadata withRepresentsForeignEntity(
       Optional<Boolean> representsForeignEntity) {
@@ -230,8 +242,11 @@ public class OperatingEnrollmentMetadata {
     }
 
     /**
-     * Indicates whether the depository is foreign (true) or domestic (false). Used for
-     * CONTROL_DEPOSITORY operating purpose to determine FINRA COA code.
+     * Indicates whether the depository or settlement entity is foreign (true) or domestic (false).
+     * Used for CONTROL_DEPOSITORY, SAFEKEEPING_BOOK_ENTITY_DOMESTIC, and SETTLEMENT operating
+     * purposes to determine FINRA COA code. For firm SETTLEMENT accounts, when
+     * firm-coa-derivation-phase1 is enabled, true selects FINRA COA 57 (foreign); false, including
+     * an omitted value, selects FINRA COA 56 (domestic).
      */
     public Builder representsForeignEntity(boolean representsForeignEntity) {
       Utils.checkNotNull(representsForeignEntity, "representsForeignEntity");
@@ -240,8 +255,11 @@ public class OperatingEnrollmentMetadata {
     }
 
     /**
-     * Indicates whether the depository is foreign (true) or domestic (false). Used for
-     * CONTROL_DEPOSITORY operating purpose to determine FINRA COA code.
+     * Indicates whether the depository or settlement entity is foreign (true) or domestic (false).
+     * Used for CONTROL_DEPOSITORY, SAFEKEEPING_BOOK_ENTITY_DOMESTIC, and SETTLEMENT operating
+     * purposes to determine FINRA COA code. For firm SETTLEMENT accounts, when
+     * firm-coa-derivation-phase1 is enabled, true selects FINRA COA 57 (foreign); false, including
+     * an omitted value, selects FINRA COA 56 (domestic).
      */
     public Builder representsForeignEntity(Optional<Boolean> representsForeignEntity) {
       Utils.checkNotNull(representsForeignEntity, "representsForeignEntity");

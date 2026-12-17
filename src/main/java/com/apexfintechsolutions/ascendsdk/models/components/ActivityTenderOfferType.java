@@ -52,6 +52,8 @@ public class ActivityTenderOfferType {
       new ActivityTenderOfferType("ODD_LOT_TENDER");
   public static final ActivityTenderOfferType DUTCH_AUCTION =
       new ActivityTenderOfferType("DUTCH_AUCTION");
+  public static final ActivityTenderOfferType SELF_TENDER =
+      new ActivityTenderOfferType("SELF_TENDER");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -123,6 +125,7 @@ public class ActivityTenderOfferType {
     map.put("TENDER_OFFER_TYPE_UNSPECIFIED", TENDER_OFFER_TYPE_UNSPECIFIED);
     map.put("ODD_LOT_TENDER", ODD_LOT_TENDER);
     map.put("DUTCH_AUCTION", DUTCH_AUCTION);
+    map.put("SELF_TENDER", SELF_TENDER);
     return map;
   }
 
@@ -132,6 +135,7 @@ public class ActivityTenderOfferType {
         "TENDER_OFFER_TYPE_UNSPECIFIED", ActivityTenderOfferTypeEnum.TENDER_OFFER_TYPE_UNSPECIFIED);
     map.put("ODD_LOT_TENDER", ActivityTenderOfferTypeEnum.ODD_LOT_TENDER);
     map.put("DUTCH_AUCTION", ActivityTenderOfferTypeEnum.DUTCH_AUCTION);
+    map.put("SELF_TENDER", ActivityTenderOfferTypeEnum.SELF_TENDER);
     return map;
   }
 
@@ -170,6 +174,7 @@ public class ActivityTenderOfferType {
     TENDER_OFFER_TYPE_UNSPECIFIED("TENDER_OFFER_TYPE_UNSPECIFIED"),
     ODD_LOT_TENDER("ODD_LOT_TENDER"),
     DUTCH_AUCTION("DUTCH_AUCTION"),
+    SELF_TENDER("SELF_TENDER"),
     ;
 
     private final String value;

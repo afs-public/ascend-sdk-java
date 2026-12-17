@@ -149,7 +149,7 @@ public class ReaderListEventMessages {
                     try {
                       HttpResponse<InputStream> httpRes = client.send(r);
                       if (Utils.statusCodeMatches(
-                          httpRes.statusCode(), "400", "401", "403", "4XX", "500", "5XX")) {
+                          httpRes.statusCode(), "400", "401", "403", "4XX", "500", "504", "5XX")) {
                         return onError(httpRes, null);
                       }
                       return httpRes;
@@ -204,7 +204,7 @@ public class ReaderListEventMessages {
         }
       }
 
-      if (Utils.statusCodeMatches(response.statusCode(), "500")) {
+      if (Utils.statusCodeMatches(response.statusCode(), "500", "504")) {
         if (Utils.contentTypeMatches(contentType, "application/json")) {
           Status out = Utils.mapper().readValue(response.body(), new TypeReference<>() {});
           throw out;

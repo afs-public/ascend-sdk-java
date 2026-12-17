@@ -107,6 +107,8 @@ public class EnrollmentCreateType {
       new EnrollmentCreateType("EVENT_CONTRACTS_KALSHI");
   public static final EnrollmentCreateType REGISTRATION_CUSTODIAL_IRA_ROTH =
       new EnrollmentCreateType("REGISTRATION_CUSTODIAL_IRA_ROTH");
+  public static final EnrollmentCreateType REGISTRATION_HOLDINGS_GROUP =
+      new EnrollmentCreateType("REGISTRATION_HOLDINGS_GROUP");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -205,6 +207,7 @@ public class EnrollmentCreateType {
     map.put("REGISTRATION_FUTURES", REGISTRATION_FUTURES);
     map.put("EVENT_CONTRACTS_KALSHI", EVENT_CONTRACTS_KALSHI);
     map.put("REGISTRATION_CUSTODIAL_IRA_ROTH", REGISTRATION_CUSTODIAL_IRA_ROTH);
+    map.put("REGISTRATION_HOLDINGS_GROUP", REGISTRATION_HOLDINGS_GROUP);
     return map;
   }
 
@@ -253,6 +256,7 @@ public class EnrollmentCreateType {
     map.put(
         "REGISTRATION_CUSTODIAL_IRA_ROTH",
         EnrollmentCreateTypeEnum.REGISTRATION_CUSTODIAL_IRA_ROTH);
+    map.put("REGISTRATION_HOLDINGS_GROUP", EnrollmentCreateTypeEnum.REGISTRATION_HOLDINGS_GROUP);
     return map;
   }
 
@@ -318,6 +322,7 @@ public class EnrollmentCreateType {
     REGISTRATION_FUTURES("REGISTRATION_FUTURES"),
     EVENT_CONTRACTS_KALSHI("EVENT_CONTRACTS_KALSHI"),
     REGISTRATION_CUSTODIAL_IRA_ROTH("REGISTRATION_CUSTODIAL_IRA_ROTH"),
+    REGISTRATION_HOLDINGS_GROUP("REGISTRATION_HOLDINGS_GROUP"),
     ;
 
     private final String value;

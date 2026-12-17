@@ -13,7 +13,10 @@ public class SnapshotsListSnapshotsRequest {
   /**
    * A CEL string to filter snapshot results; See the [CEL
    * Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
-   * Guides for more information;
+   * Guides for more information; Dates outside the caller's lookback window (30 days before today
+   * through today, UTC) fail with INVALID_ARGUMENT; credentials with access to all correspondents
+   * must also include a process_date condition that names at most 31 distinct dates, or the request
+   * fails with INVALID_ARGUMENT;
    */
   @SpeakeasyMetadata("queryParam:style=form,explode=true,name=filter")
   private Optional<String> filter;
@@ -47,7 +50,10 @@ public class SnapshotsListSnapshotsRequest {
   /**
    * A CEL string to filter snapshot results; See the [CEL
    * Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
-   * Guides for more information;
+   * Guides for more information; Dates outside the caller's lookback window (30 days before today
+   * through today, UTC) fail with INVALID_ARGUMENT; credentials with access to all correspondents
+   * must also include a process_date condition that names at most 31 distinct dates, or the request
+   * fails with INVALID_ARGUMENT;
    */
   @JsonIgnore
   public Optional<String> filter() {
@@ -76,7 +82,10 @@ public class SnapshotsListSnapshotsRequest {
   /**
    * A CEL string to filter snapshot results; See the [CEL
    * Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
-   * Guides for more information;
+   * Guides for more information; Dates outside the caller's lookback window (30 days before today
+   * through today, UTC) fail with INVALID_ARGUMENT; credentials with access to all correspondents
+   * must also include a process_date condition that names at most 31 distinct dates, or the request
+   * fails with INVALID_ARGUMENT;
    */
   public SnapshotsListSnapshotsRequest withFilter(String filter) {
     Utils.checkNotNull(filter, "filter");
@@ -87,7 +96,10 @@ public class SnapshotsListSnapshotsRequest {
   /**
    * A CEL string to filter snapshot results; See the [CEL
    * Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
-   * Guides for more information;
+   * Guides for more information; Dates outside the caller's lookback window (30 days before today
+   * through today, UTC) fail with INVALID_ARGUMENT; credentials with access to all correspondents
+   * must also include a process_date condition that names at most 31 distinct dates, or the request
+   * fails with INVALID_ARGUMENT;
    */
   public SnapshotsListSnapshotsRequest withFilter(Optional<String> filter) {
     Utils.checkNotNull(filter, "filter");
@@ -176,7 +188,10 @@ public class SnapshotsListSnapshotsRequest {
     /**
      * A CEL string to filter snapshot results; See the [CEL
      * Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
-     * Guides for more information;
+     * Guides for more information; Dates outside the caller's lookback window (30 days before today
+     * through today, UTC) fail with INVALID_ARGUMENT; credentials with access to all correspondents
+     * must also include a process_date condition that names at most 31 distinct dates, or the
+     * request fails with INVALID_ARGUMENT;
      */
     public Builder filter(String filter) {
       Utils.checkNotNull(filter, "filter");
@@ -187,7 +202,10 @@ public class SnapshotsListSnapshotsRequest {
     /**
      * A CEL string to filter snapshot results; See the [CEL
      * Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
-     * Guides for more information;
+     * Guides for more information; Dates outside the caller's lookback window (30 days before today
+     * through today, UTC) fail with INVALID_ARGUMENT; credentials with access to all correspondents
+     * must also include a process_date condition that names at most 31 distinct dates, or the
+     * request fails with INVALID_ARGUMENT;
      */
     public Builder filter(Optional<String> filter) {
       Utils.checkNotNull(filter, "filter");

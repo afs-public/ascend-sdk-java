@@ -22,14 +22,20 @@ public class AccountsUpdateLegalNaturalPersonRequest {
    * `personal_address.postal_code` `control_person_company_symbols` `finra_associated_entity`
    * `politically_exposed_organization` `politically_exposed_immediate_family_names`
    * `correspondent_employee` `employment.employer` `employment.occupation` `employment.start_year`
-   * `employment.employment_status` `employment.employer_address.address_lines`
-   * `employment.employer_address.locality` `employment.employer_address.administrative_area`
-   * `employment.employer_address.region_code` `employment.employer_address.postal_code`
-   * `given_name` `middle_names` `family_name` `name_suffix` `tax_id` `tax_id_type`
-   * `birth_date.year` `birth_date.month` `birth_date.day`
+   * `employment.employment_status` `employment.business_industrial_classification`
+   * `employment.employer_address.address_lines` `employment.employer_address.locality`
+   * `employment.employer_address.administrative_area` `employment.employer_address.region_code`
+   * `employment.employer_address.postal_code` `given_name` `middle_names` `family_name`
+   * `name_suffix` `tax_id` `tax_id_type` `birth_date.year` `birth_date.month` `birth_date.day`
    * `identity_verification_result.raw_vendor_data_document_id`
-   * `identity_verification_result.identity_verification_document_ids` `accredited_investor`
-   * `adviser` `institutional_customer` `foreign_identification.ftin`
+   * `identity_verification_result.identity_verification_document_ids`
+   * `identity_verification_result.vendor` `identity_verification_result.execution_date.year`
+   * `identity_verification_result.execution_date.month`
+   * `identity_verification_result.execution_date.day`
+   * `identity_verification_result.external_case_id` `identity_verification_result.name_verified`
+   * `identity_verification_result.address_verified` `identity_verification_result.tax_id_verified`
+   * `identity_verification_result.birth_date_verified` `accredited_investor` `adviser`
+   * `institutional_customer` `foreign_identification.ftin`
    * `foreign_identification.identification_number` `foreign_identification.issuing_region_code`
    * `foreign_identification.type` `foreign_identification.issue_date.year`
    * `foreign_identification.issue_date.month` `foreign_identification.issue_date.day`
@@ -85,14 +91,20 @@ public class AccountsUpdateLegalNaturalPersonRequest {
    * `personal_address.postal_code` `control_person_company_symbols` `finra_associated_entity`
    * `politically_exposed_organization` `politically_exposed_immediate_family_names`
    * `correspondent_employee` `employment.employer` `employment.occupation` `employment.start_year`
-   * `employment.employment_status` `employment.employer_address.address_lines`
-   * `employment.employer_address.locality` `employment.employer_address.administrative_area`
-   * `employment.employer_address.region_code` `employment.employer_address.postal_code`
-   * `given_name` `middle_names` `family_name` `name_suffix` `tax_id` `tax_id_type`
-   * `birth_date.year` `birth_date.month` `birth_date.day`
+   * `employment.employment_status` `employment.business_industrial_classification`
+   * `employment.employer_address.address_lines` `employment.employer_address.locality`
+   * `employment.employer_address.administrative_area` `employment.employer_address.region_code`
+   * `employment.employer_address.postal_code` `given_name` `middle_names` `family_name`
+   * `name_suffix` `tax_id` `tax_id_type` `birth_date.year` `birth_date.month` `birth_date.day`
    * `identity_verification_result.raw_vendor_data_document_id`
-   * `identity_verification_result.identity_verification_document_ids` `accredited_investor`
-   * `adviser` `institutional_customer` `foreign_identification.ftin`
+   * `identity_verification_result.identity_verification_document_ids`
+   * `identity_verification_result.vendor` `identity_verification_result.execution_date.year`
+   * `identity_verification_result.execution_date.month`
+   * `identity_verification_result.execution_date.day`
+   * `identity_verification_result.external_case_id` `identity_verification_result.name_verified`
+   * `identity_verification_result.address_verified` `identity_verification_result.tax_id_verified`
+   * `identity_verification_result.birth_date_verified` `accredited_investor` `adviser`
+   * `institutional_customer` `foreign_identification.ftin`
    * `foreign_identification.identification_number` `foreign_identification.issuing_region_code`
    * `foreign_identification.type` `foreign_identification.issue_date.year`
    * `foreign_identification.issue_date.month` `foreign_identification.issue_date.day`
@@ -140,14 +152,20 @@ public class AccountsUpdateLegalNaturalPersonRequest {
    * `personal_address.postal_code` `control_person_company_symbols` `finra_associated_entity`
    * `politically_exposed_organization` `politically_exposed_immediate_family_names`
    * `correspondent_employee` `employment.employer` `employment.occupation` `employment.start_year`
-   * `employment.employment_status` `employment.employer_address.address_lines`
-   * `employment.employer_address.locality` `employment.employer_address.administrative_area`
-   * `employment.employer_address.region_code` `employment.employer_address.postal_code`
-   * `given_name` `middle_names` `family_name` `name_suffix` `tax_id` `tax_id_type`
-   * `birth_date.year` `birth_date.month` `birth_date.day`
+   * `employment.employment_status` `employment.business_industrial_classification`
+   * `employment.employer_address.address_lines` `employment.employer_address.locality`
+   * `employment.employer_address.administrative_area` `employment.employer_address.region_code`
+   * `employment.employer_address.postal_code` `given_name` `middle_names` `family_name`
+   * `name_suffix` `tax_id` `tax_id_type` `birth_date.year` `birth_date.month` `birth_date.day`
    * `identity_verification_result.raw_vendor_data_document_id`
-   * `identity_verification_result.identity_verification_document_ids` `accredited_investor`
-   * `adviser` `institutional_customer` `foreign_identification.ftin`
+   * `identity_verification_result.identity_verification_document_ids`
+   * `identity_verification_result.vendor` `identity_verification_result.execution_date.year`
+   * `identity_verification_result.execution_date.month`
+   * `identity_verification_result.execution_date.day`
+   * `identity_verification_result.external_case_id` `identity_verification_result.name_verified`
+   * `identity_verification_result.address_verified` `identity_verification_result.tax_id_verified`
+   * `identity_verification_result.birth_date_verified` `accredited_investor` `adviser`
+   * `institutional_customer` `foreign_identification.ftin`
    * `foreign_identification.identification_number` `foreign_identification.issuing_region_code`
    * `foreign_identification.type` `foreign_identification.issue_date.year`
    * `foreign_identification.issue_date.month` `foreign_identification.issue_date.day`
@@ -179,14 +197,20 @@ public class AccountsUpdateLegalNaturalPersonRequest {
    * `personal_address.postal_code` `control_person_company_symbols` `finra_associated_entity`
    * `politically_exposed_organization` `politically_exposed_immediate_family_names`
    * `correspondent_employee` `employment.employer` `employment.occupation` `employment.start_year`
-   * `employment.employment_status` `employment.employer_address.address_lines`
-   * `employment.employer_address.locality` `employment.employer_address.administrative_area`
-   * `employment.employer_address.region_code` `employment.employer_address.postal_code`
-   * `given_name` `middle_names` `family_name` `name_suffix` `tax_id` `tax_id_type`
-   * `birth_date.year` `birth_date.month` `birth_date.day`
+   * `employment.employment_status` `employment.business_industrial_classification`
+   * `employment.employer_address.address_lines` `employment.employer_address.locality`
+   * `employment.employer_address.administrative_area` `employment.employer_address.region_code`
+   * `employment.employer_address.postal_code` `given_name` `middle_names` `family_name`
+   * `name_suffix` `tax_id` `tax_id_type` `birth_date.year` `birth_date.month` `birth_date.day`
    * `identity_verification_result.raw_vendor_data_document_id`
-   * `identity_verification_result.identity_verification_document_ids` `accredited_investor`
-   * `adviser` `institutional_customer` `foreign_identification.ftin`
+   * `identity_verification_result.identity_verification_document_ids`
+   * `identity_verification_result.vendor` `identity_verification_result.execution_date.year`
+   * `identity_verification_result.execution_date.month`
+   * `identity_verification_result.execution_date.day`
+   * `identity_verification_result.external_case_id` `identity_verification_result.name_verified`
+   * `identity_verification_result.address_verified` `identity_verification_result.tax_id_verified`
+   * `identity_verification_result.birth_date_verified` `accredited_investor` `adviser`
+   * `institutional_customer` `foreign_identification.ftin`
    * `foreign_identification.identification_number` `foreign_identification.issuing_region_code`
    * `foreign_identification.type` `foreign_identification.issue_date.year`
    * `foreign_identification.issue_date.month` `foreign_identification.issue_date.day`
@@ -277,13 +301,21 @@ public class AccountsUpdateLegalNaturalPersonRequest {
      * `politically_exposed_organization` `politically_exposed_immediate_family_names`
      * `correspondent_employee` `employment.employer` `employment.occupation`
      * `employment.start_year` `employment.employment_status`
-     * `employment.employer_address.address_lines` `employment.employer_address.locality`
-     * `employment.employer_address.administrative_area` `employment.employer_address.region_code`
-     * `employment.employer_address.postal_code` `given_name` `middle_names` `family_name`
-     * `name_suffix` `tax_id` `tax_id_type` `birth_date.year` `birth_date.month` `birth_date.day`
+     * `employment.business_industrial_classification` `employment.employer_address.address_lines`
+     * `employment.employer_address.locality` `employment.employer_address.administrative_area`
+     * `employment.employer_address.region_code` `employment.employer_address.postal_code`
+     * `given_name` `middle_names` `family_name` `name_suffix` `tax_id` `tax_id_type`
+     * `birth_date.year` `birth_date.month` `birth_date.day`
      * `identity_verification_result.raw_vendor_data_document_id`
-     * `identity_verification_result.identity_verification_document_ids` `accredited_investor`
-     * `adviser` `institutional_customer` `foreign_identification.ftin`
+     * `identity_verification_result.identity_verification_document_ids`
+     * `identity_verification_result.vendor` `identity_verification_result.execution_date.year`
+     * `identity_verification_result.execution_date.month`
+     * `identity_verification_result.execution_date.day`
+     * `identity_verification_result.external_case_id` `identity_verification_result.name_verified`
+     * `identity_verification_result.address_verified`
+     * `identity_verification_result.tax_id_verified`
+     * `identity_verification_result.birth_date_verified` `accredited_investor` `adviser`
+     * `institutional_customer` `foreign_identification.ftin`
      * `foreign_identification.identification_number` `foreign_identification.issuing_region_code`
      * `foreign_identification.type` `foreign_identification.issue_date.year`
      * `foreign_identification.issue_date.month` `foreign_identification.issue_date.day`
@@ -316,13 +348,21 @@ public class AccountsUpdateLegalNaturalPersonRequest {
      * `politically_exposed_organization` `politically_exposed_immediate_family_names`
      * `correspondent_employee` `employment.employer` `employment.occupation`
      * `employment.start_year` `employment.employment_status`
-     * `employment.employer_address.address_lines` `employment.employer_address.locality`
-     * `employment.employer_address.administrative_area` `employment.employer_address.region_code`
-     * `employment.employer_address.postal_code` `given_name` `middle_names` `family_name`
-     * `name_suffix` `tax_id` `tax_id_type` `birth_date.year` `birth_date.month` `birth_date.day`
+     * `employment.business_industrial_classification` `employment.employer_address.address_lines`
+     * `employment.employer_address.locality` `employment.employer_address.administrative_area`
+     * `employment.employer_address.region_code` `employment.employer_address.postal_code`
+     * `given_name` `middle_names` `family_name` `name_suffix` `tax_id` `tax_id_type`
+     * `birth_date.year` `birth_date.month` `birth_date.day`
      * `identity_verification_result.raw_vendor_data_document_id`
-     * `identity_verification_result.identity_verification_document_ids` `accredited_investor`
-     * `adviser` `institutional_customer` `foreign_identification.ftin`
+     * `identity_verification_result.identity_verification_document_ids`
+     * `identity_verification_result.vendor` `identity_verification_result.execution_date.year`
+     * `identity_verification_result.execution_date.month`
+     * `identity_verification_result.execution_date.day`
+     * `identity_verification_result.external_case_id` `identity_verification_result.name_verified`
+     * `identity_verification_result.address_verified`
+     * `identity_verification_result.tax_id_verified`
+     * `identity_verification_result.birth_date_verified` `accredited_investor` `adviser`
+     * `institutional_customer` `foreign_identification.ftin`
      * `foreign_identification.identification_number` `foreign_identification.issuing_region_code`
      * `foreign_identification.type` `foreign_identification.issue_date.year`
      * `foreign_identification.issue_date.month` `foreign_identification.issue_date.day`

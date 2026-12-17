@@ -157,7 +157,7 @@ public class CashBalancesCalculateCashBalance {
                     try {
                       HttpResponse<InputStream> httpRes = client.send(r);
                       if (Utils.statusCodeMatches(
-                          httpRes.statusCode(), "400", "403", "4XX", "5XX")) {
+                          httpRes.statusCode(), "400", "403", "4XX", "503", "504", "5XX")) {
                         return onError(httpRes, null);
                       }
                       return httpRes;
@@ -200,6 +200,19 @@ public class CashBalancesCalculateCashBalance {
       }
 
       if (Utils.statusCodeMatches(response.statusCode(), "400", "403")) {
+        if (Utils.contentTypeMatches(contentType, "application/json")) {
+          Status out = Utils.mapper().readValue(response.body(), new TypeReference<>() {});
+          throw out;
+        } else {
+          throw new SDKError(
+              response,
+              response.statusCode(),
+              "Unexpected content-type received: " + contentType,
+              Utils.extractByteArrayFromBody(response));
+        }
+      }
+
+      if (Utils.statusCodeMatches(response.statusCode(), "503", "504")) {
         if (Utils.contentTypeMatches(contentType, "application/json")) {
           Status out = Utils.mapper().readValue(response.body(), new TypeReference<>() {});
           throw out;

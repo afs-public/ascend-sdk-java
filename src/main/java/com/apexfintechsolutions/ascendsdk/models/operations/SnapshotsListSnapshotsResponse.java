@@ -26,7 +26,10 @@ public class SnapshotsListSnapshotsResponse implements Response {
   /** OK */
   private Optional<? extends ListSnapshotsResponse> listSnapshotsResponse;
 
-  /** INVALID_ARGUMENT: The request is invalid. */
+  /**
+   * INVALID_ARGUMENT: The request is invalid, or, for credentials with access to all
+   * correspondents, the filter does not limit process_date to at most 31 distinct dates.
+   */
   private Optional<? extends Status> status;
 
   @JsonCreator
@@ -78,7 +81,10 @@ public class SnapshotsListSnapshotsResponse implements Response {
     return (Optional<ListSnapshotsResponse>) listSnapshotsResponse;
   }
 
-  /** INVALID_ARGUMENT: The request is invalid. */
+  /**
+   * INVALID_ARGUMENT: The request is invalid, or, for credentials with access to all
+   * correspondents, the filter does not limit process_date to at most 31 distinct dates.
+   */
   @SuppressWarnings("unchecked")
   @JsonIgnore
   public Optional<Status> status() {
@@ -126,14 +132,20 @@ public class SnapshotsListSnapshotsResponse implements Response {
     return this;
   }
 
-  /** INVALID_ARGUMENT: The request is invalid. */
+  /**
+   * INVALID_ARGUMENT: The request is invalid, or, for credentials with access to all
+   * correspondents, the filter does not limit process_date to at most 31 distinct dates.
+   */
   public SnapshotsListSnapshotsResponse withStatus(Status status) {
     Utils.checkNotNull(status, "status");
     this.status = Optional.ofNullable(status);
     return this;
   }
 
-  /** INVALID_ARGUMENT: The request is invalid. */
+  /**
+   * INVALID_ARGUMENT: The request is invalid, or, for credentials with access to all
+   * correspondents, the filter does not limit process_date to at most 31 distinct dates.
+   */
   public SnapshotsListSnapshotsResponse withStatus(Optional<? extends Status> status) {
     Utils.checkNotNull(status, "status");
     this.status = status;
@@ -230,14 +242,20 @@ public class SnapshotsListSnapshotsResponse implements Response {
       return this;
     }
 
-    /** INVALID_ARGUMENT: The request is invalid. */
+    /**
+     * INVALID_ARGUMENT: The request is invalid, or, for credentials with access to all
+     * correspondents, the filter does not limit process_date to at most 31 distinct dates.
+     */
     public Builder status(Status status) {
       Utils.checkNotNull(status, "status");
       this.status = Optional.ofNullable(status);
       return this;
     }
 
-    /** INVALID_ARGUMENT: The request is invalid. */
+    /**
+     * INVALID_ARGUMENT: The request is invalid, or, for credentials with access to all
+     * correspondents, the filter does not limit process_date to at most 31 distinct dates.
+     */
     public Builder status(Optional<? extends Status> status) {
       Utils.checkNotNull(status, "status");
       this.status = status;

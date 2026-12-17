@@ -18,6 +18,17 @@ import java.util.Optional;
  * address, and duration of employment.
  */
 public class EmploymentCreate {
+  /**
+   * The Standard Industrial Classification (SIC) division of the industry the person works or
+   * worked in; May accompany any `employment_status`; Distinct from
+   * `LegalEntity.business_industrial_classification`, which classifies a legal entity on the same
+   * account
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("business_industrial_classification")
+  private Optional<? extends AccountsEmploymentCreateBusinessIndustrialClassification>
+      businessIndustrialClassification;
+
   /** The business name of an investor's employer. */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("employer")
@@ -66,16 +77,21 @@ public class EmploymentCreate {
 
   @JsonCreator
   public EmploymentCreate(
+      @JsonProperty("business_industrial_classification")
+          Optional<? extends AccountsEmploymentCreateBusinessIndustrialClassification>
+              businessIndustrialClassification,
       @JsonProperty("employer") Optional<String> employer,
       @JsonProperty("employer_address") Optional<? extends PostalAddressCreate> employerAddress,
       @JsonProperty("employment_status") EmploymentStatus employmentStatus,
       @JsonProperty("occupation") Optional<String> occupation,
       @JsonProperty("start_year") Optional<Integer> startYear) {
+    Utils.checkNotNull(businessIndustrialClassification, "businessIndustrialClassification");
     Utils.checkNotNull(employer, "employer");
     Utils.checkNotNull(employerAddress, "employerAddress");
     Utils.checkNotNull(employmentStatus, "employmentStatus");
     Utils.checkNotNull(occupation, "occupation");
     Utils.checkNotNull(startYear, "startYear");
+    this.businessIndustrialClassification = businessIndustrialClassification;
     this.employer = employer;
     this.employerAddress = employerAddress;
     this.employmentStatus = employmentStatus;
@@ -84,7 +100,27 @@ public class EmploymentCreate {
   }
 
   public EmploymentCreate(EmploymentStatus employmentStatus) {
-    this(Optional.empty(), Optional.empty(), employmentStatus, Optional.empty(), Optional.empty());
+    this(
+        Optional.empty(),
+        Optional.empty(),
+        Optional.empty(),
+        employmentStatus,
+        Optional.empty(),
+        Optional.empty());
+  }
+
+  /**
+   * The Standard Industrial Classification (SIC) division of the industry the person works or
+   * worked in; May accompany any `employment_status`; Distinct from
+   * `LegalEntity.business_industrial_classification`, which classifies a legal entity on the same
+   * account
+   */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public Optional<AccountsEmploymentCreateBusinessIndustrialClassification>
+      businessIndustrialClassification() {
+    return (Optional<AccountsEmploymentCreateBusinessIndustrialClassification>)
+        businessIndustrialClassification;
   }
 
   /** The business name of an investor's employer. */
@@ -142,6 +178,33 @@ public class EmploymentCreate {
 
   public static Builder builder() {
     return new Builder();
+  }
+
+  /**
+   * The Standard Industrial Classification (SIC) division of the industry the person works or
+   * worked in; May accompany any `employment_status`; Distinct from
+   * `LegalEntity.business_industrial_classification`, which classifies a legal entity on the same
+   * account
+   */
+  public EmploymentCreate withBusinessIndustrialClassification(
+      AccountsEmploymentCreateBusinessIndustrialClassification businessIndustrialClassification) {
+    Utils.checkNotNull(businessIndustrialClassification, "businessIndustrialClassification");
+    this.businessIndustrialClassification = Optional.ofNullable(businessIndustrialClassification);
+    return this;
+  }
+
+  /**
+   * The Standard Industrial Classification (SIC) division of the industry the person works or
+   * worked in; May accompany any `employment_status`; Distinct from
+   * `LegalEntity.business_industrial_classification`, which classifies a legal entity on the same
+   * account
+   */
+  public EmploymentCreate withBusinessIndustrialClassification(
+      Optional<? extends AccountsEmploymentCreateBusinessIndustrialClassification>
+          businessIndustrialClassification) {
+    Utils.checkNotNull(businessIndustrialClassification, "businessIndustrialClassification");
+    this.businessIndustrialClassification = businessIndustrialClassification;
+    return this;
   }
 
   /** The business name of an investor's employer. */
@@ -261,7 +324,9 @@ public class EmploymentCreate {
       return false;
     }
     EmploymentCreate other = (EmploymentCreate) o;
-    return Utils.enhancedDeepEquals(this.employer, other.employer)
+    return Utils.enhancedDeepEquals(
+            this.businessIndustrialClassification, other.businessIndustrialClassification)
+        && Utils.enhancedDeepEquals(this.employer, other.employer)
         && Utils.enhancedDeepEquals(this.employerAddress, other.employerAddress)
         && Utils.enhancedDeepEquals(this.employmentStatus, other.employmentStatus)
         && Utils.enhancedDeepEquals(this.occupation, other.occupation)
@@ -270,13 +335,21 @@ public class EmploymentCreate {
 
   @Override
   public int hashCode() {
-    return Utils.enhancedHash(employer, employerAddress, employmentStatus, occupation, startYear);
+    return Utils.enhancedHash(
+        businessIndustrialClassification,
+        employer,
+        employerAddress,
+        employmentStatus,
+        occupation,
+        startYear);
   }
 
   @Override
   public String toString() {
     return Utils.toString(
         EmploymentCreate.class,
+        "businessIndustrialClassification",
+        businessIndustrialClassification,
         "employer",
         employer,
         "employerAddress",
@@ -292,6 +365,9 @@ public class EmploymentCreate {
   @SuppressWarnings("UnusedReturnValue")
   public static final class Builder {
 
+    private Optional<? extends AccountsEmploymentCreateBusinessIndustrialClassification>
+        businessIndustrialClassification = Optional.empty();
+
     private Optional<String> employer = Optional.empty();
 
     private Optional<? extends PostalAddressCreate> employerAddress = Optional.empty();
@@ -304,6 +380,33 @@ public class EmploymentCreate {
 
     private Builder() {
       // force use of static builder() method
+    }
+
+    /**
+     * The Standard Industrial Classification (SIC) division of the industry the person works or
+     * worked in; May accompany any `employment_status`; Distinct from
+     * `LegalEntity.business_industrial_classification`, which classifies a legal entity on the same
+     * account
+     */
+    public Builder businessIndustrialClassification(
+        AccountsEmploymentCreateBusinessIndustrialClassification businessIndustrialClassification) {
+      Utils.checkNotNull(businessIndustrialClassification, "businessIndustrialClassification");
+      this.businessIndustrialClassification = Optional.ofNullable(businessIndustrialClassification);
+      return this;
+    }
+
+    /**
+     * The Standard Industrial Classification (SIC) division of the industry the person works or
+     * worked in; May accompany any `employment_status`; Distinct from
+     * `LegalEntity.business_industrial_classification`, which classifies a legal entity on the same
+     * account
+     */
+    public Builder businessIndustrialClassification(
+        Optional<? extends AccountsEmploymentCreateBusinessIndustrialClassification>
+            businessIndustrialClassification) {
+      Utils.checkNotNull(businessIndustrialClassification, "businessIndustrialClassification");
+      this.businessIndustrialClassification = businessIndustrialClassification;
+      return this;
     }
 
     /** The business name of an investor's employer. */
@@ -416,7 +519,12 @@ public class EmploymentCreate {
     public EmploymentCreate build() {
 
       return new EmploymentCreate(
-          employer, employerAddress, employmentStatus, occupation, startYear);
+          businessIndustrialClassification,
+          employer,
+          employerAddress,
+          employmentStatus,
+          occupation,
+          startYear);
     }
   }
 }

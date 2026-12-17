@@ -248,19 +248,21 @@ public class LegalNaturalPerson {
   private Optional<String> politicallyExposedOrganization;
 
   /**
+   * Describes the origins of the person's accumulated assets for KYC purposes; Each entry names one
+   * source category with an optional elaboration; For foreign persons, `natural_person_fdd` also
+   * captures this as free text
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("sources_of_wealth")
+  private Optional<? extends List<FinancialSource>> sourcesOfWealth;
+
+  /**
    * Unique identifier for the tax form associated with this legal natural person. This identifier
    * is assigned after successful consent to tax certification
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("tax_form_id")
   private Optional<String> taxFormId;
-
-  /**
-   * The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type
-   */
-  @JsonInclude(Include.NON_ABSENT)
-  @JsonProperty("tax_id")
-  private Optional<String> taxId;
 
   /**
    * The last four characters of the related person's tax identifier; Masked/truncated to "last
@@ -328,8 +330,8 @@ public class LegalNaturalPerson {
           Optional<? extends List<String>> politicallyExposedImmediateFamilyNames,
       @JsonProperty("politically_exposed_organization")
           Optional<String> politicallyExposedOrganization,
+      @JsonProperty("sources_of_wealth") Optional<? extends List<FinancialSource>> sourcesOfWealth,
       @JsonProperty("tax_form_id") Optional<String> taxFormId,
-      @JsonProperty("tax_id") Optional<String> taxId,
       @JsonProperty("tax_id_last_four") Optional<String> taxIdLastFour,
       @JsonProperty("tax_id_type") Optional<? extends LegalNaturalPersonTaxIdType> taxIdType,
       @JsonProperty("tax_profile") JsonNullable<? extends TaxProfile> taxProfile) {
@@ -366,8 +368,8 @@ public class LegalNaturalPerson {
     Utils.checkNotNull(
         politicallyExposedImmediateFamilyNames, "politicallyExposedImmediateFamilyNames");
     Utils.checkNotNull(politicallyExposedOrganization, "politicallyExposedOrganization");
+    Utils.checkNotNull(sourcesOfWealth, "sourcesOfWealth");
     Utils.checkNotNull(taxFormId, "taxFormId");
-    Utils.checkNotNull(taxId, "taxId");
     Utils.checkNotNull(taxIdLastFour, "taxIdLastFour");
     Utils.checkNotNull(taxIdType, "taxIdType");
     Utils.checkNotNull(taxProfile, "taxProfile");
@@ -403,8 +405,8 @@ public class LegalNaturalPerson {
     this.personalAddress = personalAddress;
     this.politicallyExposedImmediateFamilyNames = politicallyExposedImmediateFamilyNames;
     this.politicallyExposedOrganization = politicallyExposedOrganization;
+    this.sourcesOfWealth = sourcesOfWealth;
     this.taxFormId = taxFormId;
-    this.taxId = taxId;
     this.taxIdLastFour = taxIdLastFour;
     this.taxIdType = taxIdType;
     this.taxProfile = taxProfile;
@@ -724,20 +726,23 @@ public class LegalNaturalPerson {
   }
 
   /**
+   * Describes the origins of the person's accumulated assets for KYC purposes; Each entry names one
+   * source category with an optional elaboration; For foreign persons, `natural_person_fdd` also
+   * captures this as free text
+   */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public Optional<List<FinancialSource>> sourcesOfWealth() {
+    return (Optional<List<FinancialSource>>) sourcesOfWealth;
+  }
+
+  /**
    * Unique identifier for the tax form associated with this legal natural person. This identifier
    * is assigned after successful consent to tax certification
    */
   @JsonIgnore
   public Optional<String> taxFormId() {
     return taxFormId;
-  }
-
-  /**
-   * The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type
-   */
-  @JsonIgnore
-  public Optional<String> taxId() {
-    return taxId;
   }
 
   /**
@@ -1374,6 +1379,29 @@ public class LegalNaturalPerson {
   }
 
   /**
+   * Describes the origins of the person's accumulated assets for KYC purposes; Each entry names one
+   * source category with an optional elaboration; For foreign persons, `natural_person_fdd` also
+   * captures this as free text
+   */
+  public LegalNaturalPerson withSourcesOfWealth(List<FinancialSource> sourcesOfWealth) {
+    Utils.checkNotNull(sourcesOfWealth, "sourcesOfWealth");
+    this.sourcesOfWealth = Optional.ofNullable(sourcesOfWealth);
+    return this;
+  }
+
+  /**
+   * Describes the origins of the person's accumulated assets for KYC purposes; Each entry names one
+   * source category with an optional elaboration; For foreign persons, `natural_person_fdd` also
+   * captures this as free text
+   */
+  public LegalNaturalPerson withSourcesOfWealth(
+      Optional<? extends List<FinancialSource>> sourcesOfWealth) {
+    Utils.checkNotNull(sourcesOfWealth, "sourcesOfWealth");
+    this.sourcesOfWealth = sourcesOfWealth;
+    return this;
+  }
+
+  /**
    * Unique identifier for the tax form associated with this legal natural person. This identifier
    * is assigned after successful consent to tax certification
    */
@@ -1390,24 +1418,6 @@ public class LegalNaturalPerson {
   public LegalNaturalPerson withTaxFormId(Optional<String> taxFormId) {
     Utils.checkNotNull(taxFormId, "taxFormId");
     this.taxFormId = taxFormId;
-    return this;
-  }
-
-  /**
-   * The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type
-   */
-  public LegalNaturalPerson withTaxId(String taxId) {
-    Utils.checkNotNull(taxId, "taxId");
-    this.taxId = Optional.ofNullable(taxId);
-    return this;
-  }
-
-  /**
-   * The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type
-   */
-  public LegalNaturalPerson withTaxId(Optional<String> taxId) {
-    Utils.checkNotNull(taxId, "taxId");
-    this.taxId = taxId;
     return this;
   }
 
@@ -1518,8 +1528,8 @@ public class LegalNaturalPerson {
             other.politicallyExposedImmediateFamilyNames)
         && Utils.enhancedDeepEquals(
             this.politicallyExposedOrganization, other.politicallyExposedOrganization)
+        && Utils.enhancedDeepEquals(this.sourcesOfWealth, other.sourcesOfWealth)
         && Utils.enhancedDeepEquals(this.taxFormId, other.taxFormId)
-        && Utils.enhancedDeepEquals(this.taxId, other.taxId)
         && Utils.enhancedDeepEquals(this.taxIdLastFour, other.taxIdLastFour)
         && Utils.enhancedDeepEquals(this.taxIdType, other.taxIdType)
         && Utils.enhancedDeepEquals(this.taxProfile, other.taxProfile);
@@ -1560,8 +1570,8 @@ public class LegalNaturalPerson {
         personalAddress,
         politicallyExposedImmediateFamilyNames,
         politicallyExposedOrganization,
+        sourcesOfWealth,
         taxFormId,
-        taxId,
         taxIdLastFour,
         taxIdType,
         taxProfile);
@@ -1635,10 +1645,10 @@ public class LegalNaturalPerson {
         politicallyExposedImmediateFamilyNames,
         "politicallyExposedOrganization",
         politicallyExposedOrganization,
+        "sourcesOfWealth",
+        sourcesOfWealth,
         "taxFormId",
         taxFormId,
-        "taxId",
-        taxId,
         "taxIdLastFour",
         taxIdLastFour,
         "taxIdType",
@@ -1719,9 +1729,9 @@ public class LegalNaturalPerson {
 
     private Optional<String> politicallyExposedOrganization = Optional.empty();
 
-    private Optional<String> taxFormId = Optional.empty();
+    private Optional<? extends List<FinancialSource>> sourcesOfWealth = Optional.empty();
 
-    private Optional<String> taxId = Optional.empty();
+    private Optional<String> taxFormId = Optional.empty();
 
     private Optional<String> taxIdLastFour = Optional.empty();
 
@@ -2333,6 +2343,28 @@ public class LegalNaturalPerson {
     }
 
     /**
+     * Describes the origins of the person's accumulated assets for KYC purposes; Each entry names
+     * one source category with an optional elaboration; For foreign persons, `natural_person_fdd`
+     * also captures this as free text
+     */
+    public Builder sourcesOfWealth(List<FinancialSource> sourcesOfWealth) {
+      Utils.checkNotNull(sourcesOfWealth, "sourcesOfWealth");
+      this.sourcesOfWealth = Optional.ofNullable(sourcesOfWealth);
+      return this;
+    }
+
+    /**
+     * Describes the origins of the person's accumulated assets for KYC purposes; Each entry names
+     * one source category with an optional elaboration; For foreign persons, `natural_person_fdd`
+     * also captures this as free text
+     */
+    public Builder sourcesOfWealth(Optional<? extends List<FinancialSource>> sourcesOfWealth) {
+      Utils.checkNotNull(sourcesOfWealth, "sourcesOfWealth");
+      this.sourcesOfWealth = sourcesOfWealth;
+      return this;
+    }
+
+    /**
      * Unique identifier for the tax form associated with this legal natural person. This identifier
      * is assigned after successful consent to tax certification
      */
@@ -2349,24 +2381,6 @@ public class LegalNaturalPerson {
     public Builder taxFormId(Optional<String> taxFormId) {
       Utils.checkNotNull(taxFormId, "taxFormId");
       this.taxFormId = taxFormId;
-      return this;
-    }
-
-    /**
-     * The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type
-     */
-    public Builder taxId(String taxId) {
-      Utils.checkNotNull(taxId, "taxId");
-      this.taxId = Optional.ofNullable(taxId);
-      return this;
-    }
-
-    /**
-     * The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type
-     */
-    public Builder taxId(Optional<String> taxId) {
-      Utils.checkNotNull(taxId, "taxId");
-      this.taxId = taxId;
       return this;
     }
 
@@ -2465,8 +2479,8 @@ public class LegalNaturalPerson {
           personalAddress,
           politicallyExposedImmediateFamilyNames,
           politicallyExposedOrganization,
+          sourcesOfWealth,
           taxFormId,
-          taxId,
           taxIdLastFour,
           taxIdType,
           taxProfile);

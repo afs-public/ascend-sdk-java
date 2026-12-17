@@ -94,6 +94,10 @@ public class Subtype {
   public static final Subtype REDEMPTION_OF_WARRANTS = new Subtype("REDEMPTION_OF_WARRANTS");
   public static final Subtype INTERIM_PAYMENT = new Subtype("INTERIM_PAYMENT");
   public static final Subtype FINAL_PAYMENT = new Subtype("FINAL_PAYMENT");
+  public static final Subtype FULL_PREREFUNDING = new Subtype("FULL_PREREFUNDING");
+  public static final Subtype PARTIAL_PREREFUNDING = new Subtype("PARTIAL_PREREFUNDING");
+  public static final Subtype PARTIAL_DEFEASANCE = new Subtype("PARTIAL_DEFEASANCE");
+  public static final Subtype SELF_TENDER = new Subtype("SELF_TENDER");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -196,6 +200,10 @@ public class Subtype {
     map.put("REDEMPTION_OF_WARRANTS", REDEMPTION_OF_WARRANTS);
     map.put("INTERIM_PAYMENT", INTERIM_PAYMENT);
     map.put("FINAL_PAYMENT", FINAL_PAYMENT);
+    map.put("FULL_PREREFUNDING", FULL_PREREFUNDING);
+    map.put("PARTIAL_PREREFUNDING", PARTIAL_PREREFUNDING);
+    map.put("PARTIAL_DEFEASANCE", PARTIAL_DEFEASANCE);
+    map.put("SELF_TENDER", SELF_TENDER);
     return map;
   }
 
@@ -241,6 +249,10 @@ public class Subtype {
     map.put("REDEMPTION_OF_WARRANTS", SubtypeEnum.REDEMPTION_OF_WARRANTS);
     map.put("INTERIM_PAYMENT", SubtypeEnum.INTERIM_PAYMENT);
     map.put("FINAL_PAYMENT", SubtypeEnum.FINAL_PAYMENT);
+    map.put("FULL_PREREFUNDING", SubtypeEnum.FULL_PREREFUNDING);
+    map.put("PARTIAL_PREREFUNDING", SubtypeEnum.PARTIAL_PREREFUNDING);
+    map.put("PARTIAL_DEFEASANCE", SubtypeEnum.PARTIAL_DEFEASANCE);
+    map.put("SELF_TENDER", SubtypeEnum.SELF_TENDER);
     return map;
   }
 
@@ -310,6 +322,10 @@ public class Subtype {
     REDEMPTION_OF_WARRANTS("REDEMPTION_OF_WARRANTS"),
     INTERIM_PAYMENT("INTERIM_PAYMENT"),
     FINAL_PAYMENT("FINAL_PAYMENT"),
+    FULL_PREREFUNDING("FULL_PREREFUNDING"),
+    PARTIAL_PREREFUNDING("PARTIAL_PREREFUNDING"),
+    PARTIAL_DEFEASANCE("PARTIAL_DEFEASANCE"),
+    SELF_TENDER("SELF_TENDER"),
     ;
 
     private final String value;

@@ -315,6 +315,11 @@ public class Activity {
   @JsonProperty("liquidation")
   private JsonNullable<? extends ActivityLiquidation> liquidation;
 
+  /** Used to record daily mark-to-market adjustments for short positions */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("mark_to_market")
+  private JsonNullable<? extends ActivityMarkToMarket> markToMarket;
+
   /**
    * Used to record he final repayment, usually in cash, by an issuer for the entire issue, or
    * remaining outstanding securities of a specific security on a specified date and details related
@@ -417,6 +422,11 @@ public class Activity {
   @JsonProperty("price")
   private JsonNullable<? extends ActivityPrice> price;
 
+  /** Used to record principal payments on fixed income pool factor securities */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("principal_paydown")
+  private JsonNullable<? extends ActivityPrincipalPaydown> principalPaydown;
+
   /** The date that the activity was booked to the ledger */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("process_date")
@@ -512,6 +522,11 @@ public class Activity {
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("settle_date")
   private JsonNullable<? extends ActivitySettleDate> settleDate;
+
+  /** Used to record adjustments to the Short Memo location in the case of bookkeeping errors */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("short_position_adjustment")
+  private JsonNullable<? extends ActivityShortPositionAdjustment> shortPositionAdjustment;
 
   /** Denotes whether the trade is a buy or sell */
   @JsonInclude(Include.NON_ABSENT)
@@ -698,6 +713,7 @@ public class Activity {
       @JsonProperty("interest_payment")
           JsonNullable<? extends ActivityInterestPayment> interestPayment,
       @JsonProperty("liquidation") JsonNullable<? extends ActivityLiquidation> liquidation,
+      @JsonProperty("mark_to_market") JsonNullable<? extends ActivityMarkToMarket> markToMarket,
       @JsonProperty("maturity") JsonNullable<? extends ActivityMaturity> maturity,
       @JsonProperty("merger") JsonNullable<? extends ActivityMerger> merger,
       @JsonProperty("name") Optional<String> name,
@@ -715,6 +731,8 @@ public class Activity {
       @JsonProperty("previous_process_date")
           JsonNullable<? extends PreviousProcessDate> previousProcessDate,
       @JsonProperty("price") JsonNullable<? extends ActivityPrice> price,
+      @JsonProperty("principal_paydown")
+          JsonNullable<? extends ActivityPrincipalPaydown> principalPaydown,
       @JsonProperty("process_date") JsonNullable<? extends ActivityProcessDate> processDate,
       @JsonProperty("quantity") JsonNullable<? extends ActivityQuantity> quantity,
       @JsonProperty("redemption_full")
@@ -734,6 +752,8 @@ public class Activity {
       @JsonProperty("rounding_reason") Optional<String> roundingReason,
       @JsonProperty("sale_of_rights") JsonNullable<? extends ActivitySaleOfRights> saleOfRights,
       @JsonProperty("settle_date") JsonNullable<? extends ActivitySettleDate> settleDate,
+      @JsonProperty("short_position_adjustment")
+          JsonNullable<? extends ActivityShortPositionAdjustment> shortPositionAdjustment,
       @JsonProperty("side") Optional<? extends ActivitySide> side,
       @JsonProperty("side_modifier") Optional<? extends ActivitySideModifier> sideModifier,
       @JsonProperty("spinoff") JsonNullable<? extends ActivitySpinoff> spinoff,
@@ -796,6 +816,7 @@ public class Activity {
     Utils.checkNotNull(interest, "interest");
     Utils.checkNotNull(interestPayment, "interestPayment");
     Utils.checkNotNull(liquidation, "liquidation");
+    Utils.checkNotNull(markToMarket, "markToMarket");
     Utils.checkNotNull(maturity, "maturity");
     Utils.checkNotNull(merger, "merger");
     Utils.checkNotNull(name, "name");
@@ -810,6 +831,7 @@ public class Activity {
     Utils.checkNotNull(previousActivityId, "previousActivityId");
     Utils.checkNotNull(previousProcessDate, "previousProcessDate");
     Utils.checkNotNull(price, "price");
+    Utils.checkNotNull(principalPaydown, "principalPaydown");
     Utils.checkNotNull(processDate, "processDate");
     Utils.checkNotNull(quantity, "quantity");
     Utils.checkNotNull(redemptionFull, "redemptionFull");
@@ -823,6 +845,7 @@ public class Activity {
     Utils.checkNotNull(roundingReason, "roundingReason");
     Utils.checkNotNull(saleOfRights, "saleOfRights");
     Utils.checkNotNull(settleDate, "settleDate");
+    Utils.checkNotNull(shortPositionAdjustment, "shortPositionAdjustment");
     Utils.checkNotNull(side, "side");
     Utils.checkNotNull(sideModifier, "sideModifier");
     Utils.checkNotNull(spinoff, "spinoff");
@@ -883,6 +906,7 @@ public class Activity {
     this.interest = interest;
     this.interestPayment = interestPayment;
     this.liquidation = liquidation;
+    this.markToMarket = markToMarket;
     this.maturity = maturity;
     this.merger = merger;
     this.name = name;
@@ -897,6 +921,7 @@ public class Activity {
     this.previousActivityId = previousActivityId;
     this.previousProcessDate = previousProcessDate;
     this.price = price;
+    this.principalPaydown = principalPaydown;
     this.processDate = processDate;
     this.quantity = quantity;
     this.redemptionFull = redemptionFull;
@@ -910,6 +935,7 @@ public class Activity {
     this.roundingReason = roundingReason;
     this.saleOfRights = saleOfRights;
     this.settleDate = settleDate;
+    this.shortPositionAdjustment = shortPositionAdjustment;
     this.side = side;
     this.sideModifier = sideModifier;
     this.spinoff = spinoff;
@@ -976,21 +1002,15 @@ public class Activity {
         JsonNullable.undefined(),
         JsonNullable.undefined(),
         JsonNullable.undefined(),
-        Optional.empty(),
-        JsonNullable.undefined(),
         JsonNullable.undefined(),
         Optional.empty(),
         JsonNullable.undefined(),
-        JsonNullable.undefined(),
-        JsonNullable.undefined(),
-        Optional.empty(),
         JsonNullable.undefined(),
         Optional.empty(),
         JsonNullable.undefined(),
         JsonNullable.undefined(),
         JsonNullable.undefined(),
-        JsonNullable.undefined(),
-        JsonNullable.undefined(),
+        Optional.empty(),
         JsonNullable.undefined(),
         Optional.empty(),
         JsonNullable.undefined(),
@@ -998,7 +1018,16 @@ public class Activity {
         JsonNullable.undefined(),
         JsonNullable.undefined(),
         JsonNullable.undefined(),
+        JsonNullable.undefined(),
+        JsonNullable.undefined(),
         Optional.empty(),
+        JsonNullable.undefined(),
+        JsonNullable.undefined(),
+        JsonNullable.undefined(),
+        JsonNullable.undefined(),
+        JsonNullable.undefined(),
+        Optional.empty(),
+        JsonNullable.undefined(),
         JsonNullable.undefined(),
         JsonNullable.undefined(),
         Optional.empty(),
@@ -1386,6 +1415,13 @@ public class Activity {
     return (JsonNullable<ActivityLiquidation>) liquidation;
   }
 
+  /** Used to record daily mark-to-market adjustments for short positions */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public JsonNullable<ActivityMarkToMarket> markToMarket() {
+    return (JsonNullable<ActivityMarkToMarket>) markToMarket;
+  }
+
   /**
    * Used to record he final repayment, usually in cash, by an issuer for the entire issue, or
    * remaining outstanding securities of a specific security on a specified date and details related
@@ -1512,6 +1548,13 @@ public class Activity {
     return (JsonNullable<ActivityPrice>) price;
   }
 
+  /** Used to record principal payments on fixed income pool factor securities */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public JsonNullable<ActivityPrincipalPaydown> principalPaydown() {
+    return (JsonNullable<ActivityPrincipalPaydown>) principalPaydown;
+  }
+
   /** The date that the activity was booked to the ledger */
   @SuppressWarnings("unchecked")
   @JsonIgnore
@@ -1630,6 +1673,13 @@ public class Activity {
   @JsonIgnore
   public JsonNullable<ActivitySettleDate> settleDate() {
     return (JsonNullable<ActivitySettleDate>) settleDate;
+  }
+
+  /** Used to record adjustments to the Short Memo location in the case of bookkeeping errors */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public JsonNullable<ActivityShortPositionAdjustment> shortPositionAdjustment() {
+    return (JsonNullable<ActivityShortPositionAdjustment>) shortPositionAdjustment;
   }
 
   /** Denotes whether the trade is a buy or sell */
@@ -2566,6 +2616,20 @@ public class Activity {
     return this;
   }
 
+  /** Used to record daily mark-to-market adjustments for short positions */
+  public Activity withMarkToMarket(ActivityMarkToMarket markToMarket) {
+    Utils.checkNotNull(markToMarket, "markToMarket");
+    this.markToMarket = JsonNullable.of(markToMarket);
+    return this;
+  }
+
+  /** Used to record daily mark-to-market adjustments for short positions */
+  public Activity withMarkToMarket(JsonNullable<? extends ActivityMarkToMarket> markToMarket) {
+    Utils.checkNotNull(markToMarket, "markToMarket");
+    this.markToMarket = markToMarket;
+    return this;
+  }
+
   /**
    * Used to record he final repayment, usually in cash, by an issuer for the entire issue, or
    * remaining outstanding securities of a specific security on a specified date and details related
@@ -2829,6 +2893,21 @@ public class Activity {
     return this;
   }
 
+  /** Used to record principal payments on fixed income pool factor securities */
+  public Activity withPrincipalPaydown(ActivityPrincipalPaydown principalPaydown) {
+    Utils.checkNotNull(principalPaydown, "principalPaydown");
+    this.principalPaydown = JsonNullable.of(principalPaydown);
+    return this;
+  }
+
+  /** Used to record principal payments on fixed income pool factor securities */
+  public Activity withPrincipalPaydown(
+      JsonNullable<? extends ActivityPrincipalPaydown> principalPaydown) {
+    Utils.checkNotNull(principalPaydown, "principalPaydown");
+    this.principalPaydown = principalPaydown;
+    return this;
+  }
+
   /** The date that the activity was booked to the ledger */
   public Activity withProcessDate(ActivityProcessDate processDate) {
     Utils.checkNotNull(processDate, "processDate");
@@ -3076,6 +3155,22 @@ public class Activity {
   public Activity withSettleDate(JsonNullable<? extends ActivitySettleDate> settleDate) {
     Utils.checkNotNull(settleDate, "settleDate");
     this.settleDate = settleDate;
+    return this;
+  }
+
+  /** Used to record adjustments to the Short Memo location in the case of bookkeeping errors */
+  public Activity withShortPositionAdjustment(
+      ActivityShortPositionAdjustment shortPositionAdjustment) {
+    Utils.checkNotNull(shortPositionAdjustment, "shortPositionAdjustment");
+    this.shortPositionAdjustment = JsonNullable.of(shortPositionAdjustment);
+    return this;
+  }
+
+  /** Used to record adjustments to the Short Memo location in the case of bookkeeping errors */
+  public Activity withShortPositionAdjustment(
+      JsonNullable<? extends ActivityShortPositionAdjustment> shortPositionAdjustment) {
+    Utils.checkNotNull(shortPositionAdjustment, "shortPositionAdjustment");
+    this.shortPositionAdjustment = shortPositionAdjustment;
     return this;
   }
 
@@ -3479,6 +3574,7 @@ public class Activity {
         && Utils.enhancedDeepEquals(this.interest, other.interest)
         && Utils.enhancedDeepEquals(this.interestPayment, other.interestPayment)
         && Utils.enhancedDeepEquals(this.liquidation, other.liquidation)
+        && Utils.enhancedDeepEquals(this.markToMarket, other.markToMarket)
         && Utils.enhancedDeepEquals(this.maturity, other.maturity)
         && Utils.enhancedDeepEquals(this.merger, other.merger)
         && Utils.enhancedDeepEquals(this.name, other.name)
@@ -3493,6 +3589,7 @@ public class Activity {
         && Utils.enhancedDeepEquals(this.previousActivityId, other.previousActivityId)
         && Utils.enhancedDeepEquals(this.previousProcessDate, other.previousProcessDate)
         && Utils.enhancedDeepEquals(this.price, other.price)
+        && Utils.enhancedDeepEquals(this.principalPaydown, other.principalPaydown)
         && Utils.enhancedDeepEquals(this.processDate, other.processDate)
         && Utils.enhancedDeepEquals(this.quantity, other.quantity)
         && Utils.enhancedDeepEquals(this.redemptionFull, other.redemptionFull)
@@ -3506,6 +3603,7 @@ public class Activity {
         && Utils.enhancedDeepEquals(this.roundingReason, other.roundingReason)
         && Utils.enhancedDeepEquals(this.saleOfRights, other.saleOfRights)
         && Utils.enhancedDeepEquals(this.settleDate, other.settleDate)
+        && Utils.enhancedDeepEquals(this.shortPositionAdjustment, other.shortPositionAdjustment)
         && Utils.enhancedDeepEquals(this.side, other.side)
         && Utils.enhancedDeepEquals(this.sideModifier, other.sideModifier)
         && Utils.enhancedDeepEquals(this.spinoff, other.spinoff)
@@ -3571,6 +3669,7 @@ public class Activity {
         interest,
         interestPayment,
         liquidation,
+        markToMarket,
         maturity,
         merger,
         name,
@@ -3585,6 +3684,7 @@ public class Activity {
         previousActivityId,
         previousProcessDate,
         price,
+        principalPaydown,
         processDate,
         quantity,
         redemptionFull,
@@ -3598,6 +3698,7 @@ public class Activity {
         roundingReason,
         saleOfRights,
         settleDate,
+        shortPositionAdjustment,
         side,
         sideModifier,
         spinoff,
@@ -3705,6 +3806,8 @@ public class Activity {
         interestPayment,
         "liquidation",
         liquidation,
+        "markToMarket",
+        markToMarket,
         "maturity",
         maturity,
         "merger",
@@ -3733,6 +3836,8 @@ public class Activity {
         previousProcessDate,
         "price",
         price,
+        "principalPaydown",
+        principalPaydown,
         "processDate",
         processDate,
         "quantity",
@@ -3759,6 +3864,8 @@ public class Activity {
         saleOfRights,
         "settleDate",
         settleDate,
+        "shortPositionAdjustment",
+        shortPositionAdjustment,
         "side",
         side,
         "sideModifier",
@@ -3890,6 +3997,8 @@ public class Activity {
 
     private JsonNullable<? extends ActivityLiquidation> liquidation = JsonNullable.undefined();
 
+    private JsonNullable<? extends ActivityMarkToMarket> markToMarket = JsonNullable.undefined();
+
     private JsonNullable<? extends ActivityMaturity> maturity = JsonNullable.undefined();
 
     private JsonNullable<? extends ActivityMerger> merger = JsonNullable.undefined();
@@ -3920,6 +4029,9 @@ public class Activity {
         JsonNullable.undefined();
 
     private JsonNullable<? extends ActivityPrice> price = JsonNullable.undefined();
+
+    private JsonNullable<? extends ActivityPrincipalPaydown> principalPaydown =
+        JsonNullable.undefined();
 
     private JsonNullable<? extends ActivityProcessDate> processDate = JsonNullable.undefined();
 
@@ -3952,6 +4064,9 @@ public class Activity {
     private JsonNullable<? extends ActivitySaleOfRights> saleOfRights = JsonNullable.undefined();
 
     private JsonNullable<? extends ActivitySettleDate> settleDate = JsonNullable.undefined();
+
+    private JsonNullable<? extends ActivityShortPositionAdjustment> shortPositionAdjustment =
+        JsonNullable.undefined();
 
     private Optional<? extends ActivitySide> side = Optional.empty();
 
@@ -4766,6 +4881,20 @@ public class Activity {
       return this;
     }
 
+    /** Used to record daily mark-to-market adjustments for short positions */
+    public Builder markToMarket(ActivityMarkToMarket markToMarket) {
+      Utils.checkNotNull(markToMarket, "markToMarket");
+      this.markToMarket = JsonNullable.of(markToMarket);
+      return this;
+    }
+
+    /** Used to record daily mark-to-market adjustments for short positions */
+    public Builder markToMarket(JsonNullable<? extends ActivityMarkToMarket> markToMarket) {
+      Utils.checkNotNull(markToMarket, "markToMarket");
+      this.markToMarket = markToMarket;
+      return this;
+    }
+
     /**
      * Used to record he final repayment, usually in cash, by an issuer for the entire issue, or
      * remaining outstanding securities of a specific security on a specified date and details
@@ -5029,6 +5158,21 @@ public class Activity {
       return this;
     }
 
+    /** Used to record principal payments on fixed income pool factor securities */
+    public Builder principalPaydown(ActivityPrincipalPaydown principalPaydown) {
+      Utils.checkNotNull(principalPaydown, "principalPaydown");
+      this.principalPaydown = JsonNullable.of(principalPaydown);
+      return this;
+    }
+
+    /** Used to record principal payments on fixed income pool factor securities */
+    public Builder principalPaydown(
+        JsonNullable<? extends ActivityPrincipalPaydown> principalPaydown) {
+      Utils.checkNotNull(principalPaydown, "principalPaydown");
+      this.principalPaydown = principalPaydown;
+      return this;
+    }
+
     /** The date that the activity was booked to the ledger */
     public Builder processDate(ActivityProcessDate processDate) {
       Utils.checkNotNull(processDate, "processDate");
@@ -5275,6 +5419,22 @@ public class Activity {
     public Builder settleDate(JsonNullable<? extends ActivitySettleDate> settleDate) {
       Utils.checkNotNull(settleDate, "settleDate");
       this.settleDate = settleDate;
+      return this;
+    }
+
+    /** Used to record adjustments to the Short Memo location in the case of bookkeeping errors */
+    public Builder shortPositionAdjustment(
+        ActivityShortPositionAdjustment shortPositionAdjustment) {
+      Utils.checkNotNull(shortPositionAdjustment, "shortPositionAdjustment");
+      this.shortPositionAdjustment = JsonNullable.of(shortPositionAdjustment);
+      return this;
+    }
+
+    /** Used to record adjustments to the Short Memo location in the case of bookkeeping errors */
+    public Builder shortPositionAdjustment(
+        JsonNullable<? extends ActivityShortPositionAdjustment> shortPositionAdjustment) {
+      Utils.checkNotNull(shortPositionAdjustment, "shortPositionAdjustment");
+      this.shortPositionAdjustment = shortPositionAdjustment;
       return this;
     }
 
@@ -5671,6 +5831,7 @@ public class Activity {
           interest,
           interestPayment,
           liquidation,
+          markToMarket,
           maturity,
           merger,
           name,
@@ -5685,6 +5846,7 @@ public class Activity {
           previousActivityId,
           previousProcessDate,
           price,
+          principalPaydown,
           processDate,
           quantity,
           redemptionFull,
@@ -5698,6 +5860,7 @@ public class Activity {
           roundingReason,
           saleOfRights,
           settleDate,
+          shortPositionAdjustment,
           side,
           sideModifier,
           spinoff,

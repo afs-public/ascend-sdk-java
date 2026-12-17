@@ -217,7 +217,10 @@ public class LegalEntityCreate {
   @JsonProperty("subject_to_backup_withholding")
   private Optional<Boolean> subjectToBackupWithholding;
 
-  /** The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type */
+  /**
+   * The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type; Input only
+   * - this field is omitted from all responses; reads return `tax_id_last_four` instead.
+   */
   @JsonProperty("tax_id")
   private String taxId;
 
@@ -608,7 +611,10 @@ public class LegalEntityCreate {
     return subjectToBackupWithholding;
   }
 
-  /** The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type */
+  /**
+   * The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type; Input only
+   * - this field is omitted from all responses; reads return `tax_id_last_four` instead.
+   */
   @JsonIgnore
   public String taxId() {
     return taxId;
@@ -1089,7 +1095,10 @@ public class LegalEntityCreate {
     return this;
   }
 
-  /** The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type */
+  /**
+   * The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type; Input only
+   * - this field is omitted from all responses; reads return `tax_id_last_four` instead.
+   */
   public LegalEntityCreate withTaxId(String taxId) {
     Utils.checkNotNull(taxId, "taxId");
     this.taxId = taxId;
@@ -1778,7 +1787,10 @@ public class LegalEntityCreate {
       return this;
     }
 
-    /** The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type */
+    /**
+     * The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type; Input
+     * only - this field is omitted from all responses; reads return `tax_id_last_four` instead.
+     */
     public Builder taxId(String taxId) {
       Utils.checkNotNull(taxId, "taxId");
       this.taxId = taxId;

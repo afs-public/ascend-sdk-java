@@ -38,7 +38,7 @@ public class AlternativeOrderCreate {
   /**
    * Identifies the distribution type for buy side orders (that is, when `side` value = `BUY`). -
    * Orders will be rejected if the alternative investment asset does not allow the requested
-   * distribution type. - Not relevant for sell orders (that is, when `side` value = `SELL`). -
+   * distribution type. - Must not be set for sell orders (that is, when `side` value = `SELL`). -
    * Confirm the asset’s `cash_distribution_allowed` and `reinvestment_distribution_allowed`
    * properties to know what it allows.
    */
@@ -49,7 +49,7 @@ public class AlternativeOrderCreate {
   /**
    * Indicates whether this order is for a full redemption (as in, all shares redeemed). - Orders
    * can specify only one of `full`, `notional_value`, or `quantity`. - Note that the issuer may
-   * allow only partial redemption. - Not relevant to subscription orders.
+   * allow only partial redemption. - Must not be set for subscription orders.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("full")
@@ -171,7 +171,7 @@ public class AlternativeOrderCreate {
   /**
    * Identifies the distribution type for buy side orders (that is, when `side` value = `BUY`). -
    * Orders will be rejected if the alternative investment asset does not allow the requested
-   * distribution type. - Not relevant for sell orders (that is, when `side` value = `SELL`). -
+   * distribution type. - Must not be set for sell orders (that is, when `side` value = `SELL`). -
    * Confirm the asset’s `cash_distribution_allowed` and `reinvestment_distribution_allowed`
    * properties to know what it allows.
    */
@@ -184,7 +184,7 @@ public class AlternativeOrderCreate {
   /**
    * Indicates whether this order is for a full redemption (as in, all shares redeemed). - Orders
    * can specify only one of `full`, `notional_value`, or `quantity`. - Note that the issuer may
-   * allow only partial redemption. - Not relevant to subscription orders.
+   * allow only partial redemption. - Must not be set for subscription orders.
    */
   @JsonIgnore
   public Optional<Boolean> full() {
@@ -285,7 +285,7 @@ public class AlternativeOrderCreate {
   /**
    * Identifies the distribution type for buy side orders (that is, when `side` value = `BUY`). -
    * Orders will be rejected if the alternative investment asset does not allow the requested
-   * distribution type. - Not relevant for sell orders (that is, when `side` value = `SELL`). -
+   * distribution type. - Must not be set for sell orders (that is, when `side` value = `SELL`). -
    * Confirm the asset’s `cash_distribution_allowed` and `reinvestment_distribution_allowed`
    * properties to know what it allows.
    */
@@ -298,7 +298,7 @@ public class AlternativeOrderCreate {
   /**
    * Identifies the distribution type for buy side orders (that is, when `side` value = `BUY`). -
    * Orders will be rejected if the alternative investment asset does not allow the requested
-   * distribution type. - Not relevant for sell orders (that is, when `side` value = `SELL`). -
+   * distribution type. - Must not be set for sell orders (that is, when `side` value = `SELL`). -
    * Confirm the asset’s `cash_distribution_allowed` and `reinvestment_distribution_allowed`
    * properties to know what it allows.
    */
@@ -312,7 +312,7 @@ public class AlternativeOrderCreate {
   /**
    * Indicates whether this order is for a full redemption (as in, all shares redeemed). - Orders
    * can specify only one of `full`, `notional_value`, or `quantity`. - Note that the issuer may
-   * allow only partial redemption. - Not relevant to subscription orders.
+   * allow only partial redemption. - Must not be set for subscription orders.
    */
   public AlternativeOrderCreate withFull(boolean full) {
     Utils.checkNotNull(full, "full");
@@ -323,7 +323,7 @@ public class AlternativeOrderCreate {
   /**
    * Indicates whether this order is for a full redemption (as in, all shares redeemed). - Orders
    * can specify only one of `full`, `notional_value`, or `quantity`. - Note that the issuer may
-   * allow only partial redemption. - Not relevant to subscription orders.
+   * allow only partial redemption. - Must not be set for subscription orders.
    */
   public AlternativeOrderCreate withFull(Optional<Boolean> full) {
     Utils.checkNotNull(full, "full");
@@ -537,7 +537,7 @@ public class AlternativeOrderCreate {
     /**
      * Identifies the distribution type for buy side orders (that is, when `side` value = `BUY`). -
      * Orders will be rejected if the alternative investment asset does not allow the requested
-     * distribution type. - Not relevant for sell orders (that is, when `side` value = `SELL`). -
+     * distribution type. - Must not be set for sell orders (that is, when `side` value = `SELL`). -
      * Confirm the asset’s `cash_distribution_allowed` and `reinvestment_distribution_allowed`
      * properties to know what it allows.
      */
@@ -550,7 +550,7 @@ public class AlternativeOrderCreate {
     /**
      * Identifies the distribution type for buy side orders (that is, when `side` value = `BUY`). -
      * Orders will be rejected if the alternative investment asset does not allow the requested
-     * distribution type. - Not relevant for sell orders (that is, when `side` value = `SELL`). -
+     * distribution type. - Must not be set for sell orders (that is, when `side` value = `SELL`). -
      * Confirm the asset’s `cash_distribution_allowed` and `reinvestment_distribution_allowed`
      * properties to know what it allows.
      */
@@ -563,7 +563,7 @@ public class AlternativeOrderCreate {
     /**
      * Indicates whether this order is for a full redemption (as in, all shares redeemed). - Orders
      * can specify only one of `full`, `notional_value`, or `quantity`. - Note that the issuer may
-     * allow only partial redemption. - Not relevant to subscription orders.
+     * allow only partial redemption. - Must not be set for subscription orders.
      */
     public Builder full(boolean full) {
       Utils.checkNotNull(full, "full");
@@ -574,7 +574,7 @@ public class AlternativeOrderCreate {
     /**
      * Indicates whether this order is for a full redemption (as in, all shares redeemed). - Orders
      * can specify only one of `full`, `notional_value`, or `quantity`. - Note that the issuer may
-     * allow only partial redemption. - Not relevant to subscription orders.
+     * allow only partial redemption. - Must not be set for subscription orders.
      */
     public Builder full(Optional<Boolean> full) {
       Utils.checkNotNull(full, "full");

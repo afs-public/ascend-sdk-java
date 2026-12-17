@@ -43,18 +43,19 @@ public class CalculateCashBalanceResponse {
   private JsonNullable<? extends AvailableLiquidityAmount> availableLiquidityAmount;
 
   /**
-   * The account's fully paid unsettled funds in USD. Fully paid unsettled funds are proceeds from
-   * sales of assets paid for with cash and not bought on margin. If
-   * `include_fully_paid_unsettled_funds` is `false`, this value is **subtracted** from
-   * `open_balance_amount` and `open_liquidity_amount` to calculate
-   * `available_cash_to_withdraw_amount` and `available_liquidity_amount`. This value is always
-   * non-negative.
+   * The account's fully paid unsettled funds in USD. This value is always non-negative. A realtime
+   * value of zero may mean the amount was not computed; it does not necessarily mean there are no
+   * unsettled sale proceeds.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("fully_paid_unsettled_funds_amount")
   private JsonNullable<? extends FullyPaidUnsettledFundsAmount> fullyPaidUnsettledFundsAmount;
 
-  /** Whether fully paid unsettled funds are included in balances. */
+  /**
+   * Whether fully paid unsettled funds are included in available balances. When false, the reported
+   * amount is deducted when calculating `available_cash_to_withdraw_amount` and
+   * `available_liquidity_amount` for CASH accounts.
+   */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("include_fully_paid_unsettled_funds")
   private Optional<Boolean> includeFullyPaidUnsettledFunds;
@@ -101,6 +102,17 @@ public class CalculateCashBalanceResponse {
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("intraday_withdrawals")
   private Optional<? extends List<CalculateCashBalanceResponseTransferSummary>> intradayWithdrawals;
+
+  /**
+   * The account's real-time available cash to withdraw without margin borrowing, in USD. Cash
+   * deposit holds are applied to this balance. This value can be negative. Returned for accounts
+   * eligible for live balances when fully leveraged withdrawal calculations are enabled. Otherwise,
+   * this field is omitted.
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("no_leverage_available_cash_to_withdraw_amount")
+  private JsonNullable<? extends NoLeverageAvailableCashToWithdrawAmount>
+      noLeverageAvailableCashToWithdrawAmount;
 
   /**
    * The account's starting cash balance for the day in USD as calculated by the margin system. It
@@ -226,6 +238,9 @@ public class CalculateCashBalanceResponse {
           Optional<? extends List<CalculateCashBalanceResponseTransferSummary>> intradayReturns,
       @JsonProperty("intraday_withdrawals")
           Optional<? extends List<CalculateCashBalanceResponseTransferSummary>> intradayWithdrawals,
+      @JsonProperty("no_leverage_available_cash_to_withdraw_amount")
+          JsonNullable<? extends NoLeverageAvailableCashToWithdrawAmount>
+              noLeverageAvailableCashToWithdrawAmount,
       @JsonProperty("open_balance_amount")
           JsonNullable<? extends OpenBalanceAmount> openBalanceAmount,
       @JsonProperty("open_buy_orders")
@@ -258,6 +273,8 @@ public class CalculateCashBalanceResponse {
     Utils.checkNotNull(intradayDeposits, "intradayDeposits");
     Utils.checkNotNull(intradayReturns, "intradayReturns");
     Utils.checkNotNull(intradayWithdrawals, "intradayWithdrawals");
+    Utils.checkNotNull(
+        noLeverageAvailableCashToWithdrawAmount, "noLeverageAvailableCashToWithdrawAmount");
     Utils.checkNotNull(openBalanceAmount, "openBalanceAmount");
     Utils.checkNotNull(openBuyOrders, "openBuyOrders");
     Utils.checkNotNull(openLiquidityAmount, "openLiquidityAmount");
@@ -279,6 +296,7 @@ public class CalculateCashBalanceResponse {
     this.intradayDeposits = intradayDeposits;
     this.intradayReturns = intradayReturns;
     this.intradayWithdrawals = intradayWithdrawals;
+    this.noLeverageAvailableCashToWithdrawAmount = noLeverageAvailableCashToWithdrawAmount;
     this.openBalanceAmount = openBalanceAmount;
     this.openBuyOrders = openBuyOrders;
     this.openLiquidityAmount = openLiquidityAmount;
@@ -303,6 +321,7 @@ public class CalculateCashBalanceResponse {
         Optional.empty(),
         Optional.empty(),
         Optional.empty(),
+        JsonNullable.undefined(),
         JsonNullable.undefined(),
         Optional.empty(),
         JsonNullable.undefined(),
@@ -345,12 +364,9 @@ public class CalculateCashBalanceResponse {
   }
 
   /**
-   * The account's fully paid unsettled funds in USD. Fully paid unsettled funds are proceeds from
-   * sales of assets paid for with cash and not bought on margin. If
-   * `include_fully_paid_unsettled_funds` is `false`, this value is **subtracted** from
-   * `open_balance_amount` and `open_liquidity_amount` to calculate
-   * `available_cash_to_withdraw_amount` and `available_liquidity_amount`. This value is always
-   * non-negative.
+   * The account's fully paid unsettled funds in USD. This value is always non-negative. A realtime
+   * value of zero may mean the amount was not computed; it does not necessarily mean there are no
+   * unsettled sale proceeds.
    */
   @SuppressWarnings("unchecked")
   @JsonIgnore
@@ -358,7 +374,11 @@ public class CalculateCashBalanceResponse {
     return (JsonNullable<FullyPaidUnsettledFundsAmount>) fullyPaidUnsettledFundsAmount;
   }
 
-  /** Whether fully paid unsettled funds are included in balances. */
+  /**
+   * Whether fully paid unsettled funds are included in available balances. When false, the reported
+   * amount is deducted when calculating `available_cash_to_withdraw_amount` and
+   * `available_liquidity_amount` for CASH accounts.
+   */
   @JsonIgnore
   public Optional<Boolean> includeFullyPaidUnsettledFunds() {
     return includeFullyPaidUnsettledFunds;
@@ -413,6 +433,20 @@ public class CalculateCashBalanceResponse {
   @JsonIgnore
   public Optional<List<CalculateCashBalanceResponseTransferSummary>> intradayWithdrawals() {
     return (Optional<List<CalculateCashBalanceResponseTransferSummary>>) intradayWithdrawals;
+  }
+
+  /**
+   * The account's real-time available cash to withdraw without margin borrowing, in USD. Cash
+   * deposit holds are applied to this balance. This value can be negative. Returned for accounts
+   * eligible for live balances when fully leveraged withdrawal calculations are enabled. Otherwise,
+   * this field is omitted.
+   */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public JsonNullable<NoLeverageAvailableCashToWithdrawAmount>
+      noLeverageAvailableCashToWithdrawAmount() {
+    return (JsonNullable<NoLeverageAvailableCashToWithdrawAmount>)
+        noLeverageAvailableCashToWithdrawAmount;
   }
 
   /**
@@ -610,12 +644,9 @@ public class CalculateCashBalanceResponse {
   }
 
   /**
-   * The account's fully paid unsettled funds in USD. Fully paid unsettled funds are proceeds from
-   * sales of assets paid for with cash and not bought on margin. If
-   * `include_fully_paid_unsettled_funds` is `false`, this value is **subtracted** from
-   * `open_balance_amount` and `open_liquidity_amount` to calculate
-   * `available_cash_to_withdraw_amount` and `available_liquidity_amount`. This value is always
-   * non-negative.
+   * The account's fully paid unsettled funds in USD. This value is always non-negative. A realtime
+   * value of zero may mean the amount was not computed; it does not necessarily mean there are no
+   * unsettled sale proceeds.
    */
   public CalculateCashBalanceResponse withFullyPaidUnsettledFundsAmount(
       FullyPaidUnsettledFundsAmount fullyPaidUnsettledFundsAmount) {
@@ -625,12 +656,9 @@ public class CalculateCashBalanceResponse {
   }
 
   /**
-   * The account's fully paid unsettled funds in USD. Fully paid unsettled funds are proceeds from
-   * sales of assets paid for with cash and not bought on margin. If
-   * `include_fully_paid_unsettled_funds` is `false`, this value is **subtracted** from
-   * `open_balance_amount` and `open_liquidity_amount` to calculate
-   * `available_cash_to_withdraw_amount` and `available_liquidity_amount`. This value is always
-   * non-negative.
+   * The account's fully paid unsettled funds in USD. This value is always non-negative. A realtime
+   * value of zero may mean the amount was not computed; it does not necessarily mean there are no
+   * unsettled sale proceeds.
    */
   public CalculateCashBalanceResponse withFullyPaidUnsettledFundsAmount(
       JsonNullable<? extends FullyPaidUnsettledFundsAmount> fullyPaidUnsettledFundsAmount) {
@@ -639,7 +667,11 @@ public class CalculateCashBalanceResponse {
     return this;
   }
 
-  /** Whether fully paid unsettled funds are included in balances. */
+  /**
+   * Whether fully paid unsettled funds are included in available balances. When false, the reported
+   * amount is deducted when calculating `available_cash_to_withdraw_amount` and
+   * `available_liquidity_amount` for CASH accounts.
+   */
   public CalculateCashBalanceResponse withIncludeFullyPaidUnsettledFunds(
       boolean includeFullyPaidUnsettledFunds) {
     Utils.checkNotNull(includeFullyPaidUnsettledFunds, "includeFullyPaidUnsettledFunds");
@@ -647,7 +679,11 @@ public class CalculateCashBalanceResponse {
     return this;
   }
 
-  /** Whether fully paid unsettled funds are included in balances. */
+  /**
+   * Whether fully paid unsettled funds are included in available balances. When false, the reported
+   * amount is deducted when calculating `available_cash_to_withdraw_amount` and
+   * `available_liquidity_amount` for CASH accounts.
+   */
   public CalculateCashBalanceResponse withIncludeFullyPaidUnsettledFunds(
       Optional<Boolean> includeFullyPaidUnsettledFunds) {
     Utils.checkNotNull(includeFullyPaidUnsettledFunds, "includeFullyPaidUnsettledFunds");
@@ -762,6 +798,36 @@ public class CalculateCashBalanceResponse {
       Optional<? extends List<CalculateCashBalanceResponseTransferSummary>> intradayWithdrawals) {
     Utils.checkNotNull(intradayWithdrawals, "intradayWithdrawals");
     this.intradayWithdrawals = intradayWithdrawals;
+    return this;
+  }
+
+  /**
+   * The account's real-time available cash to withdraw without margin borrowing, in USD. Cash
+   * deposit holds are applied to this balance. This value can be negative. Returned for accounts
+   * eligible for live balances when fully leveraged withdrawal calculations are enabled. Otherwise,
+   * this field is omitted.
+   */
+  public CalculateCashBalanceResponse withNoLeverageAvailableCashToWithdrawAmount(
+      NoLeverageAvailableCashToWithdrawAmount noLeverageAvailableCashToWithdrawAmount) {
+    Utils.checkNotNull(
+        noLeverageAvailableCashToWithdrawAmount, "noLeverageAvailableCashToWithdrawAmount");
+    this.noLeverageAvailableCashToWithdrawAmount =
+        JsonNullable.of(noLeverageAvailableCashToWithdrawAmount);
+    return this;
+  }
+
+  /**
+   * The account's real-time available cash to withdraw without margin borrowing, in USD. Cash
+   * deposit holds are applied to this balance. This value can be negative. Returned for accounts
+   * eligible for live balances when fully leveraged withdrawal calculations are enabled. Otherwise,
+   * this field is omitted.
+   */
+  public CalculateCashBalanceResponse withNoLeverageAvailableCashToWithdrawAmount(
+      JsonNullable<? extends NoLeverageAvailableCashToWithdrawAmount>
+          noLeverageAvailableCashToWithdrawAmount) {
+    Utils.checkNotNull(
+        noLeverageAvailableCashToWithdrawAmount, "noLeverageAvailableCashToWithdrawAmount");
+    this.noLeverageAvailableCashToWithdrawAmount = noLeverageAvailableCashToWithdrawAmount;
     return this;
   }
 
@@ -1063,6 +1129,9 @@ public class CalculateCashBalanceResponse {
         && Utils.enhancedDeepEquals(this.intradayDeposits, other.intradayDeposits)
         && Utils.enhancedDeepEquals(this.intradayReturns, other.intradayReturns)
         && Utils.enhancedDeepEquals(this.intradayWithdrawals, other.intradayWithdrawals)
+        && Utils.enhancedDeepEquals(
+            this.noLeverageAvailableCashToWithdrawAmount,
+            other.noLeverageAvailableCashToWithdrawAmount)
         && Utils.enhancedDeepEquals(this.openBalanceAmount, other.openBalanceAmount)
         && Utils.enhancedDeepEquals(this.openBuyOrders, other.openBuyOrders)
         && Utils.enhancedDeepEquals(this.openLiquidityAmount, other.openLiquidityAmount)
@@ -1095,6 +1164,7 @@ public class CalculateCashBalanceResponse {
         intradayDeposits,
         intradayReturns,
         intradayWithdrawals,
+        noLeverageAvailableCashToWithdrawAmount,
         openBalanceAmount,
         openBuyOrders,
         openLiquidityAmount,
@@ -1130,6 +1200,8 @@ public class CalculateCashBalanceResponse {
         intradayReturns,
         "intradayWithdrawals",
         intradayWithdrawals,
+        "noLeverageAvailableCashToWithdrawAmount",
+        noLeverageAvailableCashToWithdrawAmount,
         "openBalanceAmount",
         openBalanceAmount,
         "openBuyOrders",
@@ -1181,6 +1253,9 @@ public class CalculateCashBalanceResponse {
 
     private Optional<? extends List<CalculateCashBalanceResponseTransferSummary>>
         intradayWithdrawals = Optional.empty();
+
+    private JsonNullable<? extends NoLeverageAvailableCashToWithdrawAmount>
+        noLeverageAvailableCashToWithdrawAmount = JsonNullable.undefined();
 
     private JsonNullable<? extends OpenBalanceAmount> openBalanceAmount = JsonNullable.undefined();
 
@@ -1280,12 +1355,9 @@ public class CalculateCashBalanceResponse {
     }
 
     /**
-     * The account's fully paid unsettled funds in USD. Fully paid unsettled funds are proceeds from
-     * sales of assets paid for with cash and not bought on margin. If
-     * `include_fully_paid_unsettled_funds` is `false`, this value is **subtracted** from
-     * `open_balance_amount` and `open_liquidity_amount` to calculate
-     * `available_cash_to_withdraw_amount` and `available_liquidity_amount`. This value is always
-     * non-negative.
+     * The account's fully paid unsettled funds in USD. This value is always non-negative. A
+     * realtime value of zero may mean the amount was not computed; it does not necessarily mean
+     * there are no unsettled sale proceeds.
      */
     public Builder fullyPaidUnsettledFundsAmount(
         FullyPaidUnsettledFundsAmount fullyPaidUnsettledFundsAmount) {
@@ -1295,12 +1367,9 @@ public class CalculateCashBalanceResponse {
     }
 
     /**
-     * The account's fully paid unsettled funds in USD. Fully paid unsettled funds are proceeds from
-     * sales of assets paid for with cash and not bought on margin. If
-     * `include_fully_paid_unsettled_funds` is `false`, this value is **subtracted** from
-     * `open_balance_amount` and `open_liquidity_amount` to calculate
-     * `available_cash_to_withdraw_amount` and `available_liquidity_amount`. This value is always
-     * non-negative.
+     * The account's fully paid unsettled funds in USD. This value is always non-negative. A
+     * realtime value of zero may mean the amount was not computed; it does not necessarily mean
+     * there are no unsettled sale proceeds.
      */
     public Builder fullyPaidUnsettledFundsAmount(
         JsonNullable<? extends FullyPaidUnsettledFundsAmount> fullyPaidUnsettledFundsAmount) {
@@ -1309,14 +1378,22 @@ public class CalculateCashBalanceResponse {
       return this;
     }
 
-    /** Whether fully paid unsettled funds are included in balances. */
+    /**
+     * Whether fully paid unsettled funds are included in available balances. When false, the
+     * reported amount is deducted when calculating `available_cash_to_withdraw_amount` and
+     * `available_liquidity_amount` for CASH accounts.
+     */
     public Builder includeFullyPaidUnsettledFunds(boolean includeFullyPaidUnsettledFunds) {
       Utils.checkNotNull(includeFullyPaidUnsettledFunds, "includeFullyPaidUnsettledFunds");
       this.includeFullyPaidUnsettledFunds = Optional.ofNullable(includeFullyPaidUnsettledFunds);
       return this;
     }
 
-    /** Whether fully paid unsettled funds are included in balances. */
+    /**
+     * Whether fully paid unsettled funds are included in available balances. When false, the
+     * reported amount is deducted when calculating `available_cash_to_withdraw_amount` and
+     * `available_liquidity_amount` for CASH accounts.
+     */
     public Builder includeFullyPaidUnsettledFunds(
         Optional<Boolean> includeFullyPaidUnsettledFunds) {
       Utils.checkNotNull(includeFullyPaidUnsettledFunds, "includeFullyPaidUnsettledFunds");
@@ -1431,6 +1508,36 @@ public class CalculateCashBalanceResponse {
         Optional<? extends List<CalculateCashBalanceResponseTransferSummary>> intradayWithdrawals) {
       Utils.checkNotNull(intradayWithdrawals, "intradayWithdrawals");
       this.intradayWithdrawals = intradayWithdrawals;
+      return this;
+    }
+
+    /**
+     * The account's real-time available cash to withdraw without margin borrowing, in USD. Cash
+     * deposit holds are applied to this balance. This value can be negative. Returned for accounts
+     * eligible for live balances when fully leveraged withdrawal calculations are enabled.
+     * Otherwise, this field is omitted.
+     */
+    public Builder noLeverageAvailableCashToWithdrawAmount(
+        NoLeverageAvailableCashToWithdrawAmount noLeverageAvailableCashToWithdrawAmount) {
+      Utils.checkNotNull(
+          noLeverageAvailableCashToWithdrawAmount, "noLeverageAvailableCashToWithdrawAmount");
+      this.noLeverageAvailableCashToWithdrawAmount =
+          JsonNullable.of(noLeverageAvailableCashToWithdrawAmount);
+      return this;
+    }
+
+    /**
+     * The account's real-time available cash to withdraw without margin borrowing, in USD. Cash
+     * deposit holds are applied to this balance. This value can be negative. Returned for accounts
+     * eligible for live balances when fully leveraged withdrawal calculations are enabled.
+     * Otherwise, this field is omitted.
+     */
+    public Builder noLeverageAvailableCashToWithdrawAmount(
+        JsonNullable<? extends NoLeverageAvailableCashToWithdrawAmount>
+            noLeverageAvailableCashToWithdrawAmount) {
+      Utils.checkNotNull(
+          noLeverageAvailableCashToWithdrawAmount, "noLeverageAvailableCashToWithdrawAmount");
+      this.noLeverageAvailableCashToWithdrawAmount = noLeverageAvailableCashToWithdrawAmount;
       return this;
     }
 
@@ -1720,6 +1827,7 @@ public class CalculateCashBalanceResponse {
           intradayDeposits,
           intradayReturns,
           intradayWithdrawals,
+          noLeverageAvailableCashToWithdrawAmount,
           openBalanceAmount,
           openBuyOrders,
           openLiquidityAmount,

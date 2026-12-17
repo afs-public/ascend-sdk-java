@@ -7,6 +7,7 @@ import static com.apexfintechsolutions.ascendsdk.operations.Operations.RequestOp
 
 import com.apexfintechsolutions.ascendsdk.models.components.CancelOptionOrderRequestCreate;
 import com.apexfintechsolutions.ascendsdk.models.components.OptionOrderCreate;
+import com.apexfintechsolutions.ascendsdk.models.components.ReportRejectedOptionOrderRequestCreate;
 import com.apexfintechsolutions.ascendsdk.models.components.SetOptionExtraReportingDataRequestCreate;
 import com.apexfintechsolutions.ascendsdk.models.operations.OptionOrderServiceCancelOptionOrderRequest;
 import com.apexfintechsolutions.ascendsdk.models.operations.OptionOrderServiceCancelOptionOrderRequestBuilder;
@@ -17,12 +18,16 @@ import com.apexfintechsolutions.ascendsdk.models.operations.OptionOrderServiceCr
 import com.apexfintechsolutions.ascendsdk.models.operations.OptionOrderServiceGetOptionOrderRequest;
 import com.apexfintechsolutions.ascendsdk.models.operations.OptionOrderServiceGetOptionOrderRequestBuilder;
 import com.apexfintechsolutions.ascendsdk.models.operations.OptionOrderServiceGetOptionOrderResponse;
+import com.apexfintechsolutions.ascendsdk.models.operations.OptionOrderServiceReportRejectedOptionOrderRequest;
+import com.apexfintechsolutions.ascendsdk.models.operations.OptionOrderServiceReportRejectedOptionOrderRequestBuilder;
+import com.apexfintechsolutions.ascendsdk.models.operations.OptionOrderServiceReportRejectedOptionOrderResponse;
 import com.apexfintechsolutions.ascendsdk.models.operations.OptionOrderServiceSetOptionExtraReportingDataRequest;
 import com.apexfintechsolutions.ascendsdk.models.operations.OptionOrderServiceSetOptionExtraReportingDataRequestBuilder;
 import com.apexfintechsolutions.ascendsdk.models.operations.OptionOrderServiceSetOptionExtraReportingDataResponse;
 import com.apexfintechsolutions.ascendsdk.operations.OptionOrderServiceCancelOptionOrder;
 import com.apexfintechsolutions.ascendsdk.operations.OptionOrderServiceCreateOptionOrder;
 import com.apexfintechsolutions.ascendsdk.operations.OptionOrderServiceGetOptionOrder;
+import com.apexfintechsolutions.ascendsdk.operations.OptionOrderServiceReportRejectedOptionOrder;
 import com.apexfintechsolutions.ascendsdk.operations.OptionOrderServiceSetOptionExtraReportingData;
 import com.apexfintechsolutions.ascendsdk.utils.Options;
 import java.util.Optional;
@@ -314,6 +319,83 @@ public class OptionOrders {
             OptionOrderServiceSetOptionExtraReportingDataResponse>
         operation =
             new OptionOrderServiceSetOptionExtraReportingData.Sync(sdkConfiguration, options);
+    return operation.handleResponse(operation.doRequest(request));
+  }
+
+  /**
+   * Report Rejected Option Order
+   *
+   * <p>Reports an option order that was rejected before an Apex order ID was assigned, so Apex can
+   * file a CAT report on the correspondent's behalf.
+   *
+   * <p>Use this when no Apex order ID exists — either because the option order never reached Apex
+   * (e.g., connectivity failure) or because Apex rejected it synchronously at the API layer. If the
+   * option order exists in Apex's system (any status), use SetOptionExtraReportingData instead. For
+   * non-option orders, use OrderService.ReportRejectedOrder instead.
+   *
+   * @return The call builder
+   */
+  public OptionOrderServiceReportRejectedOptionOrderRequestBuilder reportRejectedOptionOrder() {
+    return new OptionOrderServiceReportRejectedOptionOrderRequestBuilder(sdkConfiguration);
+  }
+
+  /**
+   * Report Rejected Option Order
+   *
+   * <p>Reports an option order that was rejected before an Apex order ID was assigned, so Apex can
+   * file a CAT report on the correspondent's behalf.
+   *
+   * <p>Use this when no Apex order ID exists — either because the option order never reached Apex
+   * (e.g., connectivity failure) or because Apex rejected it synchronously at the API layer. If the
+   * option order exists in Apex's system (any status), use SetOptionExtraReportingData instead. For
+   * non-option orders, use OrderService.ReportRejectedOrder instead.
+   *
+   * @param accountId The account id.
+   * @param reportRejectedOptionOrderRequestCreate The request message for reporting a rejected
+   *     option order.
+   * @return The response from the API call
+   * @throws Exception if the API call fails
+   */
+  public OptionOrderServiceReportRejectedOptionOrderResponse reportRejectedOptionOrder(
+      String accountId,
+      ReportRejectedOptionOrderRequestCreate reportRejectedOptionOrderRequestCreate)
+      throws Exception {
+    return reportRejectedOptionOrder(
+        accountId, reportRejectedOptionOrderRequestCreate, Optional.empty());
+  }
+
+  /**
+   * Report Rejected Option Order
+   *
+   * <p>Reports an option order that was rejected before an Apex order ID was assigned, so Apex can
+   * file a CAT report on the correspondent's behalf.
+   *
+   * <p>Use this when no Apex order ID exists — either because the option order never reached Apex
+   * (e.g., connectivity failure) or because Apex rejected it synchronously at the API layer. If the
+   * option order exists in Apex's system (any status), use SetOptionExtraReportingData instead. For
+   * non-option orders, use OrderService.ReportRejectedOrder instead.
+   *
+   * @param accountId The account id.
+   * @param reportRejectedOptionOrderRequestCreate The request message for reporting a rejected
+   *     option order.
+   * @param options additional options
+   * @return The response from the API call
+   * @throws Exception if the API call fails
+   */
+  public OptionOrderServiceReportRejectedOptionOrderResponse reportRejectedOptionOrder(
+      String accountId,
+      ReportRejectedOptionOrderRequestCreate reportRejectedOptionOrderRequestCreate,
+      Optional<Options> options)
+      throws Exception {
+    OptionOrderServiceReportRejectedOptionOrderRequest request =
+        OptionOrderServiceReportRejectedOptionOrderRequest.builder()
+            .accountId(accountId)
+            .reportRejectedOptionOrderRequestCreate(reportRejectedOptionOrderRequestCreate)
+            .build();
+    RequestOperation<
+            OptionOrderServiceReportRejectedOptionOrderRequest,
+            OptionOrderServiceReportRejectedOptionOrderResponse>
+        operation = new OptionOrderServiceReportRejectedOptionOrder.Sync(sdkConfiguration, options);
     return operation.handleResponse(operation.doRequest(request));
   }
 }

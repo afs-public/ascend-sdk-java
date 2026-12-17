@@ -18,6 +18,19 @@ import org.openapitools.jackson.nullable.JsonNullable;
  * <p>FixedIncome specific asset details
  */
 public class FixedIncome {
+  /** Whether the bond's interest income is subject to the Alternative Minimum Tax (AMT). */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("amt_applicable")
+  private JsonNullable<Boolean> amtApplicable;
+
+  /**
+   * Whether the bond is bank qualified. A bank qualified bond is a type of municipal bond that
+   * meets certain criteria allowing banks to deduct the interest costs of carrying the bond.
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("bank_qualified")
+  private JsonNullable<Boolean> bankQualified;
+
   /** The type of call */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("call_type")
@@ -61,6 +74,15 @@ public class FixedIncome {
   @JsonProperty("duration")
   @Deprecated
   private JsonNullable<? extends Duration> duration;
+
+  /**
+   * Whether the bond is a eurobond: a debt security issued in a currency other than that of the
+   * country or market in which it is issued, and cleared via Euroclear. May only be true when
+   * fixed_income_type is CORPORATE or CD.
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("eurobond")
+  private JsonNullable<Boolean> eurobond;
 
   /** date of first coupon */
   @JsonInclude(Include.NON_ABSENT)
@@ -112,15 +134,46 @@ public class FixedIncome {
   @JsonProperty("maturity_date")
   private JsonNullable<? extends MaturityDate> maturityDate;
 
+  /**
+   * Highest administrative subdivision (e.g. US state) of the issuing municipality, formatted as a
+   * two-letter USPS state abbreviation. Only specified for municipal bonds.
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("municipal_administrative_area")
+  private Optional<String> municipalAdministrativeArea;
+
+  /**
+   * Whether a municipal bond is subject to US federal taxes. Only specified for municipal bonds.
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("municipal_taxable_federal")
+  private JsonNullable<Boolean> municipalTaxableFederal;
+
   /** The date of the next call */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("next_call_date")
   private JsonNullable<? extends NextCallDate> nextCallDate;
 
+  /**
+   * The price at which a callable bond can be redeemed on the next call date, as a percent of par
+   * (e.g. 102.5, never 1.025). Null if not callable.
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("next_call_price")
+  private JsonNullable<? extends NextCallPrice> nextCallPrice;
+
   /** Date of next coupon payment */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("next_coupon_date")
   private JsonNullable<? extends NextCouponDate> nextCouponDate;
+
+  /**
+   * The original stated maturity date for a pre-refunded bond whose maturity_date holds the
+   * redemption date instead. Never overwrites maturity_date.
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("original_maturity_date")
+  private JsonNullable<? extends OriginalMaturityDate> originalMaturityDate;
 
   /** The amount the issuer agrees to pay the investor upon maturity */
   @JsonInclude(Include.NON_ABSENT)
@@ -131,6 +184,14 @@ public class FixedIncome {
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("perpetual")
   private Optional<Boolean> perpetual;
+
+  /**
+   * Whether the bond is pre-refunded/escrowed to maturity. If true, maturity_date holds the
+   * redemption date, not the original stated maturity (see original_maturity_date).
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("pre_refunded")
+  private JsonNullable<Boolean> preRefunded;
 
   /** The price at which fixed income security was issued as a percentage of par value in % */
   @JsonInclude(Include.NON_ABSENT)
@@ -153,13 +214,28 @@ public class FixedIncome {
   @JsonProperty("sp_rating_date")
   private JsonNullable<? extends SpRatingDate> spRatingDate;
 
+  /**
+   * Whether the bond is a structured note: a debt security whose return is derived from an
+   * underlying asset, index, or embedded derivative rather than a conventional fixed coupon.
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("structured_note")
+  private JsonNullable<Boolean> structuredNote;
+
   /** The symbol for the issuer’s equity */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("underlying_symbol")
   private Optional<String> underlyingSymbol;
 
+  /** How the issuer will use the bond's proceeds. */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("use_of_proceeds")
+  private Optional<String> useOfProceeds;
+
   @JsonCreator
   public FixedIncome(
+      @JsonProperty("amt_applicable") JsonNullable<Boolean> amtApplicable,
+      @JsonProperty("bank_qualified") JsonNullable<Boolean> bankQualified,
       @JsonProperty("call_type") Optional<? extends CallType> callType,
       @JsonProperty("callable") Optional<Boolean> callable,
       @JsonProperty("convertible") Optional<Boolean> convertible,
@@ -167,6 +243,7 @@ public class FixedIncome {
       @JsonProperty("coupon_rate") JsonNullable<? extends CouponRate> couponRate,
       @JsonProperty("coupon_type") Optional<? extends CouponType> couponType,
       @JsonProperty("duration") JsonNullable<? extends Duration> duration,
+      @JsonProperty("eurobond") JsonNullable<Boolean> eurobond,
       @JsonProperty("first_coupon_date") JsonNullable<? extends FirstCouponDate> firstCouponDate,
       @JsonProperty("fixed_income_status") Optional<? extends FixedIncomeStatus> fixedIncomeStatus,
       @JsonProperty("fixed_income_subtype")
@@ -178,14 +255,24 @@ public class FixedIncome {
       @JsonProperty("issuer") Optional<String> issuer,
       @JsonProperty("last_coupon_date") JsonNullable<? extends LastCouponDate> lastCouponDate,
       @JsonProperty("maturity_date") JsonNullable<? extends MaturityDate> maturityDate,
+      @JsonProperty("municipal_administrative_area") Optional<String> municipalAdministrativeArea,
+      @JsonProperty("municipal_taxable_federal") JsonNullable<Boolean> municipalTaxableFederal,
       @JsonProperty("next_call_date") JsonNullable<? extends NextCallDate> nextCallDate,
+      @JsonProperty("next_call_price") JsonNullable<? extends NextCallPrice> nextCallPrice,
       @JsonProperty("next_coupon_date") JsonNullable<? extends NextCouponDate> nextCouponDate,
+      @JsonProperty("original_maturity_date")
+          JsonNullable<? extends OriginalMaturityDate> originalMaturityDate,
       @JsonProperty("par_value") JsonNullable<? extends ParValue> parValue,
       @JsonProperty("perpetual") Optional<Boolean> perpetual,
+      @JsonProperty("pre_refunded") JsonNullable<Boolean> preRefunded,
       @JsonProperty("price_at_issuance") JsonNullable<? extends PriceAtIssuance> priceAtIssuance,
       @JsonProperty("sp_rating") Optional<? extends SpRating> spRating,
       @JsonProperty("sp_rating_date") JsonNullable<? extends SpRatingDate> spRatingDate,
-      @JsonProperty("underlying_symbol") Optional<String> underlyingSymbol) {
+      @JsonProperty("structured_note") JsonNullable<Boolean> structuredNote,
+      @JsonProperty("underlying_symbol") Optional<String> underlyingSymbol,
+      @JsonProperty("use_of_proceeds") Optional<String> useOfProceeds) {
+    Utils.checkNotNull(amtApplicable, "amtApplicable");
+    Utils.checkNotNull(bankQualified, "bankQualified");
     Utils.checkNotNull(callType, "callType");
     Utils.checkNotNull(callable, "callable");
     Utils.checkNotNull(convertible, "convertible");
@@ -193,6 +280,7 @@ public class FixedIncome {
     Utils.checkNotNull(couponRate, "couponRate");
     Utils.checkNotNull(couponType, "couponType");
     Utils.checkNotNull(duration, "duration");
+    Utils.checkNotNull(eurobond, "eurobond");
     Utils.checkNotNull(firstCouponDate, "firstCouponDate");
     Utils.checkNotNull(fixedIncomeStatus, "fixedIncomeStatus");
     Utils.checkNotNull(fixedIncomeSubtype, "fixedIncomeSubtype");
@@ -203,14 +291,23 @@ public class FixedIncome {
     Utils.checkNotNull(issuer, "issuer");
     Utils.checkNotNull(lastCouponDate, "lastCouponDate");
     Utils.checkNotNull(maturityDate, "maturityDate");
+    Utils.checkNotNull(municipalAdministrativeArea, "municipalAdministrativeArea");
+    Utils.checkNotNull(municipalTaxableFederal, "municipalTaxableFederal");
     Utils.checkNotNull(nextCallDate, "nextCallDate");
+    Utils.checkNotNull(nextCallPrice, "nextCallPrice");
     Utils.checkNotNull(nextCouponDate, "nextCouponDate");
+    Utils.checkNotNull(originalMaturityDate, "originalMaturityDate");
     Utils.checkNotNull(parValue, "parValue");
     Utils.checkNotNull(perpetual, "perpetual");
+    Utils.checkNotNull(preRefunded, "preRefunded");
     Utils.checkNotNull(priceAtIssuance, "priceAtIssuance");
     Utils.checkNotNull(spRating, "spRating");
     Utils.checkNotNull(spRatingDate, "spRatingDate");
+    Utils.checkNotNull(structuredNote, "structuredNote");
     Utils.checkNotNull(underlyingSymbol, "underlyingSymbol");
+    Utils.checkNotNull(useOfProceeds, "useOfProceeds");
+    this.amtApplicable = amtApplicable;
+    this.bankQualified = bankQualified;
     this.callType = callType;
     this.callable = callable;
     this.convertible = convertible;
@@ -218,6 +315,7 @@ public class FixedIncome {
     this.couponRate = couponRate;
     this.couponType = couponType;
     this.duration = duration;
+    this.eurobond = eurobond;
     this.firstCouponDate = firstCouponDate;
     this.fixedIncomeStatus = fixedIncomeStatus;
     this.fixedIncomeSubtype = fixedIncomeSubtype;
@@ -228,24 +326,25 @@ public class FixedIncome {
     this.issuer = issuer;
     this.lastCouponDate = lastCouponDate;
     this.maturityDate = maturityDate;
+    this.municipalAdministrativeArea = municipalAdministrativeArea;
+    this.municipalTaxableFederal = municipalTaxableFederal;
     this.nextCallDate = nextCallDate;
+    this.nextCallPrice = nextCallPrice;
     this.nextCouponDate = nextCouponDate;
+    this.originalMaturityDate = originalMaturityDate;
     this.parValue = parValue;
     this.perpetual = perpetual;
+    this.preRefunded = preRefunded;
     this.priceAtIssuance = priceAtIssuance;
     this.spRating = spRating;
     this.spRatingDate = spRatingDate;
+    this.structuredNote = structuredNote;
     this.underlyingSymbol = underlyingSymbol;
+    this.useOfProceeds = useOfProceeds;
   }
 
   public FixedIncome() {
     this(
-        Optional.empty(),
-        Optional.empty(),
-        Optional.empty(),
-        Optional.empty(),
-        JsonNullable.undefined(),
-        Optional.empty(),
         JsonNullable.undefined(),
         JsonNullable.undefined(),
         Optional.empty(),
@@ -253,6 +352,18 @@ public class FixedIncome {
         Optional.empty(),
         Optional.empty(),
         JsonNullable.undefined(),
+        Optional.empty(),
+        JsonNullable.undefined(),
+        JsonNullable.undefined(),
+        JsonNullable.undefined(),
+        Optional.empty(),
+        Optional.empty(),
+        Optional.empty(),
+        Optional.empty(),
+        JsonNullable.undefined(),
+        JsonNullable.undefined(),
+        Optional.empty(),
+        JsonNullable.undefined(),
         JsonNullable.undefined(),
         Optional.empty(),
         JsonNullable.undefined(),
@@ -260,11 +371,30 @@ public class FixedIncome {
         JsonNullable.undefined(),
         JsonNullable.undefined(),
         JsonNullable.undefined(),
-        Optional.empty(),
         JsonNullable.undefined(),
         Optional.empty(),
         JsonNullable.undefined(),
+        JsonNullable.undefined(),
+        Optional.empty(),
+        JsonNullable.undefined(),
+        JsonNullable.undefined(),
+        Optional.empty(),
         Optional.empty());
+  }
+
+  /** Whether the bond's interest income is subject to the Alternative Minimum Tax (AMT). */
+  @JsonIgnore
+  public JsonNullable<Boolean> amtApplicable() {
+    return amtApplicable;
+  }
+
+  /**
+   * Whether the bond is bank qualified. A bank qualified bond is a type of municipal bond that
+   * meets certain criteria allowing banks to deduct the interest costs of carrying the bond.
+   */
+  @JsonIgnore
+  public JsonNullable<Boolean> bankQualified() {
+    return bankQualified;
   }
 
   /** The type of call */
@@ -321,6 +451,16 @@ public class FixedIncome {
   @JsonIgnore
   public JsonNullable<Duration> duration() {
     return (JsonNullable<Duration>) duration;
+  }
+
+  /**
+   * Whether the bond is a eurobond: a debt security issued in a currency other than that of the
+   * country or market in which it is issued, and cleared via Euroclear. May only be true when
+   * fixed_income_type is CORPORATE or CD.
+   */
+  @JsonIgnore
+  public JsonNullable<Boolean> eurobond() {
+    return eurobond;
   }
 
   /** date of first coupon */
@@ -391,6 +531,23 @@ public class FixedIncome {
     return (JsonNullable<MaturityDate>) maturityDate;
   }
 
+  /**
+   * Highest administrative subdivision (e.g. US state) of the issuing municipality, formatted as a
+   * two-letter USPS state abbreviation. Only specified for municipal bonds.
+   */
+  @JsonIgnore
+  public Optional<String> municipalAdministrativeArea() {
+    return municipalAdministrativeArea;
+  }
+
+  /**
+   * Whether a municipal bond is subject to US federal taxes. Only specified for municipal bonds.
+   */
+  @JsonIgnore
+  public JsonNullable<Boolean> municipalTaxableFederal() {
+    return municipalTaxableFederal;
+  }
+
   /** The date of the next call */
   @SuppressWarnings("unchecked")
   @JsonIgnore
@@ -398,11 +555,31 @@ public class FixedIncome {
     return (JsonNullable<NextCallDate>) nextCallDate;
   }
 
+  /**
+   * The price at which a callable bond can be redeemed on the next call date, as a percent of par
+   * (e.g. 102.5, never 1.025). Null if not callable.
+   */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public JsonNullable<NextCallPrice> nextCallPrice() {
+    return (JsonNullable<NextCallPrice>) nextCallPrice;
+  }
+
   /** Date of next coupon payment */
   @SuppressWarnings("unchecked")
   @JsonIgnore
   public JsonNullable<NextCouponDate> nextCouponDate() {
     return (JsonNullable<NextCouponDate>) nextCouponDate;
+  }
+
+  /**
+   * The original stated maturity date for a pre-refunded bond whose maturity_date holds the
+   * redemption date instead. Never overwrites maturity_date.
+   */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public JsonNullable<OriginalMaturityDate> originalMaturityDate() {
+    return (JsonNullable<OriginalMaturityDate>) originalMaturityDate;
   }
 
   /** The amount the issuer agrees to pay the investor upon maturity */
@@ -416,6 +593,15 @@ public class FixedIncome {
   @JsonIgnore
   public Optional<Boolean> perpetual() {
     return perpetual;
+  }
+
+  /**
+   * Whether the bond is pre-refunded/escrowed to maturity. If true, maturity_date holds the
+   * redemption date, not the original stated maturity (see original_maturity_date).
+   */
+  @JsonIgnore
+  public JsonNullable<Boolean> preRefunded() {
+    return preRefunded;
   }
 
   /** The price at which fixed income security was issued as a percentage of par value in % */
@@ -445,14 +631,63 @@ public class FixedIncome {
     return (JsonNullable<SpRatingDate>) spRatingDate;
   }
 
+  /**
+   * Whether the bond is a structured note: a debt security whose return is derived from an
+   * underlying asset, index, or embedded derivative rather than a conventional fixed coupon.
+   */
+  @JsonIgnore
+  public JsonNullable<Boolean> structuredNote() {
+    return structuredNote;
+  }
+
   /** The symbol for the issuer’s equity */
   @JsonIgnore
   public Optional<String> underlyingSymbol() {
     return underlyingSymbol;
   }
 
+  /** How the issuer will use the bond's proceeds. */
+  @JsonIgnore
+  public Optional<String> useOfProceeds() {
+    return useOfProceeds;
+  }
+
   public static Builder builder() {
     return new Builder();
+  }
+
+  /** Whether the bond's interest income is subject to the Alternative Minimum Tax (AMT). */
+  public FixedIncome withAmtApplicable(boolean amtApplicable) {
+    Utils.checkNotNull(amtApplicable, "amtApplicable");
+    this.amtApplicable = JsonNullable.of(amtApplicable);
+    return this;
+  }
+
+  /** Whether the bond's interest income is subject to the Alternative Minimum Tax (AMT). */
+  public FixedIncome withAmtApplicable(JsonNullable<Boolean> amtApplicable) {
+    Utils.checkNotNull(amtApplicable, "amtApplicable");
+    this.amtApplicable = amtApplicable;
+    return this;
+  }
+
+  /**
+   * Whether the bond is bank qualified. A bank qualified bond is a type of municipal bond that
+   * meets certain criteria allowing banks to deduct the interest costs of carrying the bond.
+   */
+  public FixedIncome withBankQualified(boolean bankQualified) {
+    Utils.checkNotNull(bankQualified, "bankQualified");
+    this.bankQualified = JsonNullable.of(bankQualified);
+    return this;
+  }
+
+  /**
+   * Whether the bond is bank qualified. A bank qualified bond is a type of municipal bond that
+   * meets certain criteria allowing banks to deduct the interest costs of carrying the bond.
+   */
+  public FixedIncome withBankQualified(JsonNullable<Boolean> bankQualified) {
+    Utils.checkNotNull(bankQualified, "bankQualified");
+    this.bankQualified = bankQualified;
+    return this;
   }
 
   /** The type of call */
@@ -568,6 +803,28 @@ public class FixedIncome {
   public FixedIncome withDuration(JsonNullable<? extends Duration> duration) {
     Utils.checkNotNull(duration, "duration");
     this.duration = duration;
+    return this;
+  }
+
+  /**
+   * Whether the bond is a eurobond: a debt security issued in a currency other than that of the
+   * country or market in which it is issued, and cleared via Euroclear. May only be true when
+   * fixed_income_type is CORPORATE or CD.
+   */
+  public FixedIncome withEurobond(boolean eurobond) {
+    Utils.checkNotNull(eurobond, "eurobond");
+    this.eurobond = JsonNullable.of(eurobond);
+    return this;
+  }
+
+  /**
+   * Whether the bond is a eurobond: a debt security issued in a currency other than that of the
+   * country or market in which it is issued, and cleared via Euroclear. May only be true when
+   * fixed_income_type is CORPORATE or CD.
+   */
+  public FixedIncome withEurobond(JsonNullable<Boolean> eurobond) {
+    Utils.checkNotNull(eurobond, "eurobond");
+    this.eurobond = eurobond;
     return this;
   }
 
@@ -713,6 +970,44 @@ public class FixedIncome {
     return this;
   }
 
+  /**
+   * Highest administrative subdivision (e.g. US state) of the issuing municipality, formatted as a
+   * two-letter USPS state abbreviation. Only specified for municipal bonds.
+   */
+  public FixedIncome withMunicipalAdministrativeArea(String municipalAdministrativeArea) {
+    Utils.checkNotNull(municipalAdministrativeArea, "municipalAdministrativeArea");
+    this.municipalAdministrativeArea = Optional.ofNullable(municipalAdministrativeArea);
+    return this;
+  }
+
+  /**
+   * Highest administrative subdivision (e.g. US state) of the issuing municipality, formatted as a
+   * two-letter USPS state abbreviation. Only specified for municipal bonds.
+   */
+  public FixedIncome withMunicipalAdministrativeArea(Optional<String> municipalAdministrativeArea) {
+    Utils.checkNotNull(municipalAdministrativeArea, "municipalAdministrativeArea");
+    this.municipalAdministrativeArea = municipalAdministrativeArea;
+    return this;
+  }
+
+  /**
+   * Whether a municipal bond is subject to US federal taxes. Only specified for municipal bonds.
+   */
+  public FixedIncome withMunicipalTaxableFederal(boolean municipalTaxableFederal) {
+    Utils.checkNotNull(municipalTaxableFederal, "municipalTaxableFederal");
+    this.municipalTaxableFederal = JsonNullable.of(municipalTaxableFederal);
+    return this;
+  }
+
+  /**
+   * Whether a municipal bond is subject to US federal taxes. Only specified for municipal bonds.
+   */
+  public FixedIncome withMunicipalTaxableFederal(JsonNullable<Boolean> municipalTaxableFederal) {
+    Utils.checkNotNull(municipalTaxableFederal, "municipalTaxableFederal");
+    this.municipalTaxableFederal = municipalTaxableFederal;
+    return this;
+  }
+
   /** The date of the next call */
   public FixedIncome withNextCallDate(NextCallDate nextCallDate) {
     Utils.checkNotNull(nextCallDate, "nextCallDate");
@@ -727,6 +1022,26 @@ public class FixedIncome {
     return this;
   }
 
+  /**
+   * The price at which a callable bond can be redeemed on the next call date, as a percent of par
+   * (e.g. 102.5, never 1.025). Null if not callable.
+   */
+  public FixedIncome withNextCallPrice(NextCallPrice nextCallPrice) {
+    Utils.checkNotNull(nextCallPrice, "nextCallPrice");
+    this.nextCallPrice = JsonNullable.of(nextCallPrice);
+    return this;
+  }
+
+  /**
+   * The price at which a callable bond can be redeemed on the next call date, as a percent of par
+   * (e.g. 102.5, never 1.025). Null if not callable.
+   */
+  public FixedIncome withNextCallPrice(JsonNullable<? extends NextCallPrice> nextCallPrice) {
+    Utils.checkNotNull(nextCallPrice, "nextCallPrice");
+    this.nextCallPrice = nextCallPrice;
+    return this;
+  }
+
   /** Date of next coupon payment */
   public FixedIncome withNextCouponDate(NextCouponDate nextCouponDate) {
     Utils.checkNotNull(nextCouponDate, "nextCouponDate");
@@ -738,6 +1053,27 @@ public class FixedIncome {
   public FixedIncome withNextCouponDate(JsonNullable<? extends NextCouponDate> nextCouponDate) {
     Utils.checkNotNull(nextCouponDate, "nextCouponDate");
     this.nextCouponDate = nextCouponDate;
+    return this;
+  }
+
+  /**
+   * The original stated maturity date for a pre-refunded bond whose maturity_date holds the
+   * redemption date instead. Never overwrites maturity_date.
+   */
+  public FixedIncome withOriginalMaturityDate(OriginalMaturityDate originalMaturityDate) {
+    Utils.checkNotNull(originalMaturityDate, "originalMaturityDate");
+    this.originalMaturityDate = JsonNullable.of(originalMaturityDate);
+    return this;
+  }
+
+  /**
+   * The original stated maturity date for a pre-refunded bond whose maturity_date holds the
+   * redemption date instead. Never overwrites maturity_date.
+   */
+  public FixedIncome withOriginalMaturityDate(
+      JsonNullable<? extends OriginalMaturityDate> originalMaturityDate) {
+    Utils.checkNotNull(originalMaturityDate, "originalMaturityDate");
+    this.originalMaturityDate = originalMaturityDate;
     return this;
   }
 
@@ -766,6 +1102,26 @@ public class FixedIncome {
   public FixedIncome withPerpetual(Optional<Boolean> perpetual) {
     Utils.checkNotNull(perpetual, "perpetual");
     this.perpetual = perpetual;
+    return this;
+  }
+
+  /**
+   * Whether the bond is pre-refunded/escrowed to maturity. If true, maturity_date holds the
+   * redemption date, not the original stated maturity (see original_maturity_date).
+   */
+  public FixedIncome withPreRefunded(boolean preRefunded) {
+    Utils.checkNotNull(preRefunded, "preRefunded");
+    this.preRefunded = JsonNullable.of(preRefunded);
+    return this;
+  }
+
+  /**
+   * Whether the bond is pre-refunded/escrowed to maturity. If true, maturity_date holds the
+   * redemption date, not the original stated maturity (see original_maturity_date).
+   */
+  public FixedIncome withPreRefunded(JsonNullable<Boolean> preRefunded) {
+    Utils.checkNotNull(preRefunded, "preRefunded");
+    this.preRefunded = preRefunded;
     return this;
   }
 
@@ -823,6 +1179,26 @@ public class FixedIncome {
     return this;
   }
 
+  /**
+   * Whether the bond is a structured note: a debt security whose return is derived from an
+   * underlying asset, index, or embedded derivative rather than a conventional fixed coupon.
+   */
+  public FixedIncome withStructuredNote(boolean structuredNote) {
+    Utils.checkNotNull(structuredNote, "structuredNote");
+    this.structuredNote = JsonNullable.of(structuredNote);
+    return this;
+  }
+
+  /**
+   * Whether the bond is a structured note: a debt security whose return is derived from an
+   * underlying asset, index, or embedded derivative rather than a conventional fixed coupon.
+   */
+  public FixedIncome withStructuredNote(JsonNullable<Boolean> structuredNote) {
+    Utils.checkNotNull(structuredNote, "structuredNote");
+    this.structuredNote = structuredNote;
+    return this;
+  }
+
   /** The symbol for the issuer’s equity */
   public FixedIncome withUnderlyingSymbol(String underlyingSymbol) {
     Utils.checkNotNull(underlyingSymbol, "underlyingSymbol");
@@ -837,6 +1213,20 @@ public class FixedIncome {
     return this;
   }
 
+  /** How the issuer will use the bond's proceeds. */
+  public FixedIncome withUseOfProceeds(String useOfProceeds) {
+    Utils.checkNotNull(useOfProceeds, "useOfProceeds");
+    this.useOfProceeds = Optional.ofNullable(useOfProceeds);
+    return this;
+  }
+
+  /** How the issuer will use the bond's proceeds. */
+  public FixedIncome withUseOfProceeds(Optional<String> useOfProceeds) {
+    Utils.checkNotNull(useOfProceeds, "useOfProceeds");
+    this.useOfProceeds = useOfProceeds;
+    return this;
+  }
+
   @Override
   public boolean equals(java.lang.Object o) {
     if (this == o) {
@@ -846,13 +1236,16 @@ public class FixedIncome {
       return false;
     }
     FixedIncome other = (FixedIncome) o;
-    return Utils.enhancedDeepEquals(this.callType, other.callType)
+    return Utils.enhancedDeepEquals(this.amtApplicable, other.amtApplicable)
+        && Utils.enhancedDeepEquals(this.bankQualified, other.bankQualified)
+        && Utils.enhancedDeepEquals(this.callType, other.callType)
         && Utils.enhancedDeepEquals(this.callable, other.callable)
         && Utils.enhancedDeepEquals(this.convertible, other.convertible)
         && Utils.enhancedDeepEquals(this.couponFrequency, other.couponFrequency)
         && Utils.enhancedDeepEquals(this.couponRate, other.couponRate)
         && Utils.enhancedDeepEquals(this.couponType, other.couponType)
         && Utils.enhancedDeepEquals(this.duration, other.duration)
+        && Utils.enhancedDeepEquals(this.eurobond, other.eurobond)
         && Utils.enhancedDeepEquals(this.firstCouponDate, other.firstCouponDate)
         && Utils.enhancedDeepEquals(this.fixedIncomeStatus, other.fixedIncomeStatus)
         && Utils.enhancedDeepEquals(this.fixedIncomeSubtype, other.fixedIncomeSubtype)
@@ -863,19 +1256,29 @@ public class FixedIncome {
         && Utils.enhancedDeepEquals(this.issuer, other.issuer)
         && Utils.enhancedDeepEquals(this.lastCouponDate, other.lastCouponDate)
         && Utils.enhancedDeepEquals(this.maturityDate, other.maturityDate)
+        && Utils.enhancedDeepEquals(
+            this.municipalAdministrativeArea, other.municipalAdministrativeArea)
+        && Utils.enhancedDeepEquals(this.municipalTaxableFederal, other.municipalTaxableFederal)
         && Utils.enhancedDeepEquals(this.nextCallDate, other.nextCallDate)
+        && Utils.enhancedDeepEquals(this.nextCallPrice, other.nextCallPrice)
         && Utils.enhancedDeepEquals(this.nextCouponDate, other.nextCouponDate)
+        && Utils.enhancedDeepEquals(this.originalMaturityDate, other.originalMaturityDate)
         && Utils.enhancedDeepEquals(this.parValue, other.parValue)
         && Utils.enhancedDeepEquals(this.perpetual, other.perpetual)
+        && Utils.enhancedDeepEquals(this.preRefunded, other.preRefunded)
         && Utils.enhancedDeepEquals(this.priceAtIssuance, other.priceAtIssuance)
         && Utils.enhancedDeepEquals(this.spRating, other.spRating)
         && Utils.enhancedDeepEquals(this.spRatingDate, other.spRatingDate)
-        && Utils.enhancedDeepEquals(this.underlyingSymbol, other.underlyingSymbol);
+        && Utils.enhancedDeepEquals(this.structuredNote, other.structuredNote)
+        && Utils.enhancedDeepEquals(this.underlyingSymbol, other.underlyingSymbol)
+        && Utils.enhancedDeepEquals(this.useOfProceeds, other.useOfProceeds);
   }
 
   @Override
   public int hashCode() {
     return Utils.enhancedHash(
+        amtApplicable,
+        bankQualified,
         callType,
         callable,
         convertible,
@@ -883,6 +1286,7 @@ public class FixedIncome {
         couponRate,
         couponType,
         duration,
+        eurobond,
         firstCouponDate,
         fixedIncomeStatus,
         fixedIncomeSubtype,
@@ -893,20 +1297,31 @@ public class FixedIncome {
         issuer,
         lastCouponDate,
         maturityDate,
+        municipalAdministrativeArea,
+        municipalTaxableFederal,
         nextCallDate,
+        nextCallPrice,
         nextCouponDate,
+        originalMaturityDate,
         parValue,
         perpetual,
+        preRefunded,
         priceAtIssuance,
         spRating,
         spRatingDate,
-        underlyingSymbol);
+        structuredNote,
+        underlyingSymbol,
+        useOfProceeds);
   }
 
   @Override
   public String toString() {
     return Utils.toString(
         FixedIncome.class,
+        "amtApplicable",
+        amtApplicable,
+        "bankQualified",
+        bankQualified,
         "callType",
         callType,
         "callable",
@@ -921,6 +1336,8 @@ public class FixedIncome {
         couponType,
         "duration",
         duration,
+        "eurobond",
+        eurobond,
         "firstCouponDate",
         firstCouponDate,
         "fixedIncomeStatus",
@@ -941,26 +1358,44 @@ public class FixedIncome {
         lastCouponDate,
         "maturityDate",
         maturityDate,
+        "municipalAdministrativeArea",
+        municipalAdministrativeArea,
+        "municipalTaxableFederal",
+        municipalTaxableFederal,
         "nextCallDate",
         nextCallDate,
+        "nextCallPrice",
+        nextCallPrice,
         "nextCouponDate",
         nextCouponDate,
+        "originalMaturityDate",
+        originalMaturityDate,
         "parValue",
         parValue,
         "perpetual",
         perpetual,
+        "preRefunded",
+        preRefunded,
         "priceAtIssuance",
         priceAtIssuance,
         "spRating",
         spRating,
         "spRatingDate",
         spRatingDate,
+        "structuredNote",
+        structuredNote,
         "underlyingSymbol",
-        underlyingSymbol);
+        underlyingSymbol,
+        "useOfProceeds",
+        useOfProceeds);
   }
 
   @SuppressWarnings("UnusedReturnValue")
   public static final class Builder {
+
+    private JsonNullable<Boolean> amtApplicable = JsonNullable.undefined();
+
+    private JsonNullable<Boolean> bankQualified = JsonNullable.undefined();
 
     private Optional<? extends CallType> callType = Optional.empty();
 
@@ -975,6 +1410,8 @@ public class FixedIncome {
     private Optional<? extends CouponType> couponType = Optional.empty();
 
     @Deprecated private JsonNullable<? extends Duration> duration = JsonNullable.undefined();
+
+    private JsonNullable<Boolean> eurobond = JsonNullable.undefined();
 
     private JsonNullable<? extends FirstCouponDate> firstCouponDate = JsonNullable.undefined();
 
@@ -996,13 +1433,24 @@ public class FixedIncome {
 
     private JsonNullable<? extends MaturityDate> maturityDate = JsonNullable.undefined();
 
+    private Optional<String> municipalAdministrativeArea = Optional.empty();
+
+    private JsonNullable<Boolean> municipalTaxableFederal = JsonNullable.undefined();
+
     private JsonNullable<? extends NextCallDate> nextCallDate = JsonNullable.undefined();
 
+    private JsonNullable<? extends NextCallPrice> nextCallPrice = JsonNullable.undefined();
+
     private JsonNullable<? extends NextCouponDate> nextCouponDate = JsonNullable.undefined();
+
+    private JsonNullable<? extends OriginalMaturityDate> originalMaturityDate =
+        JsonNullable.undefined();
 
     private JsonNullable<? extends ParValue> parValue = JsonNullable.undefined();
 
     private Optional<Boolean> perpetual = Optional.empty();
+
+    private JsonNullable<Boolean> preRefunded = JsonNullable.undefined();
 
     private JsonNullable<? extends PriceAtIssuance> priceAtIssuance = JsonNullable.undefined();
 
@@ -1010,10 +1458,48 @@ public class FixedIncome {
 
     private JsonNullable<? extends SpRatingDate> spRatingDate = JsonNullable.undefined();
 
+    private JsonNullable<Boolean> structuredNote = JsonNullable.undefined();
+
     private Optional<String> underlyingSymbol = Optional.empty();
+
+    private Optional<String> useOfProceeds = Optional.empty();
 
     private Builder() {
       // force use of static builder() method
+    }
+
+    /** Whether the bond's interest income is subject to the Alternative Minimum Tax (AMT). */
+    public Builder amtApplicable(boolean amtApplicable) {
+      Utils.checkNotNull(amtApplicable, "amtApplicable");
+      this.amtApplicable = JsonNullable.of(amtApplicable);
+      return this;
+    }
+
+    /** Whether the bond's interest income is subject to the Alternative Minimum Tax (AMT). */
+    public Builder amtApplicable(JsonNullable<Boolean> amtApplicable) {
+      Utils.checkNotNull(amtApplicable, "amtApplicable");
+      this.amtApplicable = amtApplicable;
+      return this;
+    }
+
+    /**
+     * Whether the bond is bank qualified. A bank qualified bond is a type of municipal bond that
+     * meets certain criteria allowing banks to deduct the interest costs of carrying the bond.
+     */
+    public Builder bankQualified(boolean bankQualified) {
+      Utils.checkNotNull(bankQualified, "bankQualified");
+      this.bankQualified = JsonNullable.of(bankQualified);
+      return this;
+    }
+
+    /**
+     * Whether the bond is bank qualified. A bank qualified bond is a type of municipal bond that
+     * meets certain criteria allowing banks to deduct the interest costs of carrying the bond.
+     */
+    public Builder bankQualified(JsonNullable<Boolean> bankQualified) {
+      Utils.checkNotNull(bankQualified, "bankQualified");
+      this.bankQualified = bankQualified;
+      return this;
     }
 
     /** The type of call */
@@ -1129,6 +1615,28 @@ public class FixedIncome {
     public Builder duration(JsonNullable<? extends Duration> duration) {
       Utils.checkNotNull(duration, "duration");
       this.duration = duration;
+      return this;
+    }
+
+    /**
+     * Whether the bond is a eurobond: a debt security issued in a currency other than that of the
+     * country or market in which it is issued, and cleared via Euroclear. May only be true when
+     * fixed_income_type is CORPORATE or CD.
+     */
+    public Builder eurobond(boolean eurobond) {
+      Utils.checkNotNull(eurobond, "eurobond");
+      this.eurobond = JsonNullable.of(eurobond);
+      return this;
+    }
+
+    /**
+     * Whether the bond is a eurobond: a debt security issued in a currency other than that of the
+     * country or market in which it is issued, and cleared via Euroclear. May only be true when
+     * fixed_income_type is CORPORATE or CD.
+     */
+    public Builder eurobond(JsonNullable<Boolean> eurobond) {
+      Utils.checkNotNull(eurobond, "eurobond");
+      this.eurobond = eurobond;
       return this;
     }
 
@@ -1272,6 +1780,44 @@ public class FixedIncome {
       return this;
     }
 
+    /**
+     * Highest administrative subdivision (e.g. US state) of the issuing municipality, formatted as
+     * a two-letter USPS state abbreviation. Only specified for municipal bonds.
+     */
+    public Builder municipalAdministrativeArea(String municipalAdministrativeArea) {
+      Utils.checkNotNull(municipalAdministrativeArea, "municipalAdministrativeArea");
+      this.municipalAdministrativeArea = Optional.ofNullable(municipalAdministrativeArea);
+      return this;
+    }
+
+    /**
+     * Highest administrative subdivision (e.g. US state) of the issuing municipality, formatted as
+     * a two-letter USPS state abbreviation. Only specified for municipal bonds.
+     */
+    public Builder municipalAdministrativeArea(Optional<String> municipalAdministrativeArea) {
+      Utils.checkNotNull(municipalAdministrativeArea, "municipalAdministrativeArea");
+      this.municipalAdministrativeArea = municipalAdministrativeArea;
+      return this;
+    }
+
+    /**
+     * Whether a municipal bond is subject to US federal taxes. Only specified for municipal bonds.
+     */
+    public Builder municipalTaxableFederal(boolean municipalTaxableFederal) {
+      Utils.checkNotNull(municipalTaxableFederal, "municipalTaxableFederal");
+      this.municipalTaxableFederal = JsonNullable.of(municipalTaxableFederal);
+      return this;
+    }
+
+    /**
+     * Whether a municipal bond is subject to US federal taxes. Only specified for municipal bonds.
+     */
+    public Builder municipalTaxableFederal(JsonNullable<Boolean> municipalTaxableFederal) {
+      Utils.checkNotNull(municipalTaxableFederal, "municipalTaxableFederal");
+      this.municipalTaxableFederal = municipalTaxableFederal;
+      return this;
+    }
+
     /** The date of the next call */
     public Builder nextCallDate(NextCallDate nextCallDate) {
       Utils.checkNotNull(nextCallDate, "nextCallDate");
@@ -1286,6 +1832,26 @@ public class FixedIncome {
       return this;
     }
 
+    /**
+     * The price at which a callable bond can be redeemed on the next call date, as a percent of par
+     * (e.g. 102.5, never 1.025). Null if not callable.
+     */
+    public Builder nextCallPrice(NextCallPrice nextCallPrice) {
+      Utils.checkNotNull(nextCallPrice, "nextCallPrice");
+      this.nextCallPrice = JsonNullable.of(nextCallPrice);
+      return this;
+    }
+
+    /**
+     * The price at which a callable bond can be redeemed on the next call date, as a percent of par
+     * (e.g. 102.5, never 1.025). Null if not callable.
+     */
+    public Builder nextCallPrice(JsonNullable<? extends NextCallPrice> nextCallPrice) {
+      Utils.checkNotNull(nextCallPrice, "nextCallPrice");
+      this.nextCallPrice = nextCallPrice;
+      return this;
+    }
+
     /** Date of next coupon payment */
     public Builder nextCouponDate(NextCouponDate nextCouponDate) {
       Utils.checkNotNull(nextCouponDate, "nextCouponDate");
@@ -1297,6 +1863,27 @@ public class FixedIncome {
     public Builder nextCouponDate(JsonNullable<? extends NextCouponDate> nextCouponDate) {
       Utils.checkNotNull(nextCouponDate, "nextCouponDate");
       this.nextCouponDate = nextCouponDate;
+      return this;
+    }
+
+    /**
+     * The original stated maturity date for a pre-refunded bond whose maturity_date holds the
+     * redemption date instead. Never overwrites maturity_date.
+     */
+    public Builder originalMaturityDate(OriginalMaturityDate originalMaturityDate) {
+      Utils.checkNotNull(originalMaturityDate, "originalMaturityDate");
+      this.originalMaturityDate = JsonNullable.of(originalMaturityDate);
+      return this;
+    }
+
+    /**
+     * The original stated maturity date for a pre-refunded bond whose maturity_date holds the
+     * redemption date instead. Never overwrites maturity_date.
+     */
+    public Builder originalMaturityDate(
+        JsonNullable<? extends OriginalMaturityDate> originalMaturityDate) {
+      Utils.checkNotNull(originalMaturityDate, "originalMaturityDate");
+      this.originalMaturityDate = originalMaturityDate;
       return this;
     }
 
@@ -1325,6 +1912,26 @@ public class FixedIncome {
     public Builder perpetual(Optional<Boolean> perpetual) {
       Utils.checkNotNull(perpetual, "perpetual");
       this.perpetual = perpetual;
+      return this;
+    }
+
+    /**
+     * Whether the bond is pre-refunded/escrowed to maturity. If true, maturity_date holds the
+     * redemption date, not the original stated maturity (see original_maturity_date).
+     */
+    public Builder preRefunded(boolean preRefunded) {
+      Utils.checkNotNull(preRefunded, "preRefunded");
+      this.preRefunded = JsonNullable.of(preRefunded);
+      return this;
+    }
+
+    /**
+     * Whether the bond is pre-refunded/escrowed to maturity. If true, maturity_date holds the
+     * redemption date, not the original stated maturity (see original_maturity_date).
+     */
+    public Builder preRefunded(JsonNullable<Boolean> preRefunded) {
+      Utils.checkNotNull(preRefunded, "preRefunded");
+      this.preRefunded = preRefunded;
       return this;
     }
 
@@ -1382,6 +1989,26 @@ public class FixedIncome {
       return this;
     }
 
+    /**
+     * Whether the bond is a structured note: a debt security whose return is derived from an
+     * underlying asset, index, or embedded derivative rather than a conventional fixed coupon.
+     */
+    public Builder structuredNote(boolean structuredNote) {
+      Utils.checkNotNull(structuredNote, "structuredNote");
+      this.structuredNote = JsonNullable.of(structuredNote);
+      return this;
+    }
+
+    /**
+     * Whether the bond is a structured note: a debt security whose return is derived from an
+     * underlying asset, index, or embedded derivative rather than a conventional fixed coupon.
+     */
+    public Builder structuredNote(JsonNullable<Boolean> structuredNote) {
+      Utils.checkNotNull(structuredNote, "structuredNote");
+      this.structuredNote = structuredNote;
+      return this;
+    }
+
     /** The symbol for the issuer’s equity */
     public Builder underlyingSymbol(String underlyingSymbol) {
       Utils.checkNotNull(underlyingSymbol, "underlyingSymbol");
@@ -1396,9 +2023,25 @@ public class FixedIncome {
       return this;
     }
 
+    /** How the issuer will use the bond's proceeds. */
+    public Builder useOfProceeds(String useOfProceeds) {
+      Utils.checkNotNull(useOfProceeds, "useOfProceeds");
+      this.useOfProceeds = Optional.ofNullable(useOfProceeds);
+      return this;
+    }
+
+    /** How the issuer will use the bond's proceeds. */
+    public Builder useOfProceeds(Optional<String> useOfProceeds) {
+      Utils.checkNotNull(useOfProceeds, "useOfProceeds");
+      this.useOfProceeds = useOfProceeds;
+      return this;
+    }
+
     public FixedIncome build() {
 
       return new FixedIncome(
+          amtApplicable,
+          bankQualified,
           callType,
           callable,
           convertible,
@@ -1406,6 +2049,7 @@ public class FixedIncome {
           couponRate,
           couponType,
           duration,
+          eurobond,
           firstCouponDate,
           fixedIncomeStatus,
           fixedIncomeSubtype,
@@ -1416,14 +2060,21 @@ public class FixedIncome {
           issuer,
           lastCouponDate,
           maturityDate,
+          municipalAdministrativeArea,
+          municipalTaxableFederal,
           nextCallDate,
+          nextCallPrice,
           nextCouponDate,
+          originalMaturityDate,
           parValue,
           perpetual,
+          preRefunded,
           priceAtIssuance,
           spRating,
           spRatingDate,
-          underlyingSymbol);
+          structuredNote,
+          underlyingSymbol,
+          useOfProceeds);
     }
   }
 }

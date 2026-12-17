@@ -91,6 +91,8 @@ public class RegistrationType {
       new RegistrationType("FUTURES_REGISTRATION");
   public static final RegistrationType CUSTODIAL_ROTH_IRA_REGISTRATION =
       new RegistrationType("CUSTODIAL_ROTH_IRA_REGISTRATION");
+  public static final RegistrationType HOLDINGS_GROUP_REGISTRATION =
+      new RegistrationType("HOLDINGS_GROUP_REGISTRATION");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -183,6 +185,7 @@ public class RegistrationType {
     map.put("CUSTODIAL_REGISTRATION", CUSTODIAL_REGISTRATION);
     map.put("FUTURES_REGISTRATION", FUTURES_REGISTRATION);
     map.put("CUSTODIAL_ROTH_IRA_REGISTRATION", CUSTODIAL_ROTH_IRA_REGISTRATION);
+    map.put("HOLDINGS_GROUP_REGISTRATION", HOLDINGS_GROUP_REGISTRATION);
     return map;
   }
 
@@ -225,6 +228,7 @@ public class RegistrationType {
     map.put("FUTURES_REGISTRATION", RegistrationTypeEnum.FUTURES_REGISTRATION);
     map.put(
         "CUSTODIAL_ROTH_IRA_REGISTRATION", RegistrationTypeEnum.CUSTODIAL_ROTH_IRA_REGISTRATION);
+    map.put("HOLDINGS_GROUP_REGISTRATION", RegistrationTypeEnum.HOLDINGS_GROUP_REGISTRATION);
     return map;
   }
 
@@ -283,6 +287,7 @@ public class RegistrationType {
     CUSTODIAL_REGISTRATION("CUSTODIAL_REGISTRATION"),
     FUTURES_REGISTRATION("FUTURES_REGISTRATION"),
     CUSTODIAL_ROTH_IRA_REGISTRATION("CUSTODIAL_ROTH_IRA_REGISTRATION"),
+    HOLDINGS_GROUP_REGISTRATION("HOLDINGS_GROUP_REGISTRATION"),
     ;
 
     private final String value;

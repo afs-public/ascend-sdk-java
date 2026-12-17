@@ -36,8 +36,7 @@ public class SearchClosedLotsRequestCreate {
   /**
    * The security identifiers (see identifier_type) to filter closed lots for one or more
    * securities. If not specified, closed lots meeting all other request criteria are returned
-   * regardless of security. (-- api-linter: core::0140::abbreviations=disabled
-   * aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+   * regardless of security.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("identifier")
@@ -45,8 +44,7 @@ public class SearchClosedLotsRequestCreate {
 
   /**
    * The type of the identifier provided in the identifier field. Please include an identifier_type
-   * if you are using an identifier. (-- api-linter: core::0140::abbreviations=disabled
-   * aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+   * if you are using an identifier.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("identifier_type")
@@ -143,8 +141,7 @@ public class SearchClosedLotsRequestCreate {
   /**
    * The security identifiers (see identifier_type) to filter closed lots for one or more
    * securities. If not specified, closed lots meeting all other request criteria are returned
-   * regardless of security. (-- api-linter: core::0140::abbreviations=disabled
-   * aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+   * regardless of security.
    */
   @JsonIgnore
   public Optional<String> identifier() {
@@ -153,8 +150,7 @@ public class SearchClosedLotsRequestCreate {
 
   /**
    * The type of the identifier provided in the identifier field. Please include an identifier_type
-   * if you are using an identifier. (-- api-linter: core::0140::abbreviations=disabled
-   * aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+   * if you are using an identifier.
    */
   @SuppressWarnings("unchecked")
   @JsonIgnore
@@ -245,8 +241,7 @@ public class SearchClosedLotsRequestCreate {
   /**
    * The security identifiers (see identifier_type) to filter closed lots for one or more
    * securities. If not specified, closed lots meeting all other request criteria are returned
-   * regardless of security. (-- api-linter: core::0140::abbreviations=disabled
-   * aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+   * regardless of security.
    */
   public SearchClosedLotsRequestCreate withIdentifier(String identifier) {
     Utils.checkNotNull(identifier, "identifier");
@@ -257,8 +252,7 @@ public class SearchClosedLotsRequestCreate {
   /**
    * The security identifiers (see identifier_type) to filter closed lots for one or more
    * securities. If not specified, closed lots meeting all other request criteria are returned
-   * regardless of security. (-- api-linter: core::0140::abbreviations=disabled
-   * aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+   * regardless of security.
    */
   public SearchClosedLotsRequestCreate withIdentifier(Optional<String> identifier) {
     Utils.checkNotNull(identifier, "identifier");
@@ -268,8 +262,7 @@ public class SearchClosedLotsRequestCreate {
 
   /**
    * The type of the identifier provided in the identifier field. Please include an identifier_type
-   * if you are using an identifier. (-- api-linter: core::0140::abbreviations=disabled
-   * aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+   * if you are using an identifier.
    */
   public SearchClosedLotsRequestCreate withIdentifierType(
       SearchClosedLotsRequestCreateIdentifierType identifierType) {
@@ -280,8 +273,7 @@ public class SearchClosedLotsRequestCreate {
 
   /**
    * The type of the identifier provided in the identifier field. Please include an identifier_type
-   * if you are using an identifier. (-- api-linter: core::0140::abbreviations=disabled
-   * aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+   * if you are using an identifier.
    */
   public SearchClosedLotsRequestCreate withIdentifierType(
       Optional<? extends SearchClosedLotsRequestCreateIdentifierType> identifierType) {
@@ -473,8 +465,7 @@ public class SearchClosedLotsRequestCreate {
     /**
      * The security identifiers (see identifier_type) to filter closed lots for one or more
      * securities. If not specified, closed lots meeting all other request criteria are returned
-     * regardless of security. (-- api-linter: core::0140::abbreviations=disabled
-     * aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+     * regardless of security.
      */
     public Builder identifier(String identifier) {
       Utils.checkNotNull(identifier, "identifier");
@@ -485,8 +476,7 @@ public class SearchClosedLotsRequestCreate {
     /**
      * The security identifiers (see identifier_type) to filter closed lots for one or more
      * securities. If not specified, closed lots meeting all other request criteria are returned
-     * regardless of security. (-- api-linter: core::0140::abbreviations=disabled
-     * aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+     * regardless of security.
      */
     public Builder identifier(Optional<String> identifier) {
       Utils.checkNotNull(identifier, "identifier");
@@ -496,9 +486,7 @@ public class SearchClosedLotsRequestCreate {
 
     /**
      * The type of the identifier provided in the identifier field. Please include an
-     * identifier_type if you are using an identifier. (-- api-linter:
-     * core::0140::abbreviations=disabled aip.dev/not-precedent: Aligning with apex api standard for
-     * identifiers)
+     * identifier_type if you are using an identifier.
      */
     public Builder identifierType(SearchClosedLotsRequestCreateIdentifierType identifierType) {
       Utils.checkNotNull(identifierType, "identifierType");
@@ -508,9 +496,7 @@ public class SearchClosedLotsRequestCreate {
 
     /**
      * The type of the identifier provided in the identifier field. Please include an
-     * identifier_type if you are using an identifier. (-- api-linter:
-     * core::0140::abbreviations=disabled aip.dev/not-precedent: Aligning with apex api standard for
-     * identifiers)
+     * identifier_type if you are using an identifier.
      */
     public Builder identifierType(
         Optional<? extends SearchClosedLotsRequestCreateIdentifierType> identifierType) {

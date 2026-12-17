@@ -15,7 +15,7 @@ import java.util.Optional;
  * AlternativeOrderQuantity
  *
  * <p>The requested quantity of shares for the order. - Orders can specify only one of `full`,
- * `notional_value`, or `quantity`. - Only relevant to redemption orders. - The value must be
+ * `notional_value`, or `quantity`. - May only be set for redemption orders. - The value must be
  * positive. - Note that the issuer may allow only an order for less than the requested quantity.
  */
 public class AlternativeOrderQuantity {

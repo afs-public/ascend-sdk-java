@@ -114,6 +114,14 @@ public class EntryRedemptionFullSubtype {
       new EntryRedemptionFullSubtype("INTERIM_PAYMENT");
   public static final EntryRedemptionFullSubtype FINAL_PAYMENT =
       new EntryRedemptionFullSubtype("FINAL_PAYMENT");
+  public static final EntryRedemptionFullSubtype FULL_PREREFUNDING =
+      new EntryRedemptionFullSubtype("FULL_PREREFUNDING");
+  public static final EntryRedemptionFullSubtype PARTIAL_PREREFUNDING =
+      new EntryRedemptionFullSubtype("PARTIAL_PREREFUNDING");
+  public static final EntryRedemptionFullSubtype PARTIAL_DEFEASANCE =
+      new EntryRedemptionFullSubtype("PARTIAL_DEFEASANCE");
+  public static final EntryRedemptionFullSubtype SELF_TENDER =
+      new EntryRedemptionFullSubtype("SELF_TENDER");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -217,6 +225,10 @@ public class EntryRedemptionFullSubtype {
     map.put("REDEMPTION_OF_WARRANTS", REDEMPTION_OF_WARRANTS);
     map.put("INTERIM_PAYMENT", INTERIM_PAYMENT);
     map.put("FINAL_PAYMENT", FINAL_PAYMENT);
+    map.put("FULL_PREREFUNDING", FULL_PREREFUNDING);
+    map.put("PARTIAL_PREREFUNDING", PARTIAL_PREREFUNDING);
+    map.put("PARTIAL_DEFEASANCE", PARTIAL_DEFEASANCE);
+    map.put("SELF_TENDER", SELF_TENDER);
     return map;
   }
 
@@ -281,6 +293,10 @@ public class EntryRedemptionFullSubtype {
     map.put("REDEMPTION_OF_WARRANTS", EntryRedemptionFullSubtypeEnum.REDEMPTION_OF_WARRANTS);
     map.put("INTERIM_PAYMENT", EntryRedemptionFullSubtypeEnum.INTERIM_PAYMENT);
     map.put("FINAL_PAYMENT", EntryRedemptionFullSubtypeEnum.FINAL_PAYMENT);
+    map.put("FULL_PREREFUNDING", EntryRedemptionFullSubtypeEnum.FULL_PREREFUNDING);
+    map.put("PARTIAL_PREREFUNDING", EntryRedemptionFullSubtypeEnum.PARTIAL_PREREFUNDING);
+    map.put("PARTIAL_DEFEASANCE", EntryRedemptionFullSubtypeEnum.PARTIAL_DEFEASANCE);
+    map.put("SELF_TENDER", EntryRedemptionFullSubtypeEnum.SELF_TENDER);
     return map;
   }
 
@@ -351,6 +367,10 @@ public class EntryRedemptionFullSubtype {
     REDEMPTION_OF_WARRANTS("REDEMPTION_OF_WARRANTS"),
     INTERIM_PAYMENT("INTERIM_PAYMENT"),
     FINAL_PAYMENT("FINAL_PAYMENT"),
+    FULL_PREREFUNDING("FULL_PREREFUNDING"),
+    PARTIAL_PREREFUNDING("PARTIAL_PREREFUNDING"),
+    PARTIAL_DEFEASANCE("PARTIAL_DEFEASANCE"),
+    SELF_TENDER("SELF_TENDER"),
     ;
 
     private final String value;

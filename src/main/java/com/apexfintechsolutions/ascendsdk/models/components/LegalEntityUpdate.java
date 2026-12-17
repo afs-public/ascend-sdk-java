@@ -224,7 +224,10 @@ public class LegalEntityUpdate {
   @JsonProperty("subject_to_backup_withholding")
   private Optional<Boolean> subjectToBackupWithholding;
 
-  /** The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type */
+  /**
+   * The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type; Input only
+   * - this field is omitted from all responses; reads return `tax_id_last_four` instead.
+   */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("tax_id")
   private Optional<String> taxId;
@@ -615,7 +618,10 @@ public class LegalEntityUpdate {
     return subjectToBackupWithholding;
   }
 
-  /** The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type */
+  /**
+   * The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type; Input only
+   * - this field is omitted from all responses; reads return `tax_id_last_four` instead.
+   */
   @JsonIgnore
   public Optional<String> taxId() {
     return taxId;
@@ -1169,14 +1175,20 @@ public class LegalEntityUpdate {
     return this;
   }
 
-  /** The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type */
+  /**
+   * The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type; Input only
+   * - this field is omitted from all responses; reads return `tax_id_last_four` instead.
+   */
   public LegalEntityUpdate withTaxId(String taxId) {
     Utils.checkNotNull(taxId, "taxId");
     this.taxId = Optional.ofNullable(taxId);
     return this;
   }
 
-  /** The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type */
+  /**
+   * The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type; Input only
+   * - this field is omitted from all responses; reads return `tax_id_last_four` instead.
+   */
   public LegalEntityUpdate withTaxId(Optional<String> taxId) {
     Utils.checkNotNull(taxId, "taxId");
     this.taxId = taxId;
@@ -1954,14 +1966,20 @@ public class LegalEntityUpdate {
       return this;
     }
 
-    /** The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type */
+    /**
+     * The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type; Input
+     * only - this field is omitted from all responses; reads return `tax_id_last_four` instead.
+     */
     public Builder taxId(String taxId) {
       Utils.checkNotNull(taxId, "taxId");
       this.taxId = Optional.ofNullable(taxId);
       return this;
     }
 
-    /** The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type */
+    /**
+     * The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type; Input
+     * only - this field is omitted from all responses; reads return `tax_id_last_four` instead.
+     */
     public Builder taxId(Optional<String> taxId) {
       Utils.checkNotNull(taxId, "taxId");
       this.taxId = taxId;

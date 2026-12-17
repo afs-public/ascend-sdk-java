@@ -10,6 +10,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Optional;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * Withdrawal
@@ -52,6 +53,14 @@ public class Withdrawal {
   private Optional<Integer> distributionYear;
 
   /**
+   * Additional years associated with a removal of excess distribution. Populated when
+   * distribution_type is EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE or NET_INCOME_ATTRIBUTABLE
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("excess_removal")
+  private JsonNullable<? extends ExcessRemoval> excessRemoval;
+
+  /**
    * Unique tracking number provided to allow tracking a wire transfer from the initiating bank to
    * the receiving bank
    */
@@ -91,6 +100,7 @@ public class Withdrawal {
       @JsonProperty("destination_institution") Optional<String> destinationInstitution,
       @JsonProperty("distribution_type") Optional<? extends EntryDistributionType> distributionType,
       @JsonProperty("distribution_year") Optional<Integer> distributionYear,
+      @JsonProperty("excess_removal") JsonNullable<? extends ExcessRemoval> excessRemoval,
       @JsonProperty("fed_reference_number") Optional<String> fedReferenceNumber,
       @JsonProperty("originating_institution") Optional<String> originatingInstitution,
       @JsonProperty("periodic") Optional<Boolean> periodic,
@@ -103,6 +113,7 @@ public class Withdrawal {
     Utils.checkNotNull(destinationInstitution, "destinationInstitution");
     Utils.checkNotNull(distributionType, "distributionType");
     Utils.checkNotNull(distributionYear, "distributionYear");
+    Utils.checkNotNull(excessRemoval, "excessRemoval");
     Utils.checkNotNull(fedReferenceNumber, "fedReferenceNumber");
     Utils.checkNotNull(originatingInstitution, "originatingInstitution");
     Utils.checkNotNull(periodic, "periodic");
@@ -115,6 +126,7 @@ public class Withdrawal {
     this.destinationInstitution = destinationInstitution;
     this.distributionType = distributionType;
     this.distributionYear = distributionYear;
+    this.excessRemoval = excessRemoval;
     this.fedReferenceNumber = fedReferenceNumber;
     this.originatingInstitution = originatingInstitution;
     this.periodic = periodic;
@@ -131,6 +143,7 @@ public class Withdrawal {
         Optional.empty(),
         Optional.empty(),
         Optional.empty(),
+        JsonNullable.undefined(),
         Optional.empty(),
         Optional.empty(),
         Optional.empty(),
@@ -177,6 +190,16 @@ public class Withdrawal {
   @JsonIgnore
   public Optional<Integer> distributionYear() {
     return distributionYear;
+  }
+
+  /**
+   * Additional years associated with a removal of excess distribution. Populated when
+   * distribution_type is EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE or NET_INCOME_ATTRIBUTABLE
+   */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public JsonNullable<ExcessRemoval> excessRemoval() {
+    return (JsonNullable<ExcessRemoval>) excessRemoval;
   }
 
   /**
@@ -315,6 +338,26 @@ public class Withdrawal {
   }
 
   /**
+   * Additional years associated with a removal of excess distribution. Populated when
+   * distribution_type is EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE or NET_INCOME_ATTRIBUTABLE
+   */
+  public Withdrawal withExcessRemoval(ExcessRemoval excessRemoval) {
+    Utils.checkNotNull(excessRemoval, "excessRemoval");
+    this.excessRemoval = JsonNullable.of(excessRemoval);
+    return this;
+  }
+
+  /**
+   * Additional years associated with a removal of excess distribution. Populated when
+   * distribution_type is EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE or NET_INCOME_ATTRIBUTABLE
+   */
+  public Withdrawal withExcessRemoval(JsonNullable<? extends ExcessRemoval> excessRemoval) {
+    Utils.checkNotNull(excessRemoval, "excessRemoval");
+    this.excessRemoval = excessRemoval;
+    return this;
+  }
+
+  /**
    * Unique tracking number provided to allow tracking a wire transfer from the initiating bank to
    * the receiving bank
    */
@@ -417,6 +460,7 @@ public class Withdrawal {
         && Utils.enhancedDeepEquals(this.destinationInstitution, other.destinationInstitution)
         && Utils.enhancedDeepEquals(this.distributionType, other.distributionType)
         && Utils.enhancedDeepEquals(this.distributionYear, other.distributionYear)
+        && Utils.enhancedDeepEquals(this.excessRemoval, other.excessRemoval)
         && Utils.enhancedDeepEquals(this.fedReferenceNumber, other.fedReferenceNumber)
         && Utils.enhancedDeepEquals(this.originatingInstitution, other.originatingInstitution)
         && Utils.enhancedDeepEquals(this.periodic, other.periodic)
@@ -434,6 +478,7 @@ public class Withdrawal {
         destinationInstitution,
         distributionType,
         distributionYear,
+        excessRemoval,
         fedReferenceNumber,
         originatingInstitution,
         periodic,
@@ -458,6 +503,8 @@ public class Withdrawal {
         distributionType,
         "distributionYear",
         distributionYear,
+        "excessRemoval",
+        excessRemoval,
         "fedReferenceNumber",
         fedReferenceNumber,
         "originatingInstitution",
@@ -486,6 +533,8 @@ public class Withdrawal {
     private Optional<? extends EntryDistributionType> distributionType = Optional.empty();
 
     private Optional<Integer> distributionYear = Optional.empty();
+
+    private JsonNullable<? extends ExcessRemoval> excessRemoval = JsonNullable.undefined();
 
     private Optional<String> fedReferenceNumber = Optional.empty();
 
@@ -594,6 +643,28 @@ public class Withdrawal {
     }
 
     /**
+     * Additional years associated with a removal of excess distribution. Populated when
+     * distribution_type is EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE or
+     * NET_INCOME_ATTRIBUTABLE
+     */
+    public Builder excessRemoval(ExcessRemoval excessRemoval) {
+      Utils.checkNotNull(excessRemoval, "excessRemoval");
+      this.excessRemoval = JsonNullable.of(excessRemoval);
+      return this;
+    }
+
+    /**
+     * Additional years associated with a removal of excess distribution. Populated when
+     * distribution_type is EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE or
+     * NET_INCOME_ATTRIBUTABLE
+     */
+    public Builder excessRemoval(JsonNullable<? extends ExcessRemoval> excessRemoval) {
+      Utils.checkNotNull(excessRemoval, "excessRemoval");
+      this.excessRemoval = excessRemoval;
+      return this;
+    }
+
+    /**
      * Unique tracking number provided to allow tracking a wire transfer from the initiating bank to
      * the receiving bank
      */
@@ -694,6 +765,7 @@ public class Withdrawal {
           destinationInstitution,
           distributionType,
           distributionYear,
+          excessRemoval,
           fedReferenceNumber,
           originatingInstitution,
           periodic,

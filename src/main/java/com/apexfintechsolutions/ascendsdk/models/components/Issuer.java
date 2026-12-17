@@ -39,7 +39,10 @@ public class Issuer {
   @JsonProperty("incorporated_region_code")
   private Optional<String> incorporatedRegionCode;
 
-  /** The issuer’s mailing address. */
+  /**
+   * The issuer’s mailing address. Only address_lines, locality (city), administrative_area (state),
+   * and postal_code are populated; other PostalAddress fields are not set.
+   */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("mailing_address")
   private JsonNullable<? extends AlternativeInvestmentMailingAddress> mailingAddress;
@@ -54,7 +57,10 @@ public class Issuer {
   @JsonProperty("phone_numbers")
   private Optional<? extends List<PhoneNumber>> phoneNumbers;
 
-  /** The issuer’s physical address. */
+  /**
+   * The issuer’s physical address. Only address_lines, locality (city), administrative_area
+   * (state), and postal_code are populated; other PostalAddress fields are not set.
+   */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("physical_address")
   private JsonNullable<? extends PhysicalAddress> physicalAddress;
@@ -154,7 +160,10 @@ public class Issuer {
     return incorporatedRegionCode;
   }
 
-  /** The issuer’s mailing address. */
+  /**
+   * The issuer’s mailing address. Only address_lines, locality (city), administrative_area (state),
+   * and postal_code are populated; other PostalAddress fields are not set.
+   */
   @SuppressWarnings("unchecked")
   @JsonIgnore
   public JsonNullable<AlternativeInvestmentMailingAddress> mailingAddress() {
@@ -175,7 +184,10 @@ public class Issuer {
     return (Optional<List<PhoneNumber>>) phoneNumbers;
   }
 
-  /** The issuer’s physical address. */
+  /**
+   * The issuer’s physical address. Only address_lines, locality (city), administrative_area
+   * (state), and postal_code are populated; other PostalAddress fields are not set.
+   */
   @SuppressWarnings("unchecked")
   @JsonIgnore
   public JsonNullable<PhysicalAddress> physicalAddress() {
@@ -263,14 +275,20 @@ public class Issuer {
     return this;
   }
 
-  /** The issuer’s mailing address. */
+  /**
+   * The issuer’s mailing address. Only address_lines, locality (city), administrative_area (state),
+   * and postal_code are populated; other PostalAddress fields are not set.
+   */
   public Issuer withMailingAddress(AlternativeInvestmentMailingAddress mailingAddress) {
     Utils.checkNotNull(mailingAddress, "mailingAddress");
     this.mailingAddress = JsonNullable.of(mailingAddress);
     return this;
   }
 
-  /** The issuer’s mailing address. */
+  /**
+   * The issuer’s mailing address. Only address_lines, locality (city), administrative_area (state),
+   * and postal_code are populated; other PostalAddress fields are not set.
+   */
   public Issuer withMailingAddress(
       JsonNullable<? extends AlternativeInvestmentMailingAddress> mailingAddress) {
     Utils.checkNotNull(mailingAddress, "mailingAddress");
@@ -306,14 +324,20 @@ public class Issuer {
     return this;
   }
 
-  /** The issuer’s physical address. */
+  /**
+   * The issuer’s physical address. Only address_lines, locality (city), administrative_area
+   * (state), and postal_code are populated; other PostalAddress fields are not set.
+   */
   public Issuer withPhysicalAddress(PhysicalAddress physicalAddress) {
     Utils.checkNotNull(physicalAddress, "physicalAddress");
     this.physicalAddress = JsonNullable.of(physicalAddress);
     return this;
   }
 
-  /** The issuer’s physical address. */
+  /**
+   * The issuer’s physical address. Only address_lines, locality (city), administrative_area
+   * (state), and postal_code are populated; other PostalAddress fields are not set.
+   */
   public Issuer withPhysicalAddress(JsonNullable<? extends PhysicalAddress> physicalAddress) {
     Utils.checkNotNull(physicalAddress, "physicalAddress");
     this.physicalAddress = physicalAddress;
@@ -517,14 +541,20 @@ public class Issuer {
       return this;
     }
 
-    /** The issuer’s mailing address. */
+    /**
+     * The issuer’s mailing address. Only address_lines, locality (city), administrative_area
+     * (state), and postal_code are populated; other PostalAddress fields are not set.
+     */
     public Builder mailingAddress(AlternativeInvestmentMailingAddress mailingAddress) {
       Utils.checkNotNull(mailingAddress, "mailingAddress");
       this.mailingAddress = JsonNullable.of(mailingAddress);
       return this;
     }
 
-    /** The issuer’s mailing address. */
+    /**
+     * The issuer’s mailing address. Only address_lines, locality (city), administrative_area
+     * (state), and postal_code are populated; other PostalAddress fields are not set.
+     */
     public Builder mailingAddress(
         JsonNullable<? extends AlternativeInvestmentMailingAddress> mailingAddress) {
       Utils.checkNotNull(mailingAddress, "mailingAddress");
@@ -560,14 +590,20 @@ public class Issuer {
       return this;
     }
 
-    /** The issuer’s physical address. */
+    /**
+     * The issuer’s physical address. Only address_lines, locality (city), administrative_area
+     * (state), and postal_code are populated; other PostalAddress fields are not set.
+     */
     public Builder physicalAddress(PhysicalAddress physicalAddress) {
       Utils.checkNotNull(physicalAddress, "physicalAddress");
       this.physicalAddress = JsonNullable.of(physicalAddress);
       return this;
     }
 
-    /** The issuer’s physical address. */
+    /**
+     * The issuer’s physical address. Only address_lines, locality (city), administrative_area
+     * (state), and postal_code are populated; other PostalAddress fields are not set.
+     */
     public Builder physicalAddress(JsonNullable<? extends PhysicalAddress> physicalAddress) {
       Utils.checkNotNull(physicalAddress, "physicalAddress");
       this.physicalAddress = physicalAddress;

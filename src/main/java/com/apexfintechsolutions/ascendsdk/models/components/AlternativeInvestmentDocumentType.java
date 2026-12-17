@@ -52,8 +52,6 @@ public class AlternativeInvestmentDocumentType {
       new AlternativeInvestmentDocumentType("OFFERING_DOCUMENT");
   public static final AlternativeInvestmentDocumentType SUBSCRIPTION_AGREEMENT =
       new AlternativeInvestmentDocumentType("SUBSCRIPTION_AGREEMENT");
-  public static final AlternativeInvestmentDocumentType K1 =
-      new AlternativeInvestmentDocumentType("K1");
   public static final AlternativeInvestmentDocumentType RISK_FACTORS =
       new AlternativeInvestmentDocumentType("RISK_FACTORS");
   public static final AlternativeInvestmentDocumentType KEY_TERMS =
@@ -129,7 +127,6 @@ public class AlternativeInvestmentDocumentType {
     map.put("TYPE_UNSPECIFIED", TYPE_UNSPECIFIED);
     map.put("OFFERING_DOCUMENT", OFFERING_DOCUMENT);
     map.put("SUBSCRIPTION_AGREEMENT", SUBSCRIPTION_AGREEMENT);
-    map.put("K1", K1);
     map.put("RISK_FACTORS", RISK_FACTORS);
     map.put("KEY_TERMS", KEY_TERMS);
     return map;
@@ -140,7 +137,6 @@ public class AlternativeInvestmentDocumentType {
     map.put("TYPE_UNSPECIFIED", AlternativeInvestmentDocumentTypeEnum.TYPE_UNSPECIFIED);
     map.put("OFFERING_DOCUMENT", AlternativeInvestmentDocumentTypeEnum.OFFERING_DOCUMENT);
     map.put("SUBSCRIPTION_AGREEMENT", AlternativeInvestmentDocumentTypeEnum.SUBSCRIPTION_AGREEMENT);
-    map.put("K1", AlternativeInvestmentDocumentTypeEnum.K1);
     map.put("RISK_FACTORS", AlternativeInvestmentDocumentTypeEnum.RISK_FACTORS);
     map.put("KEY_TERMS", AlternativeInvestmentDocumentTypeEnum.KEY_TERMS);
     return map;
@@ -182,7 +178,6 @@ public class AlternativeInvestmentDocumentType {
     TYPE_UNSPECIFIED("TYPE_UNSPECIFIED"),
     OFFERING_DOCUMENT("OFFERING_DOCUMENT"),
     SUBSCRIPTION_AGREEMENT("SUBSCRIPTION_AGREEMENT"),
-    K1("K1"),
     RISK_FACTORS("RISK_FACTORS"),
     KEY_TERMS("KEY_TERMS"),
     ;

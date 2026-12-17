@@ -73,6 +73,8 @@ public class SDK {
 
   private final EnrollmentsAndAgreements enrollmentsAndAgreements;
 
+  private final HoldingsGroupManagement holdingsGroupManagement;
+
   private final Investigations investigations;
 
   private final BankRelationships bankRelationships;
@@ -81,6 +83,10 @@ public class SDK {
 
   private final InstantCashTransferICT instantCashTransferICT;
 
+  private final HoldingsGroupTransfers holdingsGroupTransfers;
+
+  private final TestSimulation testSimulation;
+
   private final Retirements retirements;
 
   private final Journals journals;
@@ -88,8 +94,6 @@ public class SDK {
   private final ScheduleTransfers scheduleTransfers;
 
   private final Checks checks;
-
-  private final TestSimulation testSimulation;
 
   private final Wires wires;
 
@@ -119,6 +123,8 @@ public class SDK {
 
   private final AlternativeInvestmentDocuments alternativeInvestmentDocuments;
 
+  private final IndicationOfInterests indicationOfInterests;
+
   private final PreIPOCompanies preIPOCompanies;
 
   private final PreIPONewsEvents preIPONewsEvents;
@@ -126,6 +132,10 @@ public class SDK {
   private final PreIPOResearchDocuments preIPOResearchDocuments;
 
   private final PreIPOFundingRounds preIPOFundingRounds;
+
+  private final PreIPOPrices preIPOPrices;
+
+  private final AlternativeProspectiveOfferings alternativeProspectiveOfferings;
 
   private final TradeBooking tradeBooking;
 
@@ -173,6 +183,10 @@ public class SDK {
     return enrollmentsAndAgreements;
   }
 
+  public HoldingsGroupManagement holdingsGroupManagement() {
+    return holdingsGroupManagement;
+  }
+
   public Investigations investigations() {
     return investigations;
   }
@@ -189,6 +203,14 @@ public class SDK {
     return instantCashTransferICT;
   }
 
+  public HoldingsGroupTransfers holdingsGroupTransfers() {
+    return holdingsGroupTransfers;
+  }
+
+  public TestSimulation testSimulation() {
+    return testSimulation;
+  }
+
   public Retirements retirements() {
     return retirements;
   }
@@ -203,10 +225,6 @@ public class SDK {
 
   public Checks checks() {
     return checks;
-  }
-
-  public TestSimulation testSimulation() {
-    return testSimulation;
   }
 
   public Wires wires() {
@@ -265,6 +283,10 @@ public class SDK {
     return alternativeInvestmentDocuments;
   }
 
+  public IndicationOfInterests indicationOfInterests() {
+    return indicationOfInterests;
+  }
+
   public PreIPOCompanies preIPOCompanies() {
     return preIPOCompanies;
   }
@@ -279,6 +301,14 @@ public class SDK {
 
   public PreIPOFundingRounds preIPOFundingRounds() {
     return preIPOFundingRounds;
+  }
+
+  public PreIPOPrices preIPOPrices() {
+    return preIPOPrices;
+  }
+
+  public AlternativeProspectiveOfferings alternativeProspectiveOfferings() {
+    return alternativeProspectiveOfferings;
   }
 
   public TradeBooking tradeBooking() {
@@ -473,15 +503,17 @@ public class SDK {
     this.accountCreation = new AccountCreation(sdkConfiguration);
     this.accountManagement = new AccountManagement(sdkConfiguration);
     this.enrollmentsAndAgreements = new EnrollmentsAndAgreements(sdkConfiguration);
+    this.holdingsGroupManagement = new HoldingsGroupManagement(sdkConfiguration);
     this.investigations = new Investigations(sdkConfiguration);
     this.bankRelationships = new BankRelationships(sdkConfiguration);
     this.achTransfers = new ACHTransfers(sdkConfiguration);
     this.instantCashTransferICT = new InstantCashTransferICT(sdkConfiguration);
+    this.holdingsGroupTransfers = new HoldingsGroupTransfers(sdkConfiguration);
+    this.testSimulation = new TestSimulation(sdkConfiguration);
     this.retirements = new Retirements(sdkConfiguration);
     this.journals = new Journals(sdkConfiguration);
     this.scheduleTransfers = new ScheduleTransfers(sdkConfiguration);
     this.checks = new Checks(sdkConfiguration);
-    this.testSimulation = new TestSimulation(sdkConfiguration);
     this.wires = new Wires(sdkConfiguration);
     this.positionJournals = new PositionJournals(sdkConfiguration);
     this.cashBalances = new CashBalances(sdkConfiguration);
@@ -496,10 +528,13 @@ public class SDK {
     this.alternativeOrders = new AlternativeOrders(sdkConfiguration);
     this.alternativeInvestments = new AlternativeInvestments(sdkConfiguration);
     this.alternativeInvestmentDocuments = new AlternativeInvestmentDocuments(sdkConfiguration);
+    this.indicationOfInterests = new IndicationOfInterests(sdkConfiguration);
     this.preIPOCompanies = new PreIPOCompanies(sdkConfiguration);
     this.preIPONewsEvents = new PreIPONewsEvents(sdkConfiguration);
     this.preIPOResearchDocuments = new PreIPOResearchDocuments(sdkConfiguration);
     this.preIPOFundingRounds = new PreIPOFundingRounds(sdkConfiguration);
+    this.preIPOPrices = new PreIPOPrices(sdkConfiguration);
+    this.alternativeProspectiveOfferings = new AlternativeProspectiveOfferings(sdkConfiguration);
     this.tradeBooking = new TradeBooking(sdkConfiguration);
     this.tradeAllocation = new TradeAllocation(sdkConfiguration);
     this.assets = new Assets(sdkConfiguration);

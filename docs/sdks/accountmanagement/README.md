@@ -20,6 +20,7 @@
 * [updateInterestedParty](#updateinterestedparty) - Update Interested Party
 * [deleteInterestedParty](#deleteinterestedparty) - Delete Interested Party
 * [listAvailableRestrictions](#listavailablerestrictions) - List Available Restrictions
+* [listRestrictions](#listrestrictions) - List Restrictions
 * [createRestriction](#createrestriction) - Create Restriction
 * [endRestriction](#endrestriction) - End Restriction
 * [createNote](#createnote) - Create Note (Account)
@@ -1017,6 +1018,77 @@ public class Application {
 ### Response
 
 **[AccountsListAvailableRestrictionsResponse](../../models/operations/AccountsListAvailableRestrictionsResponse.md)**
+
+### Errors
+
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| models/errors/Status   | 400, 403, 404          | application/json       |
+| models/errors/Status   | 500, 503               | application/json       |
+| models/errors/SDKError | 4XX, 5XX               | \*/\*                  |
+
+## listRestrictions
+
+Gets a list of Restrictions on an Account, including both active and historical restrictions.
+
+### Example Usage
+
+<!-- UsageSnippet language="java" operationID="Accounts_ListRestrictions" method="get" path="/accounts/v1/accounts/{account_id}/restrictions" -->
+```java
+package hello.world;
+
+import com.apexfintechsolutions.ascendsdk.SDK;
+import com.apexfintechsolutions.ascendsdk.models.components.Security;
+import com.apexfintechsolutions.ascendsdk.models.components.ServiceAccountCreds;
+import com.apexfintechsolutions.ascendsdk.models.errors.Status;
+import com.apexfintechsolutions.ascendsdk.models.operations.AccountsListRestrictionsRequest;
+import com.apexfintechsolutions.ascendsdk.models.operations.AccountsListRestrictionsResponse;
+import java.lang.Exception;
+
+public class Application {
+
+    public static void main(String[] args) throws Status, Status, Exception {
+
+        SDK sdk = SDK.builder()
+                .security(Security.builder()
+                    .apiKey("ABCDEFGHIJ0123456789abcdefghij0123456789")
+                    .serviceAccountCreds(ServiceAccountCreds.builder()
+                        .privateKey("-----BEGIN PRIVATE KEY--{OMITTED FOR BREVITY}")
+                        .name("FinFirm")
+                        .organization("correspondents/00000000-0000-0000-0000-000000000000")
+                        .type("serviceAccount")
+                        .build())
+                    .build())
+            .build();
+
+        AccountsListRestrictionsRequest req = AccountsListRestrictionsRequest.builder()
+                .accountId("01HC3MAQ4DR9QN1V8MJ4CN1HMK")
+                .pageSize(50)
+                .pageToken("4ZHd3wAaMD1IQ0ZKS2BKV0FSRVdLW4VLWkY1R1B3MU4")
+                .orderBy("create_time desc")
+                .filter("active == true")
+                .build();
+
+        AccountsListRestrictionsResponse res = sdk.accountManagement().listRestrictions()
+                .request(req)
+                .call();
+
+        if (res.listRestrictionsResponse().isPresent()) {
+            // handle response
+        }
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                     | Type                                                                                          | Required                                                                                      | Description                                                                                   |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `request`                                                                                     | [AccountsListRestrictionsRequest](../../models/operations/AccountsListRestrictionsRequest.md) | :heavy_check_mark:                                                                            | The request object to use for the request.                                                    |
+
+### Response
+
+**[AccountsListRestrictionsResponse](../../models/operations/AccountsListRestrictionsResponse.md)**
 
 ### Errors
 

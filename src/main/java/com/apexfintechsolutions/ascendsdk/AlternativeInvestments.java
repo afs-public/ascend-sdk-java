@@ -28,7 +28,8 @@ public class AlternativeInvestments {
    *
    * <p>Retrieves a list of available alternative investment assets and their details. Replace
    * `{asset_id}` in the endpoint path with a dash to act as a wild card.
-   * Ex:`/trading/v1/assets/-/alternativeInvestments`
+   *
+   * <p>Ex:`/trading/v1/assets/-/alternativeInvestments`
    *
    * @return The call builder
    */
@@ -42,7 +43,8 @@ public class AlternativeInvestments {
    *
    * <p>Retrieves a list of available alternative investment assets and their details. Replace
    * `{asset_id}` in the endpoint path with a dash to act as a wild card.
-   * Ex:`/trading/v1/assets/-/alternativeInvestments`
+   *
+   * <p>Ex:`/trading/v1/assets/-/alternativeInvestments`
    *
    * @param assetId The asset id.
    * @return The response from the API call
@@ -59,7 +61,8 @@ public class AlternativeInvestments {
    *
    * <p>Retrieves a list of available alternative investment assets and their details. Replace
    * `{asset_id}` in the endpoint path with a dash to act as a wild card.
-   * Ex:`/trading/v1/assets/-/alternativeInvestments`
+   *
+   * <p>Ex:`/trading/v1/assets/-/alternativeInvestments`
    *
    * @param assetId The asset id.
    * @param pageSize The maximum number of orders to return. - Max value =100 - Values above 100

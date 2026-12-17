@@ -1,0 +1,11 @@
+# HoldingsGroupEntityDueDiligence
+
+Due Diligence for Legal Entities
+
+
+## Fields
+
+| Field                                                                                            | Type                                                                                             | Required                                                                                         | Description                                                                                      | Example                                                                                          |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `entityIssuesBearerShares`                                                                       | *JsonNullable\<Boolean>*                                                                         | :heavy_minus_sign:                                                                               | Indicates whether the entity issues bearer shares                                                | false                                                                                            |
+| `negativeNews`                                                                                   | [JsonNullable\<HoldingsGroupNegativeNews>](../../models/components/HoldingsGroupNegativeNews.md) | :heavy_minus_sign:                                                                               | Information about any negative news against related parties and entities                         |                                                                                                  |

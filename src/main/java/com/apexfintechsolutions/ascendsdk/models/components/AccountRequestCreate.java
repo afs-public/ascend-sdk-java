@@ -114,6 +114,15 @@ public class AccountRequestCreate {
   @JsonProperty("primary_registered_rep_id")
   private Optional<String> primaryRegisteredRepId;
 
+  /**
+   * Describes the origins of funds deposited into this account for KYC purposes; Each entry names
+   * one source category with an optional elaboration; Foreign and enhanced-due-diligence
+   * enrollments also capture this as free text on their enrollment metadata
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("sources_of_funds")
+  private Optional<? extends List<FinancialSourceCreate>> sourcesOfFunds;
+
   /** The account tax profile. */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("tax_profile")
@@ -150,6 +159,8 @@ public class AccountRequestCreate {
       @JsonProperty("originating_account_id") Optional<String> originatingAccountId,
       @JsonProperty("parties") List<PartyRequestCreate> parties,
       @JsonProperty("primary_registered_rep_id") Optional<String> primaryRegisteredRepId,
+      @JsonProperty("sources_of_funds")
+          Optional<? extends List<FinancialSourceCreate>> sourcesOfFunds,
       @JsonProperty("tax_profile") Optional<? extends AccountTaxProfileCreate> taxProfile,
       @JsonProperty("trusted_contacts")
           Optional<? extends List<TrustedContactCreate>> trustedContacts,
@@ -168,6 +179,7 @@ public class AccountRequestCreate {
     Utils.checkNotNull(originatingAccountId, "originatingAccountId");
     Utils.checkNotNull(parties, "parties");
     Utils.checkNotNull(primaryRegisteredRepId, "primaryRegisteredRepId");
+    Utils.checkNotNull(sourcesOfFunds, "sourcesOfFunds");
     Utils.checkNotNull(taxProfile, "taxProfile");
     Utils.checkNotNull(trustedContacts, "trustedContacts");
     Utils.checkNotNull(wrapFeeBilled, "wrapFeeBilled");
@@ -185,6 +197,7 @@ public class AccountRequestCreate {
     this.originatingAccountId = originatingAccountId;
     this.parties = parties;
     this.primaryRegisteredRepId = primaryRegisteredRepId;
+    this.sourcesOfFunds = sourcesOfFunds;
     this.taxProfile = taxProfile;
     this.trustedContacts = trustedContacts;
     this.wrapFeeBilled = wrapFeeBilled;
@@ -206,6 +219,7 @@ public class AccountRequestCreate {
         Optional.empty(),
         Optional.empty(),
         parties,
+        Optional.empty(),
         Optional.empty(),
         Optional.empty(),
         Optional.empty(),
@@ -328,6 +342,17 @@ public class AccountRequestCreate {
   @JsonIgnore
   public Optional<String> primaryRegisteredRepId() {
     return primaryRegisteredRepId;
+  }
+
+  /**
+   * Describes the origins of funds deposited into this account for KYC purposes; Each entry names
+   * one source category with an optional elaboration; Foreign and enhanced-due-diligence
+   * enrollments also capture this as free text on their enrollment metadata
+   */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public Optional<List<FinancialSourceCreate>> sourcesOfFunds() {
+    return (Optional<List<FinancialSourceCreate>>) sourcesOfFunds;
   }
 
   /** The account tax profile. */
@@ -586,6 +611,29 @@ public class AccountRequestCreate {
     return this;
   }
 
+  /**
+   * Describes the origins of funds deposited into this account for KYC purposes; Each entry names
+   * one source category with an optional elaboration; Foreign and enhanced-due-diligence
+   * enrollments also capture this as free text on their enrollment metadata
+   */
+  public AccountRequestCreate withSourcesOfFunds(List<FinancialSourceCreate> sourcesOfFunds) {
+    Utils.checkNotNull(sourcesOfFunds, "sourcesOfFunds");
+    this.sourcesOfFunds = Optional.ofNullable(sourcesOfFunds);
+    return this;
+  }
+
+  /**
+   * Describes the origins of funds deposited into this account for KYC purposes; Each entry names
+   * one source category with an optional elaboration; Foreign and enhanced-due-diligence
+   * enrollments also capture this as free text on their enrollment metadata
+   */
+  public AccountRequestCreate withSourcesOfFunds(
+      Optional<? extends List<FinancialSourceCreate>> sourcesOfFunds) {
+    Utils.checkNotNull(sourcesOfFunds, "sourcesOfFunds");
+    this.sourcesOfFunds = sourcesOfFunds;
+    return this;
+  }
+
   /** The account tax profile. */
   public AccountRequestCreate withTaxProfile(AccountTaxProfileCreate taxProfile) {
     Utils.checkNotNull(taxProfile, "taxProfile");
@@ -654,6 +702,7 @@ public class AccountRequestCreate {
         && Utils.enhancedDeepEquals(this.originatingAccountId, other.originatingAccountId)
         && Utils.enhancedDeepEquals(this.parties, other.parties)
         && Utils.enhancedDeepEquals(this.primaryRegisteredRepId, other.primaryRegisteredRepId)
+        && Utils.enhancedDeepEquals(this.sourcesOfFunds, other.sourcesOfFunds)
         && Utils.enhancedDeepEquals(this.taxProfile, other.taxProfile)
         && Utils.enhancedDeepEquals(this.trustedContacts, other.trustedContacts)
         && Utils.enhancedDeepEquals(this.wrapFeeBilled, other.wrapFeeBilled);
@@ -676,6 +725,7 @@ public class AccountRequestCreate {
         originatingAccountId,
         parties,
         primaryRegisteredRepId,
+        sourcesOfFunds,
         taxProfile,
         trustedContacts,
         wrapFeeBilled);
@@ -713,6 +763,8 @@ public class AccountRequestCreate {
         parties,
         "primaryRegisteredRepId",
         primaryRegisteredRepId,
+        "sourcesOfFunds",
+        sourcesOfFunds,
         "taxProfile",
         taxProfile,
         "trustedContacts",
@@ -752,6 +804,8 @@ public class AccountRequestCreate {
     private List<PartyRequestCreate> parties;
 
     private Optional<String> primaryRegisteredRepId = Optional.empty();
+
+    private Optional<? extends List<FinancialSourceCreate>> sourcesOfFunds = Optional.empty();
 
     private Optional<? extends AccountTaxProfileCreate> taxProfile = Optional.empty();
 
@@ -992,6 +1046,28 @@ public class AccountRequestCreate {
       return this;
     }
 
+    /**
+     * Describes the origins of funds deposited into this account for KYC purposes; Each entry names
+     * one source category with an optional elaboration; Foreign and enhanced-due-diligence
+     * enrollments also capture this as free text on their enrollment metadata
+     */
+    public Builder sourcesOfFunds(List<FinancialSourceCreate> sourcesOfFunds) {
+      Utils.checkNotNull(sourcesOfFunds, "sourcesOfFunds");
+      this.sourcesOfFunds = Optional.ofNullable(sourcesOfFunds);
+      return this;
+    }
+
+    /**
+     * Describes the origins of funds deposited into this account for KYC purposes; Each entry names
+     * one source category with an optional elaboration; Foreign and enhanced-due-diligence
+     * enrollments also capture this as free text on their enrollment metadata
+     */
+    public Builder sourcesOfFunds(Optional<? extends List<FinancialSourceCreate>> sourcesOfFunds) {
+      Utils.checkNotNull(sourcesOfFunds, "sourcesOfFunds");
+      this.sourcesOfFunds = sourcesOfFunds;
+      return this;
+    }
+
     /** The account tax profile. */
     public Builder taxProfile(AccountTaxProfileCreate taxProfile) {
       Utils.checkNotNull(taxProfile, "taxProfile");
@@ -1051,6 +1127,7 @@ public class AccountRequestCreate {
           originatingAccountId,
           parties,
           primaryRegisteredRepId,
+          sourcesOfFunds,
           taxProfile,
           trustedContacts,
           wrapFeeBilled);

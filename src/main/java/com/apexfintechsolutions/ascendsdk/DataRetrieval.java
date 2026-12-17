@@ -49,7 +49,10 @@ public class DataRetrieval {
    *
    * @param filter A CEL string to filter snapshot results; See the [CEL
    *     Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in
-   *     Guides for more information;
+   *     Guides for more information; Dates outside the caller's lookback window (30 days before
+   *     today through today, UTC) fail with INVALID_ARGUMENT; credentials with access to all
+   *     correspondents must also include a process_date condition that names at most 31 distinct
+   *     dates, or the request fails with INVALID_ARGUMENT;
    * @param pageSize The number of snapshots to be returned per page. Defaults to 500. Maximum is
    *     1000.
    * @param pageToken The token for retrieving the next page of snapshots, the value of which will

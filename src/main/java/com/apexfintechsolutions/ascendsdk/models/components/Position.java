@@ -118,9 +118,17 @@ public class Position {
   private JsonNullable<? extends PendingWithdrawal> pendingWithdrawal;
 
   /**
-   * Represents a chronologically-ordered version identifier that enables efficient position state
-   * tracking and event ordering. The system guarantees that positions from earlier dates have
-   * smaller version numbers than those from later dates
+   * A chronologically-ordered version identifier for a single position, scoped to (account_id,
+   * asset_id).
+   *
+   * <p>Guarantees: - Monotonic per position: for a given account_id and asset_id, position_version
+   * never decreases. It increases across process date and increases within a day as activity is
+   * applied to that position. - Safe as a "latest wins" key: when comparing two states for the same
+   * account_id and asset_id, the higher position_version is the newer state.
+   *
+   * <p>Not guaranteed: - Not comparable across positions. Each (account_id, asset_id) has its own
+   * independent sequence, so a version from one position says nothing about another — including the
+   * asset and cash positions touched by the same transaction, which are versioned independently.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("position_version")
@@ -374,9 +382,17 @@ public class Position {
   }
 
   /**
-   * Represents a chronologically-ordered version identifier that enables efficient position state
-   * tracking and event ordering. The system guarantees that positions from earlier dates have
-   * smaller version numbers than those from later dates
+   * A chronologically-ordered version identifier for a single position, scoped to (account_id,
+   * asset_id).
+   *
+   * <p>Guarantees: - Monotonic per position: for a given account_id and asset_id, position_version
+   * never decreases. It increases across process date and increases within a day as activity is
+   * applied to that position. - Safe as a "latest wins" key: when comparing two states for the same
+   * account_id and asset_id, the higher position_version is the newer state.
+   *
+   * <p>Not guaranteed: - Not comparable across positions. Each (account_id, asset_id) has its own
+   * independent sequence, so a version from one position says nothing about another — including the
+   * asset and cash positions touched by the same transaction, which are versioned independently.
    */
   @JsonIgnore
   public Optional<String> positionVersion() {
@@ -692,9 +708,17 @@ public class Position {
   }
 
   /**
-   * Represents a chronologically-ordered version identifier that enables efficient position state
-   * tracking and event ordering. The system guarantees that positions from earlier dates have
-   * smaller version numbers than those from later dates
+   * A chronologically-ordered version identifier for a single position, scoped to (account_id,
+   * asset_id).
+   *
+   * <p>Guarantees: - Monotonic per position: for a given account_id and asset_id, position_version
+   * never decreases. It increases across process date and increases within a day as activity is
+   * applied to that position. - Safe as a "latest wins" key: when comparing two states for the same
+   * account_id and asset_id, the higher position_version is the newer state.
+   *
+   * <p>Not guaranteed: - Not comparable across positions. Each (account_id, asset_id) has its own
+   * independent sequence, so a version from one position says nothing about another — including the
+   * asset and cash positions touched by the same transaction, which are versioned independently.
    */
   public Position withPositionVersion(String positionVersion) {
     Utils.checkNotNull(positionVersion, "positionVersion");
@@ -703,9 +727,17 @@ public class Position {
   }
 
   /**
-   * Represents a chronologically-ordered version identifier that enables efficient position state
-   * tracking and event ordering. The system guarantees that positions from earlier dates have
-   * smaller version numbers than those from later dates
+   * A chronologically-ordered version identifier for a single position, scoped to (account_id,
+   * asset_id).
+   *
+   * <p>Guarantees: - Monotonic per position: for a given account_id and asset_id, position_version
+   * never decreases. It increases across process date and increases within a day as activity is
+   * applied to that position. - Safe as a "latest wins" key: when comparing two states for the same
+   * account_id and asset_id, the higher position_version is the newer state.
+   *
+   * <p>Not guaranteed: - Not comparable across positions. Each (account_id, asset_id) has its own
+   * independent sequence, so a version from one position says nothing about another — including the
+   * asset and cash positions touched by the same transaction, which are versioned independently.
    */
   public Position withPositionVersion(Optional<String> positionVersion) {
     Utils.checkNotNull(positionVersion, "positionVersion");
@@ -1207,9 +1239,18 @@ public class Position {
     }
 
     /**
-     * Represents a chronologically-ordered version identifier that enables efficient position state
-     * tracking and event ordering. The system guarantees that positions from earlier dates have
-     * smaller version numbers than those from later dates
+     * A chronologically-ordered version identifier for a single position, scoped to (account_id,
+     * asset_id).
+     *
+     * <p>Guarantees: - Monotonic per position: for a given account_id and asset_id,
+     * position_version never decreases. It increases across process date and increases within a day
+     * as activity is applied to that position. - Safe as a "latest wins" key: when comparing two
+     * states for the same account_id and asset_id, the higher position_version is the newer state.
+     *
+     * <p>Not guaranteed: - Not comparable across positions. Each (account_id, asset_id) has its own
+     * independent sequence, so a version from one position says nothing about another — including
+     * the asset and cash positions touched by the same transaction, which are versioned
+     * independently.
      */
     public Builder positionVersion(String positionVersion) {
       Utils.checkNotNull(positionVersion, "positionVersion");
@@ -1218,9 +1259,18 @@ public class Position {
     }
 
     /**
-     * Represents a chronologically-ordered version identifier that enables efficient position state
-     * tracking and event ordering. The system guarantees that positions from earlier dates have
-     * smaller version numbers than those from later dates
+     * A chronologically-ordered version identifier for a single position, scoped to (account_id,
+     * asset_id).
+     *
+     * <p>Guarantees: - Monotonic per position: for a given account_id and asset_id,
+     * position_version never decreases. It increases across process date and increases within a day
+     * as activity is applied to that position. - Safe as a "latest wins" key: when comparing two
+     * states for the same account_id and asset_id, the higher position_version is the newer state.
+     *
+     * <p>Not guaranteed: - Not comparable across positions. Each (account_id, asset_id) has its own
+     * independent sequence, so a version from one position says nothing about another — including
+     * the asset and cash positions touched by the same transaction, which are versioned
+     * independently.
      */
     public Builder positionVersion(Optional<String> positionVersion) {
       Utils.checkNotNull(positionVersion, "positionVersion");

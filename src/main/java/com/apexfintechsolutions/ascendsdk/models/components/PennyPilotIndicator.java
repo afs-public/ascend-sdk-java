@@ -51,6 +51,8 @@ public class PennyPilotIndicator {
   public static final PennyPilotIndicator PENNY_PILOT = new PennyPilotIndicator("PENNY_PILOT");
   public static final PennyPilotIndicator NON_PENNY_PILOT =
       new PennyPilotIndicator("NON_PENNY_PILOT");
+  public static final PennyPilotIndicator PENNY_ALL_PRICES =
+      new PennyPilotIndicator("PENNY_ALL_PRICES");
 
   // This map will grow whenever a Color gets created with a new
   // unrecognized value (a potential memory leak if the user is not
@@ -121,6 +123,7 @@ public class PennyPilotIndicator {
     map.put("PENNY_PILOT_INDICATOR_UNSPECIFIED", PENNY_PILOT_INDICATOR_UNSPECIFIED);
     map.put("PENNY_PILOT", PENNY_PILOT);
     map.put("NON_PENNY_PILOT", NON_PENNY_PILOT);
+    map.put("PENNY_ALL_PRICES", PENNY_ALL_PRICES);
     return map;
   }
 
@@ -131,6 +134,7 @@ public class PennyPilotIndicator {
         PennyPilotIndicatorEnum.PENNY_PILOT_INDICATOR_UNSPECIFIED);
     map.put("PENNY_PILOT", PennyPilotIndicatorEnum.PENNY_PILOT);
     map.put("NON_PENNY_PILOT", PennyPilotIndicatorEnum.NON_PENNY_PILOT);
+    map.put("PENNY_ALL_PRICES", PennyPilotIndicatorEnum.PENNY_ALL_PRICES);
     return map;
   }
 
@@ -168,6 +172,7 @@ public class PennyPilotIndicator {
     PENNY_PILOT_INDICATOR_UNSPECIFIED("PENNY_PILOT_INDICATOR_UNSPECIFIED"),
     PENNY_PILOT("PENNY_PILOT"),
     NON_PENNY_PILOT("NON_PENNY_PILOT"),
+    PENNY_ALL_PRICES("PENNY_ALL_PRICES"),
     ;
 
     private final String value;

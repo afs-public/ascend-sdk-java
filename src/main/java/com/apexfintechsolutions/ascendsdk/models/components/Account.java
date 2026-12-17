@@ -44,14 +44,20 @@ public class Account {
   /**
    * A globally unique identifier referencing a single account; This is the main identifier for an
    * account used for machine-to-machine interactions
+   *
+   * <p>Format: a 26-character ULID (uppercase Crockford base32).
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("account_id")
   private Optional<String> accountId;
 
   /**
-   * A "unique" identifier referencing this single account This should be the human readable
-   * identifier for the account used for display
+   * The human-readable identifier for the account, unique across Apex. Use it for display and
+   * support interactions; account_id is the stable key to use in API calls.
+   *
+   * <p>Format: uppercase letters A-Z and digits 0-9; 7 characters for accounts opened on Ascend, 8
+   * characters for accounts migrated from Apex Classic (which retain their Classic account number).
+   * Validate with ^[A-Z0-9]{7,8}$.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("account_number")
@@ -177,8 +183,9 @@ public class Account {
   private Optional<? extends List<InterestedParty>> interestedParties;
 
   /**
-   * The account's goals and customer's financial profile; Used to assess customer fitness and is
-   * required by FINRA
+   * The account's goals and customer's financial profile, used to assess customer fitness and is
+   * required by FINRA. Only populated when this information was provided to Apex; if you are the
+   * BD, you hold this data yourself and it will not appear here.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("investment_profile")
@@ -255,6 +262,20 @@ public class Account {
   @JsonProperty("reserve_class")
   private Optional<? extends ReserveClass> reserveClass;
 
+  /** Returned-mail state of the account. Never carried on the account changed webhook. */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("returned_mail")
+  private JsonNullable<? extends ReturnedMail> returnedMail;
+
+  /**
+   * Describes the origins of funds deposited into this account for KYC purposes; Each entry names
+   * one source category with an optional elaboration; Foreign and enhanced-due-diligence
+   * enrollments also capture this as free text on their enrollment metadata
+   */
+  @JsonInclude(Include.NON_ABSENT)
+  @JsonProperty("sources_of_funds")
+  private Optional<? extends List<FinancialSource>> sourcesOfFunds;
+
   /** Indicates if the account is `OPEN`, `PENDING`, or `CLOSED` */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("state")
@@ -326,6 +347,8 @@ public class Account {
       @JsonProperty("primary_registered_rep_id") Optional<String> primaryRegisteredRepId,
       @JsonProperty("registration_type") Optional<? extends RegistrationType> registrationType,
       @JsonProperty("reserve_class") Optional<? extends ReserveClass> reserveClass,
+      @JsonProperty("returned_mail") JsonNullable<? extends ReturnedMail> returnedMail,
+      @JsonProperty("sources_of_funds") Optional<? extends List<FinancialSource>> sourcesOfFunds,
       @JsonProperty("state") Optional<? extends AccountState> state,
       @JsonProperty("tax_profile") JsonNullable<? extends AccountTaxProfile> taxProfile,
       @JsonProperty("title") Optional<String> title,
@@ -364,6 +387,8 @@ public class Account {
     Utils.checkNotNull(primaryRegisteredRepId, "primaryRegisteredRepId");
     Utils.checkNotNull(registrationType, "registrationType");
     Utils.checkNotNull(reserveClass, "reserveClass");
+    Utils.checkNotNull(returnedMail, "returnedMail");
+    Utils.checkNotNull(sourcesOfFunds, "sourcesOfFunds");
     Utils.checkNotNull(state, "state");
     Utils.checkNotNull(taxProfile, "taxProfile");
     Utils.checkNotNull(title, "title");
@@ -402,6 +427,8 @@ public class Account {
     this.primaryRegisteredRepId = primaryRegisteredRepId;
     this.registrationType = registrationType;
     this.reserveClass = reserveClass;
+    this.returnedMail = returnedMail;
+    this.sourcesOfFunds = sourcesOfFunds;
     this.state = state;
     this.taxProfile = taxProfile;
     this.title = title;
@@ -444,6 +471,8 @@ public class Account {
         Optional.empty(),
         Optional.empty(),
         Optional.empty(),
+        JsonNullable.undefined(),
+        Optional.empty(),
         Optional.empty(),
         JsonNullable.undefined(),
         Optional.empty(),
@@ -477,6 +506,8 @@ public class Account {
   /**
    * A globally unique identifier referencing a single account; This is the main identifier for an
    * account used for machine-to-machine interactions
+   *
+   * <p>Format: a 26-character ULID (uppercase Crockford base32).
    */
   @JsonIgnore
   public Optional<String> accountId() {
@@ -484,8 +515,12 @@ public class Account {
   }
 
   /**
-   * A "unique" identifier referencing this single account This should be the human readable
-   * identifier for the account used for display
+   * The human-readable identifier for the account, unique across Apex. Use it for display and
+   * support interactions; account_id is the stable key to use in API calls.
+   *
+   * <p>Format: uppercase letters A-Z and digits 0-9; 7 characters for accounts opened on Ascend, 8
+   * characters for accounts migrated from Apex Classic (which retain their Classic account number).
+   * Validate with ^[A-Z0-9]{7,8}$.
    */
   @JsonIgnore
   public Optional<String> accountNumber() {
@@ -640,8 +675,9 @@ public class Account {
   }
 
   /**
-   * The account's goals and customer's financial profile; Used to assess customer fitness and is
-   * required by FINRA
+   * The account's goals and customer's financial profile, used to assess customer fitness and is
+   * required by FINRA. Only populated when this information was provided to Apex; if you are the
+   * BD, you hold this data yourself and it will not appear here.
    */
   @SuppressWarnings("unchecked")
   @JsonIgnore
@@ -733,6 +769,24 @@ public class Account {
   @JsonIgnore
   public Optional<ReserveClass> reserveClass() {
     return (Optional<ReserveClass>) reserveClass;
+  }
+
+  /** Returned-mail state of the account. Never carried on the account changed webhook. */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public JsonNullable<ReturnedMail> returnedMail() {
+    return (JsonNullable<ReturnedMail>) returnedMail;
+  }
+
+  /**
+   * Describes the origins of funds deposited into this account for KYC purposes; Each entry names
+   * one source category with an optional elaboration; Foreign and enhanced-due-diligence
+   * enrollments also capture this as free text on their enrollment metadata
+   */
+  @SuppressWarnings("unchecked")
+  @JsonIgnore
+  public Optional<List<FinancialSource>> sourcesOfFunds() {
+    return (Optional<List<FinancialSource>>) sourcesOfFunds;
   }
 
   /** Indicates if the account is `OPEN`, `PENDING`, or `CLOSED` */
@@ -832,6 +886,8 @@ public class Account {
   /**
    * A globally unique identifier referencing a single account; This is the main identifier for an
    * account used for machine-to-machine interactions
+   *
+   * <p>Format: a 26-character ULID (uppercase Crockford base32).
    */
   public Account withAccountId(String accountId) {
     Utils.checkNotNull(accountId, "accountId");
@@ -842,6 +898,8 @@ public class Account {
   /**
    * A globally unique identifier referencing a single account; This is the main identifier for an
    * account used for machine-to-machine interactions
+   *
+   * <p>Format: a 26-character ULID (uppercase Crockford base32).
    */
   public Account withAccountId(Optional<String> accountId) {
     Utils.checkNotNull(accountId, "accountId");
@@ -850,8 +908,12 @@ public class Account {
   }
 
   /**
-   * A "unique" identifier referencing this single account This should be the human readable
-   * identifier for the account used for display
+   * The human-readable identifier for the account, unique across Apex. Use it for display and
+   * support interactions; account_id is the stable key to use in API calls.
+   *
+   * <p>Format: uppercase letters A-Z and digits 0-9; 7 characters for accounts opened on Ascend, 8
+   * characters for accounts migrated from Apex Classic (which retain their Classic account number).
+   * Validate with ^[A-Z0-9]{7,8}$.
    */
   public Account withAccountNumber(String accountNumber) {
     Utils.checkNotNull(accountNumber, "accountNumber");
@@ -860,8 +922,12 @@ public class Account {
   }
 
   /**
-   * A "unique" identifier referencing this single account This should be the human readable
-   * identifier for the account used for display
+   * The human-readable identifier for the account, unique across Apex. Use it for display and
+   * support interactions; account_id is the stable key to use in API calls.
+   *
+   * <p>Format: uppercase letters A-Z and digits 0-9; 7 characters for accounts opened on Ascend, 8
+   * characters for accounts migrated from Apex Classic (which retain their Classic account number).
+   * Validate with ^[A-Z0-9]{7,8}$.
    */
   public Account withAccountNumber(Optional<String> accountNumber) {
     Utils.checkNotNull(accountNumber, "accountNumber");
@@ -1179,8 +1245,9 @@ public class Account {
   }
 
   /**
-   * The account's goals and customer's financial profile; Used to assess customer fitness and is
-   * required by FINRA
+   * The account's goals and customer's financial profile, used to assess customer fitness and is
+   * required by FINRA. Only populated when this information was provided to Apex; if you are the
+   * BD, you hold this data yourself and it will not appear here.
    */
   public Account withInvestmentProfile(InvestmentProfile investmentProfile) {
     Utils.checkNotNull(investmentProfile, "investmentProfile");
@@ -1189,8 +1256,9 @@ public class Account {
   }
 
   /**
-   * The account's goals and customer's financial profile; Used to assess customer fitness and is
-   * required by FINRA
+   * The account's goals and customer's financial profile, used to assess customer fitness and is
+   * required by FINRA. Only populated when this information was provided to Apex; if you are the
+   * BD, you hold this data yourself and it will not appear here.
    */
   public Account withInvestmentProfile(
       JsonNullable<? extends InvestmentProfile> investmentProfile) {
@@ -1385,6 +1453,42 @@ public class Account {
     return this;
   }
 
+  /** Returned-mail state of the account. Never carried on the account changed webhook. */
+  public Account withReturnedMail(ReturnedMail returnedMail) {
+    Utils.checkNotNull(returnedMail, "returnedMail");
+    this.returnedMail = JsonNullable.of(returnedMail);
+    return this;
+  }
+
+  /** Returned-mail state of the account. Never carried on the account changed webhook. */
+  public Account withReturnedMail(JsonNullable<? extends ReturnedMail> returnedMail) {
+    Utils.checkNotNull(returnedMail, "returnedMail");
+    this.returnedMail = returnedMail;
+    return this;
+  }
+
+  /**
+   * Describes the origins of funds deposited into this account for KYC purposes; Each entry names
+   * one source category with an optional elaboration; Foreign and enhanced-due-diligence
+   * enrollments also capture this as free text on their enrollment metadata
+   */
+  public Account withSourcesOfFunds(List<FinancialSource> sourcesOfFunds) {
+    Utils.checkNotNull(sourcesOfFunds, "sourcesOfFunds");
+    this.sourcesOfFunds = Optional.ofNullable(sourcesOfFunds);
+    return this;
+  }
+
+  /**
+   * Describes the origins of funds deposited into this account for KYC purposes; Each entry names
+   * one source category with an optional elaboration; Foreign and enhanced-due-diligence
+   * enrollments also capture this as free text on their enrollment metadata
+   */
+  public Account withSourcesOfFunds(Optional<? extends List<FinancialSource>> sourcesOfFunds) {
+    Utils.checkNotNull(sourcesOfFunds, "sourcesOfFunds");
+    this.sourcesOfFunds = sourcesOfFunds;
+    return this;
+  }
+
   /** Indicates if the account is `OPEN`, `PENDING`, or `CLOSED` */
   public Account withState(AccountState state) {
     Utils.checkNotNull(state, "state");
@@ -1510,6 +1614,8 @@ public class Account {
         && Utils.enhancedDeepEquals(this.primaryRegisteredRepId, other.primaryRegisteredRepId)
         && Utils.enhancedDeepEquals(this.registrationType, other.registrationType)
         && Utils.enhancedDeepEquals(this.reserveClass, other.reserveClass)
+        && Utils.enhancedDeepEquals(this.returnedMail, other.returnedMail)
+        && Utils.enhancedDeepEquals(this.sourcesOfFunds, other.sourcesOfFunds)
         && Utils.enhancedDeepEquals(this.state, other.state)
         && Utils.enhancedDeepEquals(this.taxProfile, other.taxProfile)
         && Utils.enhancedDeepEquals(this.title, other.title)
@@ -1553,6 +1659,8 @@ public class Account {
         primaryRegisteredRepId,
         registrationType,
         reserveClass,
+        returnedMail,
+        sourcesOfFunds,
         state,
         taxProfile,
         title,
@@ -1630,6 +1738,10 @@ public class Account {
         registrationType,
         "reserveClass",
         reserveClass,
+        "returnedMail",
+        returnedMail,
+        "sourcesOfFunds",
+        sourcesOfFunds,
         "state",
         state,
         "taxProfile",
@@ -1712,6 +1824,10 @@ public class Account {
 
     private Optional<? extends ReserveClass> reserveClass = Optional.empty();
 
+    private JsonNullable<? extends ReturnedMail> returnedMail = JsonNullable.undefined();
+
+    private Optional<? extends List<FinancialSource>> sourcesOfFunds = Optional.empty();
+
     private Optional<? extends AccountState> state = Optional.empty();
 
     private JsonNullable<? extends AccountTaxProfile> taxProfile = JsonNullable.undefined();
@@ -1780,6 +1896,8 @@ public class Account {
     /**
      * A globally unique identifier referencing a single account; This is the main identifier for an
      * account used for machine-to-machine interactions
+     *
+     * <p>Format: a 26-character ULID (uppercase Crockford base32).
      */
     public Builder accountId(String accountId) {
       Utils.checkNotNull(accountId, "accountId");
@@ -1790,6 +1908,8 @@ public class Account {
     /**
      * A globally unique identifier referencing a single account; This is the main identifier for an
      * account used for machine-to-machine interactions
+     *
+     * <p>Format: a 26-character ULID (uppercase Crockford base32).
      */
     public Builder accountId(Optional<String> accountId) {
       Utils.checkNotNull(accountId, "accountId");
@@ -1798,8 +1918,12 @@ public class Account {
     }
 
     /**
-     * A "unique" identifier referencing this single account This should be the human readable
-     * identifier for the account used for display
+     * The human-readable identifier for the account, unique across Apex. Use it for display and
+     * support interactions; account_id is the stable key to use in API calls.
+     *
+     * <p>Format: uppercase letters A-Z and digits 0-9; 7 characters for accounts opened on Ascend,
+     * 8 characters for accounts migrated from Apex Classic (which retain their Classic account
+     * number). Validate with ^[A-Z0-9]{7,8}$.
      */
     public Builder accountNumber(String accountNumber) {
       Utils.checkNotNull(accountNumber, "accountNumber");
@@ -1808,8 +1932,12 @@ public class Account {
     }
 
     /**
-     * A "unique" identifier referencing this single account This should be the human readable
-     * identifier for the account used for display
+     * The human-readable identifier for the account, unique across Apex. Use it for display and
+     * support interactions; account_id is the stable key to use in API calls.
+     *
+     * <p>Format: uppercase letters A-Z and digits 0-9; 7 characters for accounts opened on Ascend,
+     * 8 characters for accounts migrated from Apex Classic (which retain their Classic account
+     * number). Validate with ^[A-Z0-9]{7,8}$.
      */
     public Builder accountNumber(Optional<String> accountNumber) {
       Utils.checkNotNull(accountNumber, "accountNumber");
@@ -2126,8 +2254,9 @@ public class Account {
     }
 
     /**
-     * The account's goals and customer's financial profile; Used to assess customer fitness and is
-     * required by FINRA
+     * The account's goals and customer's financial profile, used to assess customer fitness and is
+     * required by FINRA. Only populated when this information was provided to Apex; if you are the
+     * BD, you hold this data yourself and it will not appear here.
      */
     public Builder investmentProfile(InvestmentProfile investmentProfile) {
       Utils.checkNotNull(investmentProfile, "investmentProfile");
@@ -2136,8 +2265,9 @@ public class Account {
     }
 
     /**
-     * The account's goals and customer's financial profile; Used to assess customer fitness and is
-     * required by FINRA
+     * The account's goals and customer's financial profile, used to assess customer fitness and is
+     * required by FINRA. Only populated when this information was provided to Apex; if you are the
+     * BD, you hold this data yourself and it will not appear here.
      */
     public Builder investmentProfile(JsonNullable<? extends InvestmentProfile> investmentProfile) {
       Utils.checkNotNull(investmentProfile, "investmentProfile");
@@ -2331,6 +2461,42 @@ public class Account {
       return this;
     }
 
+    /** Returned-mail state of the account. Never carried on the account changed webhook. */
+    public Builder returnedMail(ReturnedMail returnedMail) {
+      Utils.checkNotNull(returnedMail, "returnedMail");
+      this.returnedMail = JsonNullable.of(returnedMail);
+      return this;
+    }
+
+    /** Returned-mail state of the account. Never carried on the account changed webhook. */
+    public Builder returnedMail(JsonNullable<? extends ReturnedMail> returnedMail) {
+      Utils.checkNotNull(returnedMail, "returnedMail");
+      this.returnedMail = returnedMail;
+      return this;
+    }
+
+    /**
+     * Describes the origins of funds deposited into this account for KYC purposes; Each entry names
+     * one source category with an optional elaboration; Foreign and enhanced-due-diligence
+     * enrollments also capture this as free text on their enrollment metadata
+     */
+    public Builder sourcesOfFunds(List<FinancialSource> sourcesOfFunds) {
+      Utils.checkNotNull(sourcesOfFunds, "sourcesOfFunds");
+      this.sourcesOfFunds = Optional.ofNullable(sourcesOfFunds);
+      return this;
+    }
+
+    /**
+     * Describes the origins of funds deposited into this account for KYC purposes; Each entry names
+     * one source category with an optional elaboration; Foreign and enhanced-due-diligence
+     * enrollments also capture this as free text on their enrollment metadata
+     */
+    public Builder sourcesOfFunds(Optional<? extends List<FinancialSource>> sourcesOfFunds) {
+      Utils.checkNotNull(sourcesOfFunds, "sourcesOfFunds");
+      this.sourcesOfFunds = sourcesOfFunds;
+      return this;
+    }
+
     /** Indicates if the account is `OPEN`, `PENDING`, or `CLOSED` */
     public Builder state(AccountState state) {
       Utils.checkNotNull(state, "state");
@@ -2449,6 +2615,8 @@ public class Account {
           primaryRegisteredRepId,
           registrationType,
           reserveClass,
+          returnedMail,
+          sourcesOfFunds,
           state,
           taxProfile,
           title,

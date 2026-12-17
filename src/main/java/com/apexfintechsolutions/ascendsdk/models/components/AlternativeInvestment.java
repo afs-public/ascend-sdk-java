@@ -25,8 +25,9 @@ public class AlternativeInvestment {
   private Optional<String> assetId;
 
   /**
-   * Indicates whether the asset allows cash distributions. If `TRUE` the alternative order request
-   * can specify `CASH` as the `distribution type`.
+   * Indicates whether the asset allows cash distributions.
+   *
+   * <p>If `TRUE` the alternative order request can specify `CASH` as the `distribution type`.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("cash_distribution_allowed")
@@ -113,8 +114,11 @@ public class AlternativeInvestment {
       minimumSubsequentSubscriptionAmount;
 
   /**
-   * The system-generated resource name of the alternative investment asset. Format:
-   * assets/{asset}/alternativeInvestment Note that `{asset}` will be the `asset_id` value.
+   * The system-generated resource name of the alternative investment asset.
+   *
+   * <p>Format: assets/{asset}/alternativeInvestment
+   *
+   * <p>Note that `{asset}` will be the `asset_id` value.
    */
   @JsonInclude(Include.NON_ABSENT)
   @JsonProperty("name")
@@ -383,8 +387,9 @@ public class AlternativeInvestment {
   }
 
   /**
-   * Indicates whether the asset allows cash distributions. If `TRUE` the alternative order request
-   * can specify `CASH` as the `distribution type`.
+   * Indicates whether the asset allows cash distributions.
+   *
+   * <p>If `TRUE` the alternative order request can specify `CASH` as the `distribution type`.
    */
   @JsonIgnore
   public Optional<Boolean> cashDistributionAllowed() {
@@ -487,8 +492,11 @@ public class AlternativeInvestment {
   }
 
   /**
-   * The system-generated resource name of the alternative investment asset. Format:
-   * assets/{asset}/alternativeInvestment Note that `{asset}` will be the `asset_id` value.
+   * The system-generated resource name of the alternative investment asset.
+   *
+   * <p>Format: assets/{asset}/alternativeInvestment
+   *
+   * <p>Note that `{asset}` will be the `asset_id` value.
    */
   @JsonIgnore
   public Optional<String> name() {
@@ -650,8 +658,9 @@ public class AlternativeInvestment {
   }
 
   /**
-   * Indicates whether the asset allows cash distributions. If `TRUE` the alternative order request
-   * can specify `CASH` as the `distribution type`.
+   * Indicates whether the asset allows cash distributions.
+   *
+   * <p>If `TRUE` the alternative order request can specify `CASH` as the `distribution type`.
    */
   public AlternativeInvestment withCashDistributionAllowed(boolean cashDistributionAllowed) {
     Utils.checkNotNull(cashDistributionAllowed, "cashDistributionAllowed");
@@ -660,8 +669,9 @@ public class AlternativeInvestment {
   }
 
   /**
-   * Indicates whether the asset allows cash distributions. If `TRUE` the alternative order request
-   * can specify `CASH` as the `distribution type`.
+   * Indicates whether the asset allows cash distributions.
+   *
+   * <p>If `TRUE` the alternative order request can specify `CASH` as the `distribution type`.
    */
   public AlternativeInvestment withCashDistributionAllowed(
       Optional<Boolean> cashDistributionAllowed) {
@@ -885,8 +895,11 @@ public class AlternativeInvestment {
   }
 
   /**
-   * The system-generated resource name of the alternative investment asset. Format:
-   * assets/{asset}/alternativeInvestment Note that `{asset}` will be the `asset_id` value.
+   * The system-generated resource name of the alternative investment asset.
+   *
+   * <p>Format: assets/{asset}/alternativeInvestment
+   *
+   * <p>Note that `{asset}` will be the `asset_id` value.
    */
   public AlternativeInvestment withName(String name) {
     Utils.checkNotNull(name, "name");
@@ -895,8 +908,11 @@ public class AlternativeInvestment {
   }
 
   /**
-   * The system-generated resource name of the alternative investment asset. Format:
-   * assets/{asset}/alternativeInvestment Note that `{asset}` will be the `asset_id` value.
+   * The system-generated resource name of the alternative investment asset.
+   *
+   * <p>Format: assets/{asset}/alternativeInvestment
+   *
+   * <p>Note that `{asset}` will be the `asset_id` value.
    */
   public AlternativeInvestment withName(Optional<String> name) {
     Utils.checkNotNull(name, "name");
@@ -1450,8 +1466,9 @@ public class AlternativeInvestment {
     }
 
     /**
-     * Indicates whether the asset allows cash distributions. If `TRUE` the alternative order
-     * request can specify `CASH` as the `distribution type`.
+     * Indicates whether the asset allows cash distributions.
+     *
+     * <p>If `TRUE` the alternative order request can specify `CASH` as the `distribution type`.
      */
     public Builder cashDistributionAllowed(boolean cashDistributionAllowed) {
       Utils.checkNotNull(cashDistributionAllowed, "cashDistributionAllowed");
@@ -1460,8 +1477,9 @@ public class AlternativeInvestment {
     }
 
     /**
-     * Indicates whether the asset allows cash distributions. If `TRUE` the alternative order
-     * request can specify `CASH` as the `distribution type`.
+     * Indicates whether the asset allows cash distributions.
+     *
+     * <p>If `TRUE` the alternative order request can specify `CASH` as the `distribution type`.
      */
     public Builder cashDistributionAllowed(Optional<Boolean> cashDistributionAllowed) {
       Utils.checkNotNull(cashDistributionAllowed, "cashDistributionAllowed");
@@ -1690,8 +1708,11 @@ public class AlternativeInvestment {
     }
 
     /**
-     * The system-generated resource name of the alternative investment asset. Format:
-     * assets/{asset}/alternativeInvestment Note that `{asset}` will be the `asset_id` value.
+     * The system-generated resource name of the alternative investment asset.
+     *
+     * <p>Format: assets/{asset}/alternativeInvestment
+     *
+     * <p>Note that `{asset}` will be the `asset_id` value.
      */
     public Builder name(String name) {
       Utils.checkNotNull(name, "name");
@@ -1700,8 +1721,11 @@ public class AlternativeInvestment {
     }
 
     /**
-     * The system-generated resource name of the alternative investment asset. Format:
-     * assets/{asset}/alternativeInvestment Note that `{asset}` will be the `asset_id` value.
+     * The system-generated resource name of the alternative investment asset.
+     *
+     * <p>Format: assets/{asset}/alternativeInvestment
+     *
+     * <p>Note that `{asset}` will be the `asset_id` value.
      */
     public Builder name(Optional<String> name) {
       Utils.checkNotNull(name, "name");

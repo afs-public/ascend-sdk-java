@@ -15,7 +15,8 @@ import java.util.Optional;
  * OrderCostPreviewResponseQuantity
  *
  * <p>The quantity of the designated asset that would be ordered. For Fixed Income: Expressed in the
- * par (face-value) amount and may not exceed two decimal places for USD-based currencies.
+ * original par (face-value) amount, before principal-factor adjustment, and may not exceed two
+ * decimal places for USD-based currencies.
  */
 public class OrderCostPreviewResponseQuantity {
   /**

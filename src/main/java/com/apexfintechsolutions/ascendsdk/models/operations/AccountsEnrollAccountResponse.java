@@ -28,7 +28,8 @@ public class AccountsEnrollAccountResponse implements Response {
 
   /**
    * INVALID_ARGUMENT: The request is not valid, additional information may be present in the
-   * BadRequest details.
+   * BadRequest details. FAILED_PRECONDITION: The enrollment is not valid for the account's current
+   * enrollment state or registration type.
    */
   private Optional<? extends Status> status;
 
@@ -83,7 +84,8 @@ public class AccountsEnrollAccountResponse implements Response {
 
   /**
    * INVALID_ARGUMENT: The request is not valid, additional information may be present in the
-   * BadRequest details.
+   * BadRequest details. FAILED_PRECONDITION: The enrollment is not valid for the account's current
+   * enrollment state or registration type.
    */
   @SuppressWarnings("unchecked")
   @JsonIgnore
@@ -134,7 +136,8 @@ public class AccountsEnrollAccountResponse implements Response {
 
   /**
    * INVALID_ARGUMENT: The request is not valid, additional information may be present in the
-   * BadRequest details.
+   * BadRequest details. FAILED_PRECONDITION: The enrollment is not valid for the account's current
+   * enrollment state or registration type.
    */
   public AccountsEnrollAccountResponse withStatus(Status status) {
     Utils.checkNotNull(status, "status");
@@ -144,7 +147,8 @@ public class AccountsEnrollAccountResponse implements Response {
 
   /**
    * INVALID_ARGUMENT: The request is not valid, additional information may be present in the
-   * BadRequest details.
+   * BadRequest details. FAILED_PRECONDITION: The enrollment is not valid for the account's current
+   * enrollment state or registration type.
    */
   public AccountsEnrollAccountResponse withStatus(Optional<? extends Status> status) {
     Utils.checkNotNull(status, "status");
@@ -244,7 +248,8 @@ public class AccountsEnrollAccountResponse implements Response {
 
     /**
      * INVALID_ARGUMENT: The request is not valid, additional information may be present in the
-     * BadRequest details.
+     * BadRequest details. FAILED_PRECONDITION: The enrollment is not valid for the account's
+     * current enrollment state or registration type.
      */
     public Builder status(Status status) {
       Utils.checkNotNull(status, "status");
@@ -254,7 +259,8 @@ public class AccountsEnrollAccountResponse implements Response {
 
     /**
      * INVALID_ARGUMENT: The request is not valid, additional information may be present in the
-     * BadRequest details.
+     * BadRequest details. FAILED_PRECONDITION: The enrollment is not valid for the account's
+     * current enrollment state or registration type.
      */
     public Builder status(Optional<? extends Status> status) {
       Utils.checkNotNull(status, "status");

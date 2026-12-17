@@ -14,8 +14,8 @@ import java.util.Optional;
 /**
  * EstimatedAccruedInterest
  *
- * <p>The estimated total of accrued interest that would be exchanged in an order of the given
- * quantity
+ * <p>The estimated accrued-interest dollar amount exchanged for the given quantity. This amount
+ * already reflects the applicable principal-factor adjustment; do not apply the factor again.
  */
 public class EstimatedAccruedInterest {
   /**
